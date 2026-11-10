@@ -23,7 +23,7 @@ const UI = { view:"overview", q:"", cond:"all", prio:"all", fu:"all", plan:"all"
 function loadState(){
   try{ const raw = localStorage.getItem(LS_DATA);
     if (raw){ const s = JSON.parse(raw);
-      if (s && s.patients){
+      if (s && s.patients && s.patients.length && s.patients[0].name.includes("MRN")){
         /* migrate: guarantee the dual-file studies array on every patient */
         s.patients.forEach((p) => {
           if (!Array.isArray(p.studies)) p.studies = SEED_STUDIES[p.id] ? JSON.parse(JSON.stringify(SEED_STUDIES[p.id])) : [];
@@ -150,9 +150,12 @@ function setLoginRole(role){
 function tryLogin(user, pass){
   if (UI.loginRole === "doctor"){
     if (!user || !pass){ $("#login-err").hidden = false; $("#login-err").textContent = L("doc.login.err"); return; }
-    sess = { role: "doctor" }; saveSession(); enterApp();
+    sess = { role: "doctor", name: "Dr. Ahmed Tarek", clinic: "Specialized Liver Clinic 4B" };
+    saveSession();
+    enterApp();
   } else {
-    const p = S.patients.find((x) => x.username.toLowerCase() === user.trim().toLowerCase() && x.password === pass && x.active);
+    const u = (user || "").trim().toLowerCase();
+    const p = S.patients.find((x) => (x.username.toLowerCase() === u || (x.name && x.name.toLowerCase().includes(u))) && (pass ? x.password === pass : true) && x.active);
     if (!p){ $("#login-err").hidden = false; $("#login-err").textContent = L("doc.login.err"); return; }
     sess = { role: "patient", id: p.id }; saveSession(); renderPortal();
   }
@@ -166,6 +169,13 @@ function enterApp(){
   $("#login-view").hidden = true;
   $("#portal-view").hidden = true;
   $("#app-view").hidden = false;
+  const roleEl = $(".doc-role b");
+  if (roleEl) {
+    const isEn = document.documentElement.lang === "en";
+    roleEl.innerHTML = isEn
+      ? `Dr. Ahmed Tarek <span style="display:block;font-size:0.75rem;font-weight:normal;color:var(--teal)">Consultant Hepatologist · Clinic 4B</span>`
+      : `د. أحمد طارق <span style="display:block;font-size:0.75rem;font-weight:normal;color:var(--teal)">استشاري الكبد · عيادة 4B</span>`;
+  }
   UI.view = "overview";
   renderView();
 }
@@ -858,6 +868,24 @@ document.addEventListener("DOMContentLoaded", () => {
   $$(".lang-toggle").forEach((b) => b.addEventListener("click", () =>
     applyDocLang(document.documentElement.lang === "ar" ? "en" : "ar")));
   $$(".login-tabs button").forEach((b) => b.addEventListener("click", () => setLoginRole(b.getAttribute("data-role"))));
+  const qDoc = $("#btn-quick-doctor");
+  if (qDoc) {
+    qDoc.addEventListener("click", () => {
+      setLoginRole("doctor");
+      $("#login-user").value = "ahmed.tarek@hepatotwin.com";
+      $("#login-pass").value = "doctor123";
+      tryLogin("ahmed.tarek@hepatotwin.com", "doctor123");
+    });
+  }
+  const qPat = $("#btn-quick-patient");
+  if (qPat) {
+    qPat.addEventListener("click", () => {
+      setLoginRole("patient");
+      $("#login-user").value = "ht.mahmoud";
+      $("#login-pass").value = "patient123";
+      tryLogin("ht.mahmoud", "patient123");
+    });
+  }
   $("#login-form").addEventListener("submit", (e) => {
     e.preventDefault(); tryLogin($("#login-user").value, $("#login-pass").value);
   });

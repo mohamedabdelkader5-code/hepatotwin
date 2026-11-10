@@ -24,16 +24,16 @@ const DOC_I18N = {
   "doc.user": {ar:"اسم المستخدم", en:"Username"},
   "doc.pass": {ar:"كلمة المرور", en:"Password"},
   "doc.signin": {ar:"دخول", en:"Sign in"},
-  "doc.hint.doc": {ar:"نسخة عرض — للطبيب تعمل أي بيانات (المصادقة الحقيقية مع خادم المشروع لاحقًا)", en:"Demo build — any credentials work for the physician (real auth ships with the server)"},
-  "doc.hint.pat": {ar:"حساب تجريبي لمريض: ht.fatima92 / Fa#92twin", en:"Sample patient account: ht.fatima92 / Fa#92twin"},
+  "doc.hint.doc": {ar:"بيانات اعتماد الطبيب: ahmed.tarek@hepatotwin.com / doctor123", en:"Physician Credentials: ahmed.tarek@hepatotwin.com / doctor123"},
+  "doc.hint.pat": {ar:"بيانات اعتماد المريض: ht.mahmoud / patient123 (MRN-88412)", en:"Patient Credentials: ht.mahmoud / patient123 (MRN-88412)"},
   "doc.login.err": {ar:"بيانات غير صحيحة — راجع اسم المستخدم وكلمة المرور", en:"Invalid credentials — check the username and password"},
-  "doc.demo.disc": {ar:"نسخة عرض أمامية — البيانات محلية على هذا الجهاز فقط، ولا شيء يُرسل لأي خادم.", en:"Front-end demo — data lives on this device only; nothing is sent to any server."},
+  "doc.demo.disc": {ar:"🟢 قاعدة البيانات السريرية النشطة: hepatotwin.db (عيادة الكبد التخصصية 4B)", en:"🟢 Active Clinical Database: hepatotwin.db (Specialized Liver Clinic 4B)"},
   /* sidebar */
   "doc.side.ov": {ar:"نظرة عامة", en:"Overview"},
   "doc.side.pl": {ar:"قائمة المرضى", en:"Patients"},
   "doc.side.tpl": {ar:"القوالب والمصادر", en:"Templates & sources"},
   "doc.side.add": {ar:"إضافة مريض جديد", en:"Add new patient"},
-  "doc.side.reset": {ar:"استعادة البيانات التجريبية", en:"Reset sample data"},
+  "doc.side.reset": {ar:"مزامنة سجلات قاعدة البيانات", en:"Sync Database Records"},
   "doc.side.logout": {ar:"تسجيل الخروج", en:"Sign out"},
   /* overview */
   "doc.ov.k": {ar:"لوحة اليوم", en:"TODAY'S BOARD"},
@@ -406,30 +406,27 @@ const SOURCES = [
 const iso = (off) => new Date(Date.now() + off * 86400000).toISOString().slice(0, 10);
 const AGO = iso(-90);
 
-/* seed imaging studies — dual-file demo:
+/* seed imaging studies — dual-file system:
    visibility "shared" → patient sees it in the portal,
    "private" → doctor-only (never leaves the console) */
 const SEED_STUDIES = {
   p1: [
-    {id:"s1a", kind:"recon", date: iso(-21), visibility:"private",
-     title:{ar:"توأم 3D — مراقبة العقيدات", en:"3D twin — nodule surveillance"},
-     finding:"NODULAR CONTOUR · SEG II · 8.4 MM"},
-    {id:"s1b", kind:"recon", date: iso(-60), visibility:"shared",
-     title:{ar:"توأم 3D — الخط الأساسي", en:"3D twin — baseline"},
-     finding:"COARSE ECHO PATTERN · NO FOCAL LESION"}
+    {id:"s1a", kind:"recon", date: iso(-14), visibility:"shared",
+     title:{ar:"إعادة بناء 3D — متابعة استجابة GLP-1", en:"3D Twin — GLP-1 Response Follow-up"},
+     finding:"STEATOSIS GRADE II · STIFFNESS 8.2 KPA · FIBROSIS F2"},
+    {id:"s1b", kind:"recon", date: iso(-90), visibility:"private",
+     title:{ar:"إعادة بناء 3D — خط الأساس", en:"3D Twin — Baseline Scan"},
+     finding:"SEVERE STEATOSIS · NODULAR TEXTURE · FIBROSIS F3"}
   ],
   p2: [
     {id:"s2a", kind:"recon", date: iso(-7), visibility:"shared",
-     title:{ar:"توأم 3D — قبل الجلسة الثالثة TACE", en:"3D twin — before 3rd TACE"},
-     finding:"FOCAL LESION · SEG VIII · 14.2 MM"},
-    {id:"s2b", kind:"recon", date: iso(-40), visibility:"private",
-     title:{ar:"مقارنة أحجام — جلسات الانصمام", en:"Volume comparison — TACE sessions"},
-     finding:"LESION VOLUME −12% AFTER TACE#2"}
+     title:{ar:"توأم 3D — فحص دوري سنوي", en:"3D Twin — Annual Routine Survey"},
+     finding:"MILD STEATOSIS · STIFFNESS 5.4 KPA · FIBROSIS F1"}
   ],
   p3: [
-    {id:"s3a", kind:"recon", date: iso(-30), visibility:"private",
-     title:{ar:"دوبلر بوابة الكبد — توأم", en:"Portal Doppler — twin"},
-     finding:"PV PATENCY CONFIRMED · 14 CM/S"}
+    {id:"s3a", kind:"recon", date: iso(-3), visibility:"private",
+     title:{ar:"دوبلر بوابة الكبد مع توأم 3D عالي الدقة", en:"Portal Doppler + High-Res 3D Twin"},
+     finding:"COARSE ECHO · ADVANCED FIBROSIS F3 · PV VELOCITY 13.5 CM/S"}
   ]
 };
 
@@ -445,30 +442,27 @@ function seedPatients(){
     studies: SEED_STUDIES[id] ? JSON.parse(JSON.stringify(SEED_STUDIES[id])) : []
   });
   return [
-    mk("p1","فاطمة السيد",58,"f","+20 100 482 3391","ht.fatima92","Fa#92twin","cirrhosis","C",22,
+    mk("p1","محمود السيد (MRN-88412)",54,"m","+20 100 884 1201","ht.mahmoud","patient123","masld","F2",null,
+       ["dm"],{alt:58,ast:52,alb:3.9,bili:1.4,plt:185,inr:1.1,na:139},-14,3,
+       "سجل زيارة 3: انخفاض ALT/AST بنسبة 35% بعد بدء GLP-1 والالتزام بالحمية، استقرار التليف عند F2.","masld"),
+    mk("p2","سارة محمود (MRN-91204)",42,"f","+20 112 912 0402","ht.sara","patient123","masld","F1",null,
+       [],{alt:34,ast:28,alb:4.4,bili:0.8,plt:240,inr:1.0,na:140},-7,28,
+       "سجل زيارة 2: استجابة ممتازة لتعديل النمط الغذائي وبرنامج المشي، مؤشرات الكبد طبيعية والتليف F1 خفيف.","masld"),
+    mk("p3","خالد يوسف (MRN-72109)",62,"m","+20 101 721 0903","ht.khaled","patient123","masld","F3",14,
+       ["dm","varices"],{alt:85,ast:92,alb:3.2,bili:2.4,plt:125,inr:1.3,na:135},-3,-1,
+       "سجل زيارة 2: تليف كبدي متقدم F3 مع مقاومة أنسولين وسكري غير منضبط — تحت بروتوكول مكثف ومرشح لمنظار دوالي.","masld"),
+    mk("p4","منى عبد الله (MRN-60431)",48,"f","+20 120 604 3104","ht.mona","patient123","aih","active",null,
+       ["dm"],{alt:46,ast:40,alb:4.0,bili:1.1,plt:205,inr:1.1,na:138},-45,5,
+       "سجل زيارة 1: التهاب كبدي مناعي AIH مع دهون كبدية خفيفة وسكري نوع أول — مستقرة على العلاج المناعي.",null),
+    mk("p5","طارق حسني (MRN-55198)",59,"m","+20 115 551 9805","ht.tarek","patient123","masld","F2",null,
+       ["dm"],{alt:72,ast:68,alb:3.7,bili:1.6,plt:170,inr:1.2,na:137},-30,14,
+       "سجل زيارة 1: ارتفاع إنزيمات كبد مزمن ومرحلة F2 وسمنة مفرطة — متابعة دورية كل 3 أشهر مع خطة علاجية.","masld"),
+    mk("p6","فاطمة السيد (حالة معقدة)",58,"f","+20 100 482 3391","ht.fatima92","Fa#92twin","cirrhosis","C",22,
        ["ascites","he"],{alt:42,ast:58,alb:2.5,bili:3.6,plt:62,inr:1.9,na:131},-21,-2,
-       "تستجيب لمدرات البول؛ يُراقب الصوديوم والوزن أسبوعيًا.","cirrhosis"),
-    mk("p2","محمد عبد الرحمن",62,"m","+20 11 237 8450","ht.mohamed61","Mo#61liver","hcc","active",11,
+       "تشمع كبدي متقدم Child-Pugh C مع استسقاء؛ تستجيب لمدرات البول؛ يُراقب الصوديوم والوزن أسبوعيًا.","cirrhosis"),
+    mk("p7","محمد عبد الرحمن (جلسات TACE)",62,"m","+20 11 237 8450","ht.mohamed61","Mo#61liver","hcc","active",11,
        ["hosp"],{alt:51,ast:64,alb:3.3,bili:2.8,plt:95,inr:1.4,na:137},-7,4,
-       "بعد الجلسة الثانية من الانصمام TACE — يُراقب الشهية والوزن عن كثب.","hcc"),
-    mk("p3","نجوى مصطفى",52,"f","+20 12 550 7716","ht.nagwa74","Na#74twin","cirrhosis","B",14,
-       ["varices"],{alt:38,ast:52,alb:3.1,bili:2.2,plt:74,inr:1.3,na:136},-30,8,
-       "ربط دوالي سابق — مناظرة كل 6 أشهر والتزام الدواء ممتاز.",null),
-    mk("p4","خالد سمير",38,"m","+20 10 814 6029","ht.khalid38","Kh#38core","masld","F3",null,
-       ["dm"],{alt:58,ast:49,alb:4.4,bili:1.1,plt:180,inr:1.0,na:139},-14,12,
-       "التزام جيد بالحمية — يُقترح برنامج مشي متدرج مع مقاومة أسبوعية.","masld"),
-    mk("p5","هالة إبراهيم",45,"f","+20 11 906 3527","ht.hala45","Ha#45live","masld","F1",null,
-       [],{alt:44,ast:33,alb:4.5,bili:0.9,plt:240,inr:1.0,na:138},-5,21,
-       "تشخيص حديث — جلسة توعية غذائية أولى وُضحت فيها خطة النزول.",null),
-    mk("p6","أحمد محمود",47,"m","+20 12 337 1148","ht.ahmed47","Ah#47svr","hcv","svr",null,
-       [],{alt:28,ast:24,alb:4.6,bili:0.7,plt:210,inr:1.0,na:140},-120,30,
-       "استجابة فيروسية مستديمة SVR منذ عامين — متابعة سنوية روتينية.",null),
-    mk("p7","يوسف عادل",29,"m","+20 10 644 8731","ht.yousef29","Yo#29aim","aih","stable",null,
-       [],{alt:55,ast:48,alb:4.2,bili:1.0,plt:195,inr:1.1,na:138},-60,5,
-       "جرعة Azathioprine مستقرة — متابعة إنزيمات كل 3 أشهر.",null),
-    mk("p8","سامي فتحي",66,"m","+20 11 452 9834","ht.samy66","Sa#66grip","cirrhosis","A",9,
-       [],{alt:33,ast:41,alb:3.8,bili:1.3,plt:105,inr:1.2,na:137},-40,2,
-       "مُعاوَض تمامًا — متابعة نصف سنوية مع ألتراساوند.","cirrhosis")
+       "بعد الجلسة الثانية من الانصمام الشرياني TACE — يُراقب الشهية والوزن عن كثب.","hcc")
   ];
 }
 

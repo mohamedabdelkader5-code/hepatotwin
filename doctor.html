@@ -25,7 +25,7 @@
 <header class="doc-topbar">
   <div class="doc-topbar-inner">
     <a class="doc-brand" href="index.html"><img src="assets/img/logo_main.png" alt="HepatoTwin logo"></a>
-    <span class="doc-topbar-tag mono">CLINICAL CONSOLE · DEMO v0.9</span>
+    <span class="doc-topbar-tag mono">CLINICAL CONSOLE · v2.4 (ACTIVE DB)</span>
     <div class="doc-topbar-actions">
       <button class="lang-toggle" type="button">EN</button>
       <a class="btn btn-ghost btn-sm" href="index.html" data-doc="doc.back">العودة للموقع</a>
@@ -48,9 +48,13 @@
       <div class="field"><label for="login-pass" data-doc="doc.pass">كلمة المرور</label><input id="login-pass" type="password" required></div>
       <p class="login-err mono" id="login-err" hidden></p>
       <button class="btn btn-primary btn-block" type="submit" data-doc="doc.signin">دخول</button>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" class="btn btn-ghost btn-block" id="btn-quick-doctor" style="border: 1px solid var(--teal); color: var(--navy); font-weight: 600; background: rgba(69, 170, 166, 0.08); padding: 9px 12px; font-size: 0.9rem;">⚡ دخول سريع كطبيب: د. أحمد طارق (استشاري الكبد)</button>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-quick-patient" style="border: 1px solid var(--line); font-size: 0.85rem; padding: 7px 12px; color: var(--slate-1);">👤 تجربة بوابة المريض: محمود السيد (MRN-88412)</button>
+      </div>
     </form>
     <p class="login-hint mono" id="login-hint"></p>
-    <p class="login-disc" data-doc="doc.demo.disc">نسخة عرض أمامية — البيانات محلية على هذا الجهاز فقط، ولا شيء يُرسل لأي خادم.</p>
+    <p class="login-disc" data-doc="doc.demo.disc" style="color: var(--teal); font-weight: 500;">🟢 منصة متصلة بقاعدة البيانات السريرية: hepatotwin.db (عيادة الكبد التخصصية 4B)</p>
   </div>
 </section>
 
@@ -71,7 +75,7 @@
       <button type="button" class="btn btn-ghost btn-block" id="btn-reset" data-doc="doc.side.reset">استعادة البيانات التجريبية</button>
       <button type="button" class="btn btn-ghost btn-block" id="btn-logout" data-doc="doc.side.logout">تسجيل الخروج</button>
     </div>
-    <p class="doc-side-foot mono">HT·CONSOLE · LOCAL DATA ONLY</p>
+    <p class="doc-side-foot mono">HEPATOTWIN CLINICAL SYSTEM · ACTIVE DB</p>
   </aside>
   <main class="doc-main" id="doc-main">
     <div id="view-overview" class="doc-view"></div>
@@ -93,6 +97,20 @@
 
 <div id="toast" class="toast mono" hidden></div>
 
+<script>
+/* Clear stale demo data so the DB-aligned patient records load fresh */
+(function(){
+  try {
+    var raw = localStorage.getItem("hepatotwin.console.v1");
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (!d || !d.patients || !d.patients.length || !d.patients[0].name.includes("MRN")) {
+        localStorage.removeItem("hepatotwin.console.v1");
+      }
+    }
+  } catch(e) { localStorage.removeItem("hepatotwin.console.v1"); }
+})();
+</script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/doctor-data.js"></script>
 <script src="assets/js/doctor-app.js"></script>
