@@ -1,8 +1,4 @@
 {
   "version": 2,
-  "name": "hepatotwin-portal",
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" }
-  ]
+  "cleanUrls": true
 }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="وحدة تحكم الطبيب — HepatoTwin: متابعة المرضى، أولويات المتابعة، الملفات، والخطط الغذائية والنومية المبنية على إرشادات بحثية.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HepatoTwin">
+<meta property="og:title" content="وحدة تحكم الطبيب — HepatoTwin">
+<meta property="og:description" content="متابعة المرضى، أولويات المتابعة، والخطط الغذائية والنومية المبنية على إرشادات بحثية.">
+<meta property="og:image" content="assets/img/og_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1C3854">
+<title>وحدة تحكم الطبيب — HepatoTwin</title>
+<link rel="icon" type="image/png" href="assets/img/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/doctor.css">
+</head>
+<body data-page="doctor">
+
+<!-- ============ CONSOLE TOPBAR ============ -->
+<header class="doc-topbar">
+  <div class="doc-topbar-inner">
+    <a class="doc-brand" href="index.html"><img src="assets/img/logo_main.png" alt="HepatoTwin logo"></a>
+    <span class="doc-topbar-tag mono">CLINICAL CONSOLE · DEMO v0.9</span>
+    <div class="doc-topbar-actions">
+      <button class="lang-toggle" type="button">EN</button>
+      <a class="btn btn-ghost btn-sm" href="index.html" data-doc="doc.back">العودة للموقع</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<section id="login-view" class="login-wrap">
+  <div class="login-card">
+    <span class="eyebrow" data-doc="doc.login.k">وحدة تحكم الطبيب</span>
+    <h1 class="login-h" data-doc="doc.login.h">متابعة المرضى، الأولويات، والخطط</h1>
+    <p class="login-p" data-doc="doc.login.p">سجّل الدخول لمتابعة مرضاك: حالة كل مريض، أولوية المتابعة المحسوبة، ملفه الكامل، وخططه الغذائية والنومية المبنية على إرشادات بحثية.</p>
+    <div class="login-tabs" role="tablist">
+      <button type="button" class="on" data-role="doctor" data-doc="doc.tab.doc">دخول الطبيب</button>
+      <button type="button" data-role="patient" data-doc="doc.tab.pat">دخول المريض</button>
+    </div>
+    <form id="login-form" autocomplete="off">
+      <div class="field"><label for="login-user" data-doc="doc.user">اسم المستخدم</label><input id="login-user" type="text" required></div>
+      <div class="field"><label for="login-pass" data-doc="doc.pass">كلمة المرور</label><input id="login-pass" type="password" required></div>
+      <p class="login-err mono" id="login-err" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" data-doc="doc.signin">دخول</button>
+    </form>
+    <p class="login-hint mono" id="login-hint"></p>
+    <p class="login-disc" data-doc="doc.demo.disc">نسخة عرض أمامية — البيانات محلية على هذا الجهاز فقط، ولا شيء يُرسل لأي خادم.</p>
+  </div>
+</section>
+
+<!-- ============ APP SHELL (physician) ============ -->
+<div id="app-view" hidden>
+  <aside class="doc-side">
+    <div class="doc-role">
+      <span class="doc-role-plate mono">ROLE · PHYSICIAN</span>
+      <b data-doc="doc.role">طبيب العيادة</b>
+    </div>
+    <nav class="doc-nav">
+      <button type="button" class="on" data-view="overview"><span class="mono n">01</span><span data-doc="doc.side.ov">نظرة عامة</span></button>
+      <button type="button" data-view="patients"><span class="mono n">02</span><span data-doc="doc.side.pl">قائمة المرضى</span></button>
+      <button type="button" data-view="templates"><span class="mono n">03</span><span data-doc="doc.side.tpl">القوالب والمصادر</span></button>
+    </nav>
+    <div class="doc-side-actions">
+      <button type="button" class="btn btn-primary btn-block" id="btn-add" data-doc="doc.side.add">إضافة مريض جديد</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-reset" data-doc="doc.side.reset">استعادة البيانات التجريبية</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-logout" data-doc="doc.side.logout">تسجيل الخروج</button>
+    </div>
+    <p class="doc-side-foot mono">HT·CONSOLE · LOCAL DATA ONLY</p>
+  </aside>
+  <main class="doc-main" id="doc-main">
+    <div id="view-overview" class="doc-view"></div>
+    <div id="view-patients" class="doc-view" hidden></div>
+    <div id="view-templates" class="doc-view" hidden></div>
+  </main>
+</div>
+
+<!-- ============ PATIENT PORTAL ============ -->
+<div id="portal-view" hidden></div>
+
+<!-- ============ PROFILE DRAWER ============ -->
+<div id="drawer-mask" class="drawer-mask" hidden></div>
+<aside id="drawer" class="drawer" hidden></aside>
+
+<!-- ============ NEW PATIENT MODAL ============ -->
+<div id="modal-mask" class="modal-mask" hidden></div>
+<div id="modal-new" class="modal" hidden></div>
+
+<div id="toast" class="toast mono" hidden></div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/doctor-data.js"></script>
+<script src="assets/js/doctor-app.js"></script>
+</body>
+</html>
