@@ -718,6 +718,13 @@ function createNew(){
   if (S.manual && S.order) S.order.push(p.id);
   S.seq++;
   saveState();
+  try {
+    fetch("/api/patients", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    }).catch(() => {});
+  } catch(e) {}
   closeNew();
   toast(L("new.created") + "  " + p.username + " / " + p.password);
   UI.view = "patients"; renderView();
