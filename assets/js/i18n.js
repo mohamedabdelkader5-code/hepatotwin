@@ -6,7 +6,10 @@ const I18N = {
   "nav.science": {ar:"العلم والمنهجية", en:"Science"},
   "nav.about": {ar:"عن المشروع", en:"About"},
   "nav.contact": {ar:"تواصل", en:"Contact"},
-  "nav.cta": {ar:"افتح لوحة التحكم", en:"Open Console"},
+  "nav.doctor": {ar:"منصة الطبيب", en:"Doctor Console"},
+  "nav.login": {ar:"تسجيل الدخول", en:"Sign In"},
+  "nav.db": {ar:"قاعدة البيانات", en:"Database"},
+  "nav.cta": {ar:"دخول المنصة", en:"Portal Login"},
   /* ---------- shared: footer ---------- */
   "foot.tagline": {ar:"توأم رقمي لحالة الكبد، يتحدّث مع كل زيارة — أداة مساندة بيد الطبيب.", en:"A digital twin of each patient's liver, updated at every visit — a decision-support tool in the physician's hand."},
   "foot.site": {ar:"الموقع", en:"Site"},

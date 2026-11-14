@@ -163,7 +163,7 @@ function tryLogin(user, pass){
 function logout(){
   sess = null; saveSession();
   closeDrawer(true); closeNew();
-  showLogin();
+  window.location.href = "login.html";
 }
 function enterApp(){
   $("#login-view").hidden = true;

@@ -400,50 +400,166 @@ Object.assign(I18N, {
 let threeLiverMesh = null;
 let threeScene = null, threeCamera = null, threeRenderer = null;
 
+function buildLiverGeometry() {
+  // Build a realistic liver shape using BufferGeometry from scratch
+  // Liver shape: wedge-like, right lobe much larger than left, inferior concave
+  const geo = new THREE.BufferGeometry();
+  const vertices = [];
+  const indices = [];
+  const normals = [];
+
+  // We'll create a parametric liver shape by distorting a sphere
+  // using liver-specific morphology:
+  // - Right lobe: large, bulbous (x > 0)
+  // - Left lobe: flat, tapered (x < 0)
+  // - Inferior surface: concave (gallbladder fossa, porta hepatis)
+  // - Superior surface: convex dome (diaphragmatic)
+  // - Posterior: notched
+
+  const rows = 80, cols = 80;
+  for (let j = 0; j <= rows; j++) {
+    const theta = (j / rows) * Math.PI; // 0 to PI (poles)
+    for (let i = 0; i <= cols; i++) {
+      const phi = (i / cols) * 2 * Math.PI; // 0 to 2PI
+
+      let r = 2.4;
+      let x = r * Math.sin(theta) * Math.cos(phi);
+      let y = r * Math.cos(theta);
+      let z = r * Math.sin(theta) * Math.sin(phi);
+
+      // Right lobe: much larger (+x direction)
+      const rightFactor = x > 0 ? 1.0 + 0.55 * (x / r) : 1.0;
+      x *= rightFactor;
+
+      // Left lobe: flatten and taper
+      if (x < 0) {
+        const taper = 1.0 - 0.4 * Math.pow(-x / (2.4), 1.4);
+        x *= taper;
+        z *= (0.6 + 0.4 * taper);
+        y *= 0.85;
+      }
+
+      // Superior (top) dome - diaphragmatic surface convex
+      if (y > 0) {
+        y *= (1.0 + 0.18 * Math.pow(y / r, 1.5));
+      }
+
+      // Inferior (bottom) surface - visceral/concave
+      if (y < -0.5) {
+        const depth = (-y - 0.5) / 2.0;
+        // Create porta hepatis notch (medial)
+        const portaInfluence = Math.exp(-8 * (x * x + z * z) / (r * r));
+        y += depth * 0.35 * portaInfluence;
+        // Gallbladder fossa (right of porta)
+        const gbFossa = Math.exp(-12 * Math.pow(x - 0.7, 2) / (r * r) - 10 * z * z / (r * r));
+        y += 0.2 * depth * gbFossa;
+      }
+
+      // Anterior edge - sharp inferior margin
+      if (z > 1.2 && y < 0.2) {
+        z *= 0.88;
+        y -= 0.1 * Math.exp(-3 * z * z / (r * r));
+      }
+
+      // Caudate lobe bump (posterior, medial)
+      if (x > -0.4 && x < 0.6 && z < -1.0 && y > -0.3 && y < 0.5) {
+        const caudateDist = Math.sqrt(Math.pow(x - 0.1, 2) + Math.pow(z + 1.4, 2));
+        if (caudateDist < 0.9) {
+          const bump = 0.3 * Math.exp(-2 * caudateDist);
+          z -= bump;
+        }
+      }
+
+      // Global: flatten z-depth (liver is not a ball, it's flat-ish)
+      z *= 0.62;
+
+      vertices.push(x, y, z);
+      normals.push(0, 0, 1); // placeholder, recomputed below
+    }
+  }
+
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const a = j * (cols + 1) + i;
+      const b = a + 1;
+      const c = a + (cols + 1);
+      const d = c + 1;
+      indices.push(a, b, c);
+      indices.push(b, d, c);
+    }
+  }
+
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function initThreeLiver() {
   const container = document.getElementById("threejs-liver-container");
   if (!container || threeRenderer || typeof THREE === "undefined") return;
   const w = container.clientWidth || 600;
   const h = container.clientHeight || 420;
   threeScene = new THREE.Scene();
-  threeCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
-  threeCamera.position.set(0, 0, 7.2);
+  threeCamera = new THREE.PerspectiveCamera(40, w / h, 0.1, 1000);
+  threeCamera.position.set(0.8, 0.5, 8.5);
+  threeCamera.lookAt(0.3, 0, 0);
 
   threeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   threeRenderer.setSize(w, h);
   threeRenderer.setPixelRatio(window.devicePixelRatio || 1);
+  threeRenderer.shadowMap.enabled = true;
   container.appendChild(threeRenderer.domElement);
 
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+  // Richer anatomical lighting
+  const ambientLight = new THREE.AmbientLight(0xfff4e8, 0.5);
   threeScene.add(ambientLight);
-  const dirLight = new THREE.DirectionalLight(0x45AAA6, 1.4);
-  dirLight.position.set(5, 5, 5);
-  threeScene.add(dirLight);
-  const rimLight = new THREE.DirectionalLight(0x1C3854, 1.0);
-  rimLight.position.set(-5, -5, -2);
+  const keyLight = new THREE.DirectionalLight(0xffeedd, 1.6);
+  keyLight.position.set(4, 6, 5);
+  keyLight.castShadow = true;
+  threeScene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0x88ccbb, 0.8);
+  fillLight.position.set(-5, 2, 3);
+  threeScene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0x1C3854, 0.6);
+  rimLight.position.set(-3, -4, -4);
   threeScene.add(rimLight);
+  const backLight = new THREE.PointLight(0xffaa55, 0.4, 20);
+  backLight.position.set(0, -3, -4);
+  threeScene.add(backLight);
 
-  const geometry = new THREE.SphereGeometry(2.3, 64, 64);
-  const pos = geometry.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i);
-    let y = pos.getY(i);
-    let z = pos.getZ(i);
-    x *= (x > 0 ? 1.35 : 0.85);
-    y *= 0.72;
-    z *= 0.65;
-    pos.setXYZ(i, x, y, z);
-  }
-  geometry.computeVertexNormals();
+  // Build realistic liver geometry
+  const geometry = buildLiverGeometry();
 
+  // Liver tissue material: deep mahogany-red with subsurface-like look
   const material = new THREE.MeshStandardMaterial({
-    color: 0x9a3412,
-    roughness: 0.45,
-    metalness: 0.2
+    color: 0x8B1A1A,
+    roughness: 0.52,
+    metalness: 0.08,
+    envMapIntensity: 0.3
   });
 
   threeLiverMesh = new THREE.Mesh(geometry, material);
+  threeLiverMesh.rotation.x = 0.15;
+  threeLiverMesh.rotation.y = -0.3;
   threeScene.add(threeLiverMesh);
+
+  // Add hepatic vessels (inferior vena cava suggestion)
+  const vcaGeo = new THREE.CylinderGeometry(0.12, 0.10, 2.2, 12);
+  const vcaMat = new THREE.MeshStandardMaterial({ color: 0x4a0e0e, roughness: 0.3, metalness: 0.1 });
+  const vcaMesh = new THREE.Mesh(vcaGeo, vcaMat);
+  vcaMesh.position.set(0.05, 0.1, -0.7);
+  vcaMesh.rotation.z = 0.05;
+  threeLiverMesh.add(vcaMesh);
+
+  // Portal vein (right branch)
+  const pvGeo = new THREE.CylinderGeometry(0.08, 0.06, 1.4, 10);
+  const pvMat = new THREE.MeshStandardMaterial({ color: 0x5c1515, roughness: 0.35, metalness: 0.1 });
+  const pvMesh = new THREE.Mesh(pvGeo, pvMat);
+  pvMesh.position.set(0.6, -0.3, -0.5);
+  pvMesh.rotation.z = 0.5;
+  threeLiverMesh.add(pvMesh);
 
   let isDragging = false, prevPos = { x: 0, y: 0 };
   container.addEventListener('mousedown', (e) => { isDragging = true; prevPos = { x: e.clientX, y: e.clientY }; });
@@ -496,33 +612,40 @@ function setThreeStage(stage) {
     b.classList.toggle("on", b.getAttribute("data-st") === stage);
   });
 
+  // Realistic liver colors by fibrosis stage:
+  // F0 = normal liver (deep red-brown), F4 = cirrhotic (dark nodular)
   if (stage === 'F0') {
-    mat.color.setHex(0xb91c1c);
-    mat.roughness = 0.25;
+    mat.color.setHex(0x8B2222); // healthy liver red
+    mat.roughness = 0.28;
+    mat.metalness = 0.06;
     if (stiff) stiff.textContent = "4.2 kPa";
     if (nod) nod.textContent = "0.04 / 1.0";
     if (vol) vol.textContent = "1,480 cm³";
   } else if (stage === 'F1') {
-    mat.color.setHex(0xa83216);
-    mat.roughness = 0.35;
+    mat.color.setHex(0x7A1E1E); // slight steatosis
+    mat.roughness = 0.38;
+    mat.metalness = 0.07;
     if (stiff) stiff.textContent = "5.8 kPa";
     if (nod) nod.textContent = "0.18 / 1.0";
     if (vol) vol.textContent = "1,510 cm³";
   } else if (stage === 'F2') {
-    mat.color.setHex(0x9a3412);
-    mat.roughness = 0.45;
+    mat.color.setHex(0x6B1A1A); // moderate fibrosis
+    mat.roughness = 0.52;
+    mat.metalness = 0.08;
     if (stiff) stiff.textContent = "7.8 kPa";
     if (nod) nod.textContent = "0.38 / 1.0";
     if (vol) vol.textContent = "1,540 cm³";
   } else if (stage === 'F3') {
-    mat.color.setHex(0x853212);
-    mat.roughness = 0.65;
+    mat.color.setHex(0x5C1414); // advanced fibrosis, darker
+    mat.roughness = 0.70;
+    mat.metalness = 0.10;
     if (stiff) stiff.textContent = "11.4 kPa";
     if (nod) nod.textContent = "0.62 / 1.0";
     if (vol) vol.textContent = "1,580 cm³";
   } else {
-    mat.color.setHex(0x712a0d);
-    mat.roughness = 0.85;
+    mat.color.setHex(0x3D0D0D); // cirrhosis: very dark, rough
+    mat.roughness = 0.90;
+    mat.metalness = 0.12;
     if (stiff) stiff.textContent = "17.9 kPa";
     if (nod) nod.textContent = "0.88 / 1.0";
     if (vol) vol.textContent = "1,390 cm³";

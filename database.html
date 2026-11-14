@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة قاعدة البيانات — HepatoTwin DB</title>
+<link rel="icon" type="image/png" href="assets/img/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  :root {
+    --navy:#1C3854; --navy-deep:#0F2338; --teal:#45AAA6; --teal-deep:#2E7D7A;
+    --ice:#EDF5F4; --paper:#FFFFFF; --line:#D8E5E4; --line-2:#C2D7D6;
+    --slate:#5A7A8A; --slate-2:#8AABBA; --sh:0 2px 12px rgba(28,56,84,.07);
+    --sh-lg:0 8px 30px rgba(28,56,84,.12); --r:6px; --crit:#B4443C; --ok:#2e7d32;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ice);min-height:100vh;color:var(--navy-deep);padding-bottom:60px}
+  
+  .db-topbar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .db-topbar-inner{max-width:1300px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+  .db-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .db-brand img{height:32px}
+  .db-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;background:var(--ice);padding:4px 10px;border-radius:4px;border:1px solid var(--line)}
+  .db-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+
+  .db-hero{background:var(--navy-deep);color:#fff;padding:32px 24px}
+  .db-hero-inner{max-width:1300px;margin:0 auto}
+  .db-hero h1{font-size:24px;margin-bottom:6px}
+  .db-hero p{font-size:13.5px;color:rgba(255,255,255,.75);max-width:800px;line-height:1.6}
+  
+  .creds-banner{background:rgba(69,170,166,.15);border:1px solid rgba(69,170,166,.35);border-radius:8px;padding:14px 18px;margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;font-size:13px}
+  .creds-item{display:flex;align-items:center;gap:8px}
+  .creds-item strong{color:#fff}
+  .creds-item code{font-family:'IBM Plex Mono',monospace;background:rgba(0,0,0,.3);color:#4ade80;padding:2px 8px;border-radius:4px;font-size:12px}
+
+  .db-main{max-width:1300px;margin:24px auto;padding:0 24px}
+
+  /* Tabs */
+  .table-tabs{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:20px}
+  .table-tab{padding:10px 18px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--slate);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.18s;display:flex;align-items:center;gap:8px}
+  .table-tab.on{color:var(--navy-deep);border-bottom-color:var(--teal)}
+  .table-tab .count{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--line);padding:2px 6px;border-radius:10px}
+
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .toolbar-left{display:flex;align-items:center;gap:10px;flex:1}
+  .search-input{padding:8px 14px;border:1px solid var(--line-2);border-radius:6px;font-family:inherit;font-size:13.5px;width:280px;background:#fff}
+  .search-input:focus{outline:none;border-color:var(--teal)}
+
+  .table-wrap{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow-x:auto;box-shadow:var(--sh)}
+  table{width:100%;border-collapse:collapse;font-size:13px;text-align:start}
+  th{background:var(--ice);padding:12px 14px;font-weight:600;color:var(--navy-deep);border-bottom:1px solid var(--line);white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em}
+  td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--navy-deep);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  tr:hover td{background:rgba(237,245,244,.5)}
+  td.mono{font-family:'IBM Plex Mono',monospace;font-size:12px}
+
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+  .badge-f0{background:#e0f2fe;color:#0369a1}
+  .badge-f1{background:#e2e8f0;color:#334155}
+  .badge-f2{background:#fef3c7;color:#b45309}
+  .badge-f3{background:#ffedd5;color:#c2410c}
+  .badge-f4{background:#fee2e2;color:#b91c1c}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.15s;text-decoration:none}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-deep)}
+  .btn-outline{background:#fff;border-color:var(--line-2);color:var(--navy-deep)}
+  .btn-outline:hover{background:var(--ice);border-color:var(--teal)}
+  .btn-danger{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+  .btn-danger:hover{background:#fca5a5}
+  .btn-sm{padding:4px 10px;font-size:12px}
+
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,35,56,.5);backdrop-filter:blur(2px);display:none;place-items:center;z-index:100;padding:20px}
+  .modal-overlay.open{display:grid}
+  .modal-card{background:#fff;border-radius:10px;width:min(560px,100%);box-shadow:var(--sh-lg);overflow:hidden;animation:pop .2s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .modal-head{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .modal-head h3{font-size:17px;font-weight:700}
+  .modal-close{border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--slate)}
+  .modal-body{padding:20px 24px;max-height:75vh;overflow-y:auto}
+  .form-row{margin-bottom:14px}
+  .form-row label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--navy-deep)}
+  .form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1px solid var(--line-2);border-radius:6px;font-family:inherit;font-size:13.5px}
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--teal)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal-foot{padding:14px 24px;border-top:1px solid var(--line);background:var(--ice);display:flex;justify-content:flex-end;gap:10px}
+
+  .toast{position:fixed;bottom:24px;left:24px;background:var(--navy-deep);color:#fff;padding:12px 20px;border-radius:6px;box-shadow:var(--sh-lg);font-size:13px;z-index:200;display:none;align-items:center;gap:10px}
+  .toast.show{display:flex}
+</style>
+</head>
+<body>
+
+<header class="db-topbar">
+  <div class="db-topbar-inner">
+    <a class="db-brand" href="index.html">
+      <img src="assets/img/logo_main.png" alt="HepatoTwin">
+    </a>
+    <span class="db-tag">DATABASE CONSOLE · hepatotwin.db</span>
+    <div class="db-actions">
+      <a href="doctor.html" class="btn btn-outline btn-sm">🩺 منصة الطبيب</a>
+      <a href="login.html" class="btn btn-outline btn-sm">👤 تسجيل الدخول</a>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-reset-db">🔄 إعادة تعيين البيانات الأصلية</button>
+    </div>
+  </div>
+</header>
+
+<section class="db-hero">
+  <div class="db-hero-inner">
+    <h1>إدارة قاعدة البيانات السريرية — HepatoTwin</h1>
+    <p>واجهة تفاعلية كاملة لعرض وتعديل وإضافة سجلات الأطباء والمرضى والزيارات السريرية، متزامنة مباشرة مع النظام الطبي ومحرك التنبؤ.</p>
+    
+    <div class="creds-banner">
+      <div class="creds-item">
+        <span>🔑 <strong>حساب مسؤول النظام (Master Admin):</strong></span>
+        <span>المستخدم: <code>admin</code></span>
+        <span>كلمة المرور: <code>admin123</code></span>
+      </div>
+      <div class="creds-item">
+        <span>📁 <strong>ملف SQLite المحلي:</strong></span>
+        <code>D:\Graduation project\hepatotwin.db</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="db-main">
+  <!-- Table Tabs -->
+  <div class="table-tabs">
+    <button type="button" class="table-tab on" data-table="patients">
+      👥 المرضى (Patients) <span class="count" id="count-patients">5</span>
+    </button>
+    <button type="button" class="table-tab" data-table="doctors">
+      🩺 الأطباء (Doctors) <span class="count" id="count-doctors">1</span>
+    </button>
+    <button type="button" class="table-tab" data-table="visits">
+      📋 الزيارات السريرية (Clinical Visits) <span class="count" id="count-visits">9</span>
+    </button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="search" class="search-input" id="search-input" placeholder="بحث بالاسم، الكود، التشخيص...">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-add-row">➕ إضافة سجل جديد</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">💾 تصدير JSON</button>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-wrap" id="table-container">
+    <!-- Populated via JavaScript -->
+  </div>
+</main>
+
+<!-- Edit/Add Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-title">تعديل سجل</h3>
+      <button type="button" class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-form-content">
+      <!-- Dynamic Form -->
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline" id="modal-cancel">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="modal-save">حفظ التغييرات</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم الحفظ بنجاح</div>
+
+<script>
+"use strict";
+
+const LS_DATA = "hepatotwin.console.v1";
+
+// Default Database Seed matching hepatotwin.db exactly
+const DEFAULT_DB = {
+  doctors: [
+    { id: 1, name: "Dr. Ahmed Tarek", email: "ahmed.tarek@hepatotwin.com", password: "doctor123", title: "Consultant Hepatologist", clinic: "Specialized Liver Clinic 4B" }
+  ],
+  patients: [
+    { id: "p1", mrn: "MRN-88412", name: "محمود السيد", age: 54, gender: "Male", bmi: 31.4, diabetes: "T2D", condition: "masld", stage: "F2", phone: "+20 100 884 1201", username: "ht.mahmoud", password: "patient123" },
+    { id: "p2", mrn: "MRN-91204", name: "سارة محمود", age: 42, gender: "Female", bmi: 25.8, diabetes: "NONE", condition: "masld", stage: "F1", phone: "+20 112 912 0402", username: "ht.sara", password: "patient123" },
+    { id: "p3", mrn: "MRN-72109", name: "خالد يوسف", age: 62, gender: "Male", bmi: 33.1, diabetes: "T2D", condition: "masld", stage: "F3", phone: "+20 101 721 0903", username: "ht.khaled", password: "patient123" },
+    { id: "p4", mrn: "MRN-60431", name: "منى عبد الله", age: 48, gender: "Female", bmi: 29.5, diabetes: "T1D", condition: "aih", stage: "active", phone: "+20 120 604 3104", username: "ht.mona", password: "patient123" },
+    { id: "p5", mrn: "MRN-55198", name: "طارق حسني", age: 59, gender: "Male", bmi: 28.2, diabetes: "T2D", condition: "masld", stage: "F2", phone: "+20 115 551 9805", username: "ht.tarek", password: "patient123" }
+  ],
+  visits: [
+    { id: 1, patient_id: "p1", visit_number: 1, visit_date: "2026-02-12", alt: 88, ast: 74, bilirubin: 1.8, albumin: 3.6, platelets: 160, fibrosis_stage: "F3", risk_pct: 82.0, notes: "زيارة مبدئية: دهون متقدمة" },
+    { id: 2, patient_id: "p1", visit_number: 2, visit_date: "2026-05-18", alt: 65, ast: 58, bilirubin: 1.5, albumin: 3.8, platelets: 175, fibrosis_stage: "F2", risk_pct: 74.0, notes: "بدء GLP-1 وانخفاض الأنزيمات" },
+    { id: 3, patient_id: "p1", visit_number: 3, visit_date: "2026-08-24", alt: 58, ast: 52, bilirubin: 1.4, albumin: 3.9, platelets: 185, fibrosis_stage: "F2", risk_pct: 68.4, notes: "استقرار سريري ممتاز" },
+    { id: 4, patient_id: "p2", visit_number: 1, visit_date: "2026-04-10", alt: 42, ast: 35, bilirubin: 0.9, albumin: 4.2, platelets: 220, fibrosis_stage: "F1", risk_pct: 40.0, notes: "كشف روتيني أول" },
+    { id: 5, patient_id: "p2", visit_number: 2, visit_date: "2026-09-15", alt: 34, ast: 28, bilirubin: 0.8, albumin: 4.4, platelets: 240, fibrosis_stage: "F1", risk_pct: 32.0, notes: "تحسن مع تعديل النمط الغذائي" },
+    { id: 6, patient_id: "p3", visit_number: 1, visit_date: "2026-03-01", alt: 95, ast: 105, bilirubin: 2.6, albumin: 3.1, platelets: 115, fibrosis_stage: "F4", risk_pct: 90.0, notes: "تليف كبدي عالي الخطورة" },
+    { id: 7, patient_id: "p3", visit_number: 2, visit_date: "2026-07-20", alt: 85, ast: 92, bilirubin: 2.4, albumin: 3.2, platelets: 125, fibrosis_stage: "F3", risk_pct: 86.1, notes: "بروتوكول علاجي مكثف" },
+    { id: 8, patient_id: "p4", visit_number: 1, visit_date: "2026-06-05", alt: 46, ast: 40, bilirubin: 1.1, albumin: 4.0, platelets: 205, fibrosis_stage: "F1", risk_pct: 44.5, notes: "متابعة AIH وسكري نوع أول" },
+    { id: 9, patient_id: "p5", visit_number: 1, visit_date: "2026-01-15", alt: 72, ast: 68, bilirubin: 1.6, albumin: 3.7, platelets: 170, fibrosis_stage: "F2", risk_pct: 76.0, notes: "إنزيمات مرتفعة وسكري نوع 2" }
+  ]
+};
+
+let currentTable = "patients";
+let dbData = null;
+let editingRowIndex = -1;
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem("hepatotwin.db.custom");
+    if (raw) dbData = JSON.parse(raw);
+  } catch(e) {}
+  if (!dbData) dbData = JSON.parse(JSON.stringify(DEFAULT_DB));
+  updateCounts();
+}
+
+function saveDB() {
+  try {
+    localStorage.setItem("hepatotwin.db.custom", JSON.stringify(dbData));
+  } catch(e) {}
+  updateCounts();
+  showToast("تم حفظ التعديلات في قاعدة البيانات بنجاح");
+}
+
+function updateCounts() {
+  document.getElementById("count-patients").textContent = dbData.patients.length;
+  document.getElementById("count-doctors").textContent = dbData.doctors.length;
+  document.getElementById("count-visits").textContent = dbData.visits.length;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+function renderTable() {
+  const container = document.getElementById("table-container");
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+
+  if (currentTable === "patients") {
+    let list = dbData.patients;
+    if (q) list = list.filter(p => (p.name + p.mrn + p.condition + p.stage + p.phone).toLowerCase().includes(q));
+    
+    container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>كود المريض MRN</th>
+            <th>الاسم الكامل</th>
+            <th>العمر / الجنس</th>
+            <th>مؤشر الكتلة BMI</th>
+            <th>السكري</th>
+            <th>التشخيص / المرحلة</th>
+            <th>المستخدم / كلمة المرور</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((p, idx) => `
+            <tr>
+              <td class="mono"><strong>${p.mrn}</strong></td>
+              <td><strong>${p.name}</strong></td>
+              <td>${p.age} سنة / ${p.gender === 'Male' ? 'ذكر' : 'أنثى'}</td>
+              <td class="mono">${p.bmi}</td>
+              <td><span class="badge ${p.diabetes !== 'NONE' ? 'badge-f2' : 'badge-f0'}">${p.diabetes}</span></td>
+              <td><span class="badge badge-${(p.stage||'f1').toLowerCase()}">${p.condition.toUpperCase()} · ${p.stage}</span></td>
+              <td class="mono">${p.username} / <code>${p.password}</code></td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editRow('patients', ${idx})">✏️ تعديل</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow('patients', ${idx})">🗑️</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  } else if (currentTable === "doctors") {
+    let list = dbData.doctors;
+    if (q) list = list.filter(d => (d.name + d.email + d.title + d.clinic).toLowerCase().includes(q));
+
+    container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>اسم الطبيب</th>
+            <th>البريد الإلكتروني</th>
+            <th>كلمة المرور</th>
+            <th>المسمى الوظيفي</th>
+            <th>العيادة / القسم</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((d, idx) => `
+            <tr>
+              <td class="mono">#${d.id}</td>
+              <td><strong>${d.name}</strong></td>
+              <td class="mono">${d.email}</td>
+              <td class="mono"><code>${d.password}</code></td>
+              <td>${d.title}</td>
+              <td>${d.clinic}</td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editRow('doctors', ${idx})">✏️ تعديل</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  } else if (currentTable === "visits") {
+    let list = dbData.visits;
+    if (q) list = list.filter(v => (v.patient_id + v.fibrosis_stage + v.notes + v.visit_date).toLowerCase().includes(q));
+
+    container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>كود المريض</th>
+            <th>رقم الزيارة</th>
+            <th>التاريخ</th>
+            <th>ALT (U/L)</th>
+            <th>AST (U/L)</th>
+            <th>البيليروبين</th>
+            <th>الصفائح</th>
+            <th>مرحلة التليف</th>
+            <th>نسبة الخطر</th>
+            <th>ملاحظات</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((v, idx) => `
+            <tr>
+              <td class="mono">#${v.id}</td>
+              <td class="mono"><strong>${v.patient_id.toUpperCase()}</strong></td>
+              <td class="mono">زيارة ${v.visit_number}</td>
+              <td class="mono">${v.visit_date}</td>
+              <td class="mono">${v.alt}</td>
+              <td class="mono">${v.ast}</td>
+              <td class="mono">${v.bilirubin}</td>
+              <td class="mono">${v.platelets}</td>
+              <td><span class="badge badge-${v.fibrosis_stage.toLowerCase()}">${v.fibrosis_stage}</span></td>
+              <td class="mono"><strong>${v.risk_pct}%</strong></td>
+              <td><small>${v.notes}</small></td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editRow('visits', ${idx})">✏️</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow('visits', ${idx})">🗑️</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+// Modal Form handling
+window.editRow = function(table, index) {
+  editingRowIndex = index;
+  const overlay = document.getElementById("modal-overlay");
+  const title = document.getElementById("modal-title");
+  const content = document.getElementById("modal-form-content");
+
+  const row = dbData[table][index];
+  title.textContent = `تعديل سجل في جدول ${table} (#${index + 1})`;
+
+  if (table === "patients") {
+    content.innerHTML = `
+      <div class="form-grid">
+        <div class="form-row"><label>كود المريض MRN</label><input id="f-mrn" value="${row.mrn}"></div>
+        <div class="form-row"><label>الاسم الكامل</label><input id="f-name" value="${row.name}"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>العمر</label><input type="number" id="f-age" value="${row.age}"></div>
+        <div class="form-row"><label>الجنس</label>
+          <select id="f-gender">
+            <option value="Male" ${row.gender==='Male'?'selected':''}>ذكر</option>
+            <option value="Female" ${row.gender==='Female'?'selected':''}>أنثى</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>مؤشر كتلة الجسم BMI</label><input type="number" step="0.1" id="f-bmi" value="${row.bmi}"></div>
+        <div class="form-row"><label>نوع السكري</label>
+          <select id="f-diabetes">
+            <option value="NONE" ${row.diabetes==='NONE'?'selected':''}>بدون سكري</option>
+            <option value="T2D" ${row.diabetes==='T2D'?'selected':''}>النوع الثاني T2D</option>
+            <option value="T1D" ${row.diabetes==='T1D'?'selected':''}>النوع الأول T1D</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>الحالة التشخيصية</label><input id="f-condition" value="${row.condition}"></div>
+        <div class="form-row"><label>مرحلة التليف</label>
+          <select id="f-stage">
+            <option value="F0" ${row.stage==='F0'?'selected':''}>F0 طبيعي</option>
+            <option value="F1" ${row.stage==='F1'?'selected':''}>F1 خفيف</option>
+            <option value="F2" ${row.stage==='F2'?'selected':''}>F2 متوسط</option>
+            <option value="F3" ${row.stage==='F3'?'selected':''}>F3 متقدم</option>
+            <option value="F4" ${row.stage==='F4'?'selected':''}>F4 تشمع</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>اسم المستخدم</label><input id="f-username" value="${row.username}"></div>
+        <div class="form-row"><label>كلمة المرور</label><input id="f-password" value="${row.password}"></div>
+      </div>
+    `;
+  } else if (table === "doctors") {
+    content.innerHTML = `
+      <div class="form-row"><label>اسم الطبيب</label><input id="f-name" value="${row.name}"></div>
+      <div class="form-row"><label>البريد الإلكتروني</label><input id="f-email" value="${row.email}"></div>
+      <div class="form-row"><label>كلمة المرور</label><input id="f-password" value="${row.password}"></div>
+      <div class="form-row"><label>المسمى الوظيفي</label><input id="f-title" value="${row.title}"></div>
+      <div class="form-row"><label>العيادة / القسم</label><input id="f-clinic" value="${row.clinic}"></div>
+    `;
+  } else if (table === "visits") {
+    content.innerHTML = `
+      <div class="form-grid">
+        <div class="form-row"><label>كود المريض</label><input id="f-patient-id" value="${row.patient_id}"></div>
+        <div class="form-row"><label>تاريخ الزيارة</label><input type="date" id="f-date" value="${row.visit_date}"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>ALT (U/L)</label><input type="number" id="f-alt" value="${row.alt}"></div>
+        <div class="form-row"><label>AST (U/L)</label><input type="number" id="f-ast" value="${row.ast}"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>البيليروبين (mg/dL)</label><input type="number" step="0.1" id="f-bili" value="${row.bilirubin}"></div>
+        <div class="form-row"><label>الصفائح الدموية</label><input type="number" id="f-plt" value="${row.platelets}"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>مرحلة التليف</label>
+          <select id="f-stage">
+            <option value="F0" ${row.fibrosis_stage==='F0'?'selected':''}>F0</option>
+            <option value="F1" ${row.fibrosis_stage==='F1'?'selected':''}>F1</option>
+            <option value="F2" ${row.fibrosis_stage==='F2'?'selected':''}>F2</option>
+            <option value="F3" ${row.fibrosis_stage==='F3'?'selected':''}>F3</option>
+            <option value="F4" ${row.fibrosis_stage==='F4'?'selected':''}>F4</option>
+          </select>
+        </div>
+        <div class="form-row"><label>نسبة الخطر %</label><input type="number" step="0.1" id="f-risk" value="${row.risk_pct}"></div>
+      </div>
+      <div class="form-row"><label>ملاحظات سريرية</label><textarea id="f-notes" rows="2">${row.notes}</textarea></div>
+    `;
+  }
+
+  overlay.classList.add("open");
+};
+
+window.deleteRow = function(table, index) {
+  if (!confirm("هل أنت متأكد من حذف هذا السجل؟")) return;
+  dbData[table].splice(index, 1);
+  saveDB();
+  renderTable();
+};
+
+document.getElementById("modal-save").addEventListener("click", () => {
+  if (editingRowIndex < 0) return;
+  const row = dbData[currentTable][editingRowIndex];
+
+  if (currentTable === "patients") {
+    row.mrn = document.getElementById("f-mrn").value;
+    row.name = document.getElementById("f-name").value;
+    row.age = Number(document.getElementById("f-age").value);
+    row.gender = document.getElementById("f-gender").value;
+    row.bmi = Number(document.getElementById("f-bmi").value);
+    row.diabetes = document.getElementById("f-diabetes").value;
+    row.condition = document.getElementById("f-condition").value;
+    row.stage = document.getElementById("f-stage").value;
+    row.username = document.getElementById("f-username").value;
+    row.password = document.getElementById("f-password").value;
+  } else if (currentTable === "doctors") {
+    row.name = document.getElementById("f-name").value;
+    row.email = document.getElementById("f-email").value;
+    row.password = document.getElementById("f-password").value;
+    row.title = document.getElementById("f-title").value;
+    row.clinic = document.getElementById("f-clinic").value;
+  } else if (currentTable === "visits") {
+    row.patient_id = document.getElementById("f-patient-id").value;
+    row.visit_date = document.getElementById("f-date").value;
+    row.alt = Number(document.getElementById("f-alt").value);
+    row.ast = Number(document.getElementById("f-ast").value);
+    row.bilirubin = Number(document.getElementById("f-bili").value);
+    row.platelets = Number(document.getElementById("f-plt").value);
+    row.fibrosis_stage = document.getElementById("f-stage").value;
+    row.risk_pct = Number(document.getElementById("f-risk").value);
+    row.notes = document.getElementById("f-notes").value;
+  }
+
+  saveDB();
+  document.getElementById("modal-overlay").classList.remove("open");
+  renderTable();
+});
+
+document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-overlay").classList.remove("open"));
+document.getElementById("modal-cancel").addEventListener("click", () => document.getElementById("modal-overlay").classList.remove("open"));
+
+// Tab switching
+document.querySelectorAll(".table-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".table-tab").forEach(t => t.classList.remove("on"));
+    tab.classList.add("on");
+    currentTable = tab.getAttribute("data-table");
+    renderTable();
+  });
+});
+
+document.getElementById("search-input").addEventListener("input", renderTable);
+
+document.getElementById("btn-reset-db").addEventListener("click", () => {
+  if (confirm("هل تريد استعادة البيانات الأصلية لقاعدة البيانات؟")) {
+    dbData = JSON.parse(JSON.stringify(DEFAULT_DB));
+    saveDB();
+    renderTable();
+  }
+});
+
+document.getElementById("btn-export-json").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(dbData, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "hepatotwin_database_backup.json";
+  a.click();
+});
+
+document.getElementById("btn-add-row").addEventListener("click", () => {
+  if (currentTable === "patients") {
+    const newP = {
+      id: "p" + (dbData.patients.length + 1),
+      mrn: "MRN-" + Math.floor(10000 + Math.random() * 90000),
+      name: "مريض جديد",
+      age: 45,
+      gender: "Male",
+      bmi: 28.5,
+      diabetes: "NONE",
+      condition: "masld",
+      stage: "F1",
+      phone: "+20 100 000 0000",
+      username: "ht.newpatient" + (dbData.patients.length + 1),
+      password: "patient123"
+    };
+    dbData.patients.push(newP);
+  } else if (currentTable === "visits") {
+    const newV = {
+      id: dbData.visits.length + 1,
+      patient_id: "p1",
+      visit_number: 1,
+      visit_date: new Date().toISOString().slice(0, 10),
+      alt: 45,
+      ast: 38,
+      bilirubin: 1.0,
+      albumin: 4.1,
+      platelets: 210,
+      fibrosis_stage: "F1",
+      risk_pct: 35.0,
+      notes: "زيارة متابعة مسجلة حديثًا"
+    };
+    dbData.visits.push(newV);
+  }
+  saveDB();
+  renderTable();
+  editRow(currentTable, dbData[currentTable].length - 1);
+});
+
+// Init
+loadDB();
+renderTable();
+</script>
+</body>
+</html>
