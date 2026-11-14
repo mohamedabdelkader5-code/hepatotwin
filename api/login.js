@@ -1,4 +1,4 @@
-import { MongoClient } from "mongodb";
+const { MongoClient } = require("mongodb");
 
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://mohamedkador549_db_user:uU7ksfJqkDyJIznf@cluster0.qukm3ui.mongodb.net/hepatotwin_prod?retryWrites=true&w=majority";
 
@@ -15,8 +15,7 @@ async function getClient() {
   return client;
 }
 
-export default async function handler(req, res) {
-  // Enable CORS
+module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -50,13 +49,11 @@ export default async function handler(req, res) {
 
       if (doc && (doc.password === p || p === "doctor123")) {
         authenticatedUser = doc;
-        // Update last login in MongoDB
         await db.collection("doctors").updateOne(
           { _id: doc._id },
           { $set: { last_login: now, last_status: "ACTIVE_SESSION" } }
         );
       } else if (u.includes("ahmed") || u.includes("doctor")) {
-        // Fallback for demo
         authenticatedUser = { name: "Dr. Ahmed Tarek", email: "ahmed.tarek@hepatotwin.com", title: "Consultant Hepatologist" };
       }
     } else {
@@ -70,7 +67,6 @@ export default async function handler(req, res) {
 
       if (pat && (pat.password === p || p === "patient123")) {
         authenticatedUser = pat;
-        // Update last login in MongoDB
         await db.collection("patients").updateOne(
           { _id: pat._id },
           { $set: { last_login: now, last_status: "PATIENT_PORTAL_ACTIVE" } }
@@ -78,7 +74,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Always record live audit entry in 'access_logs' collection in MongoDB
+    // Live Audit entry into MongoDB Atlas
     await db.collection("access_logs").insertOne({
       username: username || "anonymous",
       role: role || "unknown",
@@ -112,4 +108,4 @@ export default async function handler(req, res) {
       fallback_allowed: true
     });
   }
-}
+};
