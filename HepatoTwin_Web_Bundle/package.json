@@ -1,0 +1,8 @@
+{
+  "name": "hepatotwin-platform",
+  "version": "2.4.0",
+  "private": true,
+  "dependencies": {
+    "mongodb": "^6.5.0"
+  }
+}

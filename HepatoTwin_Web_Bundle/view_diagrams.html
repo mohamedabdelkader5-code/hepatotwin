@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>HepatoTwin — معمارية النظام (System Architecture)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B1727; color: #E2E8F0; padding: 24px; }
+    .header { max-width: 1300px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1E293B; padding-bottom: 20px; flex-wrap: wrap; gap: 16px; }
+    .header h1 { font-size: 24px; color: #38BDF8; font-weight: 700; }
+    .header p { color: #94A3B8; font-size: 14px; margin-top: 6px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { background: #0284C7; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+    .btn:hover { background: #0369A1; }
+    .btn-secondary { background: #1E293B; color: #CBD5E1; border: 1px solid #334155; }
+    .btn-secondary:hover { background: #334155; }
+    .container { max-width: 1300px; margin: 0 auto 40px; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding: 24px; }
+    .card-title { font-size: 18px; font-weight: bold; color: #0F172A; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .img-wrap { width: 100%; overflow-x: auto; text-align: center; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; }
+    .img-wrap img { width: 100%; max-width: 1150px; height: auto; display: block; margin: 0 auto; }
+    .notice-box { max-width: 1300px; margin: 0 auto 24px; background: #0F2338; border: 1px solid #0284C7; border-radius: 10px; padding: 18px; font-size: 14px; line-height: 1.7; color: #E0F2FE; }
+    .notice-box b { color: #38BDF8; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1>🧬 HepatoTwin — معمارية النظام (System Architecture)</h1>
+      <p>تصميم مخصص لمشروع التخرج 2026 مطابق للشكل المطلوب بدقة</p>
+    </div>
+    <div class="btn-group">
+      <a href="HepatoTwin_Pictorial_Architecture.svg" download class="btn">⬇️ تحميل صورة المعمارية (SVG)</a>
+      <a href="HepatoTwin_Pictorial_Architecture.drawio" download class="btn btn-secondary">📐 تحميل ملف (draw.io)</a>
+      <button onclick="window.print()" class="btn btn-secondary">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    💡 <b>المواقع اللي تقدر ترفع عليها وتعدل فيها الملف:</b><br/>
+    1. <b>موقع draw.io (diagrams.net):</b> اسحب ملف <code>HepatoTwin_Pictorial_Architecture.drawio</code> وافتحه وهيشتغل معاك فوراً.<br/>
+    2. <b>موقع Canva أو Lucidchart أو Figma:</b> تقدر ترفع عليه ملف الـ <code>.svg</code> أو تستورد ملف draw.io مباشرة لتعديل الألوان والكتابة.<br/>
+    3. <b>برنامج PowerPoint أو Word:</b> تقدر تاخد ملف الـ <code>.svg</code> وتسحبه جوة البريزنتيشن أو الوورد وهيظهر بأعلى دقة ونقاء Vector بدون أي بكسلة.
+  </div>
+
+  <div class="container">
+    <div class="card-title">
+      <span>الشكل 1: معمارية النظام التوضيحية (Pictorial Architecture) — على نفس النمط المطلوب</span>
+      <span style="font-size: 13px; color: #64748B;">Client Side &lt;—&gt; Central Server &lt;—&gt; Server Side</span>
+    </div>
+    <div class="img-wrap">
+      <img src="HepatoTwin_Pictorial_Architecture.svg" alt="HepatoTwin Pictorial Architecture">
+    </div>
+  </div>
+
+</body>
+</html>

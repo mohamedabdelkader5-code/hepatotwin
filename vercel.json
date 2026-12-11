@@ -1,4 +1,15 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/platform", "destination": "/#simulation", "permanent": false },
+    { "source": "/science", "destination": "/#reconstruction", "permanent": false },
+    { "source": "/about", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/platform.html", "destination": "/index.html" },
+    { "source": "/science.html", "destination": "/index.html" },
+    { "source": "/about.html", "destination": "/index.html" }
+  ]
 }

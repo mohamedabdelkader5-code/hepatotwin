@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HepatoTwin — توأم رقمي للكبد: أداة مساندة قرار سريرية للطبيب للتنبؤ المبكر بخطر التليف الكبدي عبر تقييم MASLD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HepatoTwin">
+<meta property="og:title" content="HepatoTwin — التوأم الرقمي للكبد">
+<meta property="og:description" content="توأم رقمي للكبد: من ورقة أشعة غامضة إلى نموذج ثلاثي الأبعاد يُدرَس — أداة مساندة قرار سريرية للطبيب للتنبؤ المبكر بخطر التليف عبر تقييم MASLD.">
+<meta property="og:image" content="assets/img/og_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1C3854">
+<title>HepatoTwin — التوأم الرقمي للكبد</title>
+<link rel="icon" type="image/png" href="assets/img/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body data-page="index">
+
+<header class="site-head">
+  <div class="container inner">
+    <a class="brand" href="index.html" title="HepatoTwin الرئيسية"><img src="assets/img/logo_main.png" alt="HepatoTwin logo"></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a>
+      <a href="#reconstruction" data-i18n="nav.twin">التوأم الرقمي 3D</a>
+      <a href="#simulation" data-i18n="nav.sim">المحاكاة السريرية</a>
+      <a href="#workflow" data-i18n="nav.workflow">سير العمل</a>
+      <a href="contact.html" data-i18n="nav.contact">تواصل</a>
+    </nav>
+    <div class="head-actions">
+      <button class="lang-toggle" type="button">EN</button>
+      <a class="btn btn-ghost btn-sm" href="patient_app.html" style="border-color:var(--teal);color:var(--teal-deep);font-weight:700">📱 تطبيق المريض</a>
+      <a class="btn btn-primary btn-sm" href="login.html" data-i18n="nav.cta">دخول الطبيب</a>
+    </div>
+    <button class="nav-burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav">
+    <a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a>
+    <a href="#reconstruction" data-i18n="nav.twin">التوأم الرقمي 3D</a>
+    <a href="#simulation" data-i18n="nav.sim">المحاكاة السريرية</a>
+    <a href="#workflow" data-i18n="nav.workflow">سير العمل</a>
+    <a href="contact.html" data-i18n="nav.contact">تواصل</a>
+    <a href="login.html" class="btn btn-primary btn-sm" style="margin-top:8px;text-align:center" data-i18n="nav.cta">دخول المنصة</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container inner">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">مساندة القرار السريري للطبيب</span>
+      <h1 class="display" data-i18n="hero.h1">توأم <em>رقمي</em> لكبد كل مريض</h1>
+      <p class="lede" data-i18n="hero.lede">يحوّل HepatoTwin تحاليل وظائف الكبد الروتينية، ونتائج الألتراساوند، وحالة السكري، إلى تقدير كمّي واحتمالات واضحة لمخاطر الكبد الدهني MASLD والتليف — قبل حدوثه — داخل سير عمل الطبيب نفسه.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="login.html" data-i18n="hero.cta1">دخول منصة الطبيب</a>
+        <a class="btn btn-ghost" href="patient_app.html" style="border:1.5px solid var(--teal);color:var(--teal-deep);font-weight:700">📱 تطبيق المريض (Mobile App)</a>
+        <a class="btn btn-ghost" href="#simulation" data-i18n="hero.cta.sim">المحاكاة السريرية التفاعلية</a>
+      </div>
+      <p class="hero-note"><span class="mono">HT·01</span><span data-i18n="hero.note">أداة مساندة سريرية داخل العيادة — القرار النهائي دائمًا بيد الطبيب.</span></p>
+    </div>
+    <div class="hero-visual rv">
+      <div class="liver-stage">
+        <div class="scanline"></div>
+        <img class="stage-img" src="assets/img/twin_after.webp" alt="نموذج التوأم الرقمي للكبد — الأوعية الداخلية وعلامة تحديد مكان المشكلة" decoding="async" width="2048" height="1152">
+        <span class="stage-tag">DIGITAL TWIN · LIVER MODEL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAT STRIP ============ -->
+<div class="stat-strip">
+  <div class="container inner">
+    <div class="stat-cell"><b>5</b><span data-i18n="stat.1">مؤشرات وظائف الكبد الأساسية، من تحليل واحد روتيني</span></div>
+    <div class="stat-cell"><b>F<span class="accent">0–4</span></b><span data-i18n="stat.2">مراحل التليف المتتبَّعة داخل التوأم</span></div>
+    <div class="stat-cell"><b>6</b><span data-i18n="stat.3">خطوات من التقرير الورقي إلى قرار الطبيب</span></div>
+    <div class="stat-cell"><b>2</b><span data-i18n="stat.4">هدفان للنموذج: التنبؤ المسبق وتحديد المرحلة</span></div>
+  </div>
+</div>
+
+<!-- ============ RECONSTRUCTION: FILM → 3D TWIN ============ -->
+<section class="section tint" id="reconstruction">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="recon.eyebrow">قلب الفكرة</span>
+      <h2 class="h2" data-i18n="recon.h2">من ورقة أشعة غامضة… إلى نموذج ثلاثي الأبعاد يُدرَس</h2>
+      <p class="lede" data-i18n="recon.lede">الصورة التي يخرج بها المريض من التصوير ورقةٌ غير واضحة: تباين منخفض، حبيبات، وتفاصيل غارقة في الضباب. مهمة HepatoTwin أن يأخذ هذه الورقة ويعيد بناءها نموذجًا مجسّمًا واضحًا — يُقلَّب ويُدرَس من كل جهة، وتُعلَّم عليه مكان المشكلة قبل أن يُتَّخذ القرار.</p>
+    </div>
+
+    <div class="recon-frame rv">
+      <div class="recon-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span>SCAN A-17 · RECONSTRUCTION VIEWER</span>
+        <div class="recon-modes">
+          <button type="button" class="recon-mode-btn on" id="btn-mode-film" data-i18n="recon.state.film">ورقة الأشعة</button>
+          <button type="button" class="recon-mode-btn" id="btn-mode-2d" data-i18n="recon.tab.2d">المجسّم الرقمي (2D)</button>
+          <button type="button" class="recon-mode-btn" id="btn-mode-3d" data-i18n="recon.tab.3d">التوأم التفاعلي (3D WebGL)</button>
+        </div>
+        <span class="recon-status" id="recon-status">SCAN UPLOADED · READY</span>
+      </div>
+      <div class="recon-viewer" id="recon-viewer" role="region" data-i18n-label="recon.aria">
+        <!-- LAYER 1 : hazy paper radiograph (BEFORE) -->
+        <div class="recon-layer recon-before" aria-hidden="true">
+          <img src="assets/img/recon_before.webp" alt="" loading="lazy" decoding="async" width="2048" height="1152">
+        </div>
+        <!-- LAYER 2 : clear 3D digital twin (AFTER) + located-lesion overlays -->
+        <div class="recon-layer recon-after" aria-hidden="true">
+          <img src="assets/img/twin_after.webp" alt="" loading="lazy" decoding="async" width="2048" height="1152">
+          <span class="lesion-dot"></span>
+          <span class="lesion-chip"><b>FOCAL LESION · SEG VIII</b><i>14.2 MM · FOR REVIEW</i></span>
+          <span class="data-chip dc-1">ALT 34 U/L</span>
+          <span class="data-chip dc-2">US · STEATOSIS G2</span>
+        </div>
+        <!-- LAYER 3 : Interactive 3D WebGL Liver Twin (Three.js) -->
+        <div class="recon-layer recon-3d" id="recon-3d-layer" aria-hidden="true">
+          <div id="threejs-liver-container" class="recon-3d-canvas-wrap"></div>
+          <div class="recon-hint-3d mono" data-i18n="recon.drag.hint">اسحب الماوس لتدوير التوأم الرقمي 360°</div>
+          <div class="recon-3d-hud">
+            <button type="button" class="stage-btn" data-st="F0">F0 طبيعي</button>
+            <button type="button" class="stage-btn" data-st="F1">F1 خفيف</button>
+            <button type="button" class="stage-btn on" data-st="F2">F2 متوسط</button>
+            <button type="button" class="stage-btn" data-st="F3">F3 متقدم</button>
+            <button type="button" class="stage-btn" data-st="F4">F4 تشمع</button>
+          </div>
+          <div class="recon-3d-metrics">
+            <div class="recon-metric-item">
+              <span data-i18n="recon.stiffness">صلابة الأنسجة</span>
+              <b id="three-stiff">7.8 kPa</b>
+            </div>
+            <div class="recon-metric-item">
+              <span data-i18n="recon.nodularity">درجة العقيدات</span>
+              <b id="three-nod">0.38 / 1.0</b>
+            </div>
+            <div class="recon-metric-item">
+              <span data-i18n="recon.volume">حجم العضو</span>
+              <b id="three-vol">1,540 cm³</b>
+            </div>
+          </div>
+        </div>
+        <!-- sweeping reconstruction beam -->
+        <div class="recon-beam" id="recon-beam" aria-hidden="true"></div>
+        <!-- state chip -->
+        <span class="recon-state" id="recon-state" data-state="film" data-i18n="recon.state.film">ورقة الأشعة — غير واضحة</span>
+        <!-- the conversion button -->
+        <button class="recon-cta" id="recon-cta" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3.5M17.5 12H21M12 3v3.5M12 17.5V21"/><circle cx="12" cy="12" r="3.6"/></svg>
+          <span id="recon-cta-label" data-i18n="recon.cta">حوّل إلى مجسّم 3D</span>
+        </button>
+      </div>
+      <div class="recon-foot">
+        <p class="recon-hint"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg><span data-i18n="recon.hint">اضغط زر التحويل — وشاهد الأشعة الغامضة تتحول إلى نموذج 3D واضح للدراسة</span></p>
+        <p class="recon-note mono" data-i18n="recon.note">عرض توضيحي للفكرة — ليس بيانات مريض</p>
+      </div>
+    </div>
+
+    <div class="recon-steps">
+      <div class="step rv"><h3 data-i18n="recon.1.t">التصوير الروتيني</h3><p data-i18n="recon.1.p">يخرج المريض من التصوير بورقة أشعة غير واضحة: حبيبات، تباين منخفض، وتفاصيل غارقة في الضباب — العين تخمّن أكثر مما ترى.</p></div>
+      <div class="step rv"><h3 data-i18n="recon.2.t">المعالجة والعزل</h3><p data-i18n="recon.2.p">يزيل التوأم التشويش ويصحّح التباين ويعزل نسيج الكبد عمّا حوله — فلا يُبنى أي تقدير على صورة غامضة.</p></div>
+      <div class="step rv"><h3 data-i18n="recon.3.t">إعادة البناء ثلاثية الأبعاد</h3><p data-i18n="recon.3.p">يتحوّل ما على الورق إلى نموذج مجسّم واضح: فصوص وأوعية وحدود قابلة للتتبّع — يُقلَّب ويُدرَس من كل الجهات.</p></div>
+      <div class="step rv"><h3 data-i18n="recon.4.t">تحديد مكان المشكلة</h3><p data-i18n="recon.4.p">تُعلَّم المنطقة المشتبه بها على النموذج بإحداثيات ومقاس — فيرى الطبيب مكان المشكلة قبل قراره، لا بعده.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO CONSOLE / CLINICAL SIMULATION ============ -->
+<section class="section tint" id="simulation">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="demo.title.k">المحاكاة السريرية والذكاء الاصطناعي</span>
+      <h2 class="h2" data-i18n="demo.title">المحاكاة السريرية التفاعلية ومساندة القرار</h2>
+      <p class="lede" data-i18n="demo.sub">حرّك قيم المؤشرات الخمسة واختر نتائج الألتراساوند ونوع السكري وسيناريو العلاج — وشاهد تقديرات الذكاء الاصطناعي ومسار التليف تتحدث لحظيًا أمامك.</p>
+    </div>
+    <div class="console-wrap rv">
+      <div class="console-bar"><div class="dots"><i></i><i></i><i></i></div><span>HEPATOTWIN · CLINICAL DECISION SIMULATOR · LIVE DEMO</span></div>
+      <div class="console-body">
+        <div class="panel" id="demo-panel">
+          <!-- OCR Scan Box -->
+          <div class="ocr-scan-box" id="demo-ocr-box">
+            <svg viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <b data-i18n="demo.ocr.btn">مسح تقرير تحاليل ورقي (Tesseract OCR)</b>
+            <p data-i18n="demo.ocr.sub">استخراج تلقائي فوري لـ ALT, AST, البيليروبين, الألبومين, الصفائح</p>
+            <div class="ocr-scan-loader mono" id="demo-ocr-loader">
+              <span>⏳</span> <span data-i18n="demo.ocr.reading">جارٍ قراءة التقرير واستخراج المؤشرات عبر OCR...</span>
+            </div>
+          </div>
+
+          <div id="lab-fields"></div>
+          <div class="field">
+            <label><span data-i18n="demo.us">نتيجة الألتراساوند</span></label>
+            <select id="in-usg">
+              <option value="us0" data-i18n="demo.us.normal">طبيعي</option>
+              <option value="us1" selected data-i18n="demo.us.g1">دهني — درجة أولى</option>
+              <option value="us2" data-i18n="demo.us.g2">دهني — درجة ثانية</option>
+              <option value="us3" data-i18n="demo.us.g3">دهني — درجة ثالثة</option>
+              <option value="us4" data-i18n="demo.us.fib">دهني + علامات تليف</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span data-i18n="demo.dm">حالة السكري</span></label>
+            <div class="seg" data-dm>
+              <button type="button" class="on" data-v="0" data-i18n="demo.dm.none">بدون سكري</button>
+              <button type="button" data-v="1" data-i18n="demo.dm.t1">نوع أول</button>
+              <button type="button" data-v="2" data-i18n="demo.dm.t2">نوع ثانٍ</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span data-i18n="demo.adh">افتراض الالتزام بالعلاج</span></label>
+            <div class="seg" data-adh>
+              <button type="button" class="on" data-v="good" data-i18n="demo.adh.good">التزام جيد</button>
+              <button type="button" data-v="poor" data-i18n="demo.adh.poor">التزام ضعيف</button>
+            </div>
+          </div>
+
+          <!-- Treatment Scenarios Simulation -->
+          <div class="scenarios-wrap">
+            <label style="font-size:12px;font-weight:600;color:var(--navy-deep);margin-bottom:8px;display:block" data-i18n="demo.scenarios.title">محاكاة سيناريوهات العلاج (Treatment Scenarios)</label>
+            <div class="scenarios-grid">
+              <button type="button" class="scenario-btn on" data-plan="A">
+                <b data-i18n="demo.planA.t">الخطة A (حمية)</b>
+                <span data-i18n="demo.planA.sub">نمط الحياة</span>
+              </button>
+              <button type="button" class="scenario-btn" data-plan="B">
+                <b data-i18n="demo.planB.t">الخطة B (GLP-1)</b>
+                <span data-i18n="demo.planB.sub">استقلابي</span>
+              </button>
+              <button type="button" class="scenario-btn" data-plan="C">
+                <b data-i18n="demo.planC.t">الخطة C (مزدوج)</b>
+                <span data-i18n="demo.planC.sub">ريسميتيروم</span>
+              </button>
+            </div>
+            <div class="scenario-sliders">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+                  <span data-i18n="demo.medAdh">الالتزام بالدواء</span>
+                  <b id="val-med-adh" class="mono text-teal">85%</b>
+                </div>
+                <input type="range" id="in-med-adh" min="0" max="100" value="85" style="width:100%">
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+                  <span data-i18n="demo.dietAdh">الالتزام بالحمية الغذائية</span>
+                  <b id="val-diet-adh" class="mono text-teal">70%</b>
+                </div>
+                <input type="range" id="in-diet-adh" min="0" max="100" value="70" style="width:100%">
+              </div>
+            </div>
+            <div class="scenario-verdict" id="scenario-verdict">
+              <b id="verdict-title">توقعات الخطة A: استقرار الحالة</b><br>
+              <span id="verdict-desc">الالتزام المرتفع بالحمية يساهم في خفض تراكم الدهون واستقرار مؤشرات الإنزيمات بنسبة 15%.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="gauges">
+            <div class="gauge">
+              <div class="g-val"><span id="g-masld">0</span><small>%</small></div>
+              <div class="meter" id="m-masld"><i></i></div>
+              <div class="g-lab"><b data-i18n="demo.g1">احتمال MASLD</b></div>
+            </div>
+            <div class="gauge">
+              <div class="g-val"><span id="g-fib">0</span><small>%</small></div>
+              <div class="meter" id="m-fib"><i></i></div>
+              <div class="g-lab"><b data-i18n="demo.g2">خطر التليف (قبل حدوثه)</b><br><span id="g-fib-note"></span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label><span data-i18n="demo.stage">مرحلة التليف المقدَّرة</span><span class="val" id="stage-label">F0</span></label>
+            <div class="stage-track" id="stage-track"><span>F0</span><span>F1</span><span>F2</span><span>F3</span><span>F4</span></div>
+          </div>
+          <div class="curve-box">
+            <svg id="curve-svg" viewBox="0 0 560 200" role="img" aria-label="risk trajectory"></svg>
+            <div class="legend">
+              <span><i style="background:var(--teal)"></i><span data-i18n="demo.legend.good">مع التزام بالعلاج والحمية</span></span>
+              <span><i style="background:var(--warn)"></i><span data-i18n="demo.legend.poor">بدون تدخل</span></span>
+            </div>
+          </div>
+
+          <!-- Clinical Baselines: FIB-4 & NFS -->
+          <div class="baselines-wrap">
+            <div class="baselines-title">
+              <span data-i18n="demo.baselines.title">المرجعيات السريرية المعتمدة (Standard of Care)</span>
+              <span class="mono">EASL / AASLD</span>
+            </div>
+            <div class="baselines-grid">
+              <div class="baseline-card">
+                <div class="b-label" data-i18n="demo.fib4">مؤشر FIB-4</div>
+                <div class="b-val" id="val-fib4">1.24</div>
+                <span class="b-badge low" id="badge-fib4" data-i18n="demo.lowRisk">خطر منخفض</span>
+              </div>
+              <div class="baseline-card">
+                <div class="b-label" data-i18n="demo.nfs">مؤشر NFS</div>
+                <div class="b-val" id="val-nfs">-1.82</div>
+                <span class="b-badge low" id="badge-nfs" data-i18n="demo.lowRisk">خطر منخفض</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explainable AI (XAI) Drivers -->
+          <div class="xai-section">
+            <div class="baselines-title">
+              <span data-i18n="demo.xai.title">محركات الخطر الرئيسية (XAI Drivers)</span>
+              <span class="mono">FEATURE WEIGHTS</span>
+            </div>
+            <div class="xai-bar">
+              <div class="xai-bar-label"><span>داء السكري (نوع 2)</span><b id="xai-dm-val">+32%</b></div>
+              <div class="xai-track"><div class="xai-fill" id="xai-dm-bar" style="width:32%;background:#B4443C"></div></div>
+            </div>
+            <div class="xai-bar">
+              <div class="xai-bar-label"><span>الموجات الصوتية (درجة التنكس)</span><b id="xai-us-val">+28%</b></div>
+              <div class="xai-track"><div class="xai-fill" id="xai-us-bar" style="width:28%;background:#C77A3D"></div></div>
+            </div>
+            <div class="xai-bar">
+              <div class="xai-bar-label"><span>إنزيمات الكبد (ALT/AST)</span><b id="xai-alt-val">+22%</b></div>
+              <div class="xai-track"><div class="xai-fill" id="xai-alt-bar" style="width:22%;background:var(--teal)"></div></div>
+            </div>
+          </div>
+
+          <!-- Report Export Button -->
+          <div style="margin-top:20px">
+            <button type="button" class="btn btn-primary btn-block" id="btn-open-advisory" style="justify-content:center">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span data-i18n="demo.report.btn">تصدير تقرير استشاري (PDF)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-disclaimer" data-i18n="demo.disc">عرض توضيحي بقواعد حسابية مبسّطة — ليس النموذج المدرَّب على NAHNAC</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM / STAGES ============ -->
+<section class="section" id="stages">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="prob.eyebrow">المشكلة</span>
+      <h2 class="h2" data-i18n="prob.h2">المرض يتقدّم في صمت — والنافذة تُغلق متأخرة</h2>
+      <p class="lede" data-i18n="prob.lede">التليف الكبدي لا يحدث دفعة واحدة: يبدأ بالكبد الدهني MASLD، وهي أقدم مرحلة يمكن رصد مؤشراتها في تحاليل الدم العادية. لكن الطبيب أمام التقرير يرى أرقامًا مبعثرة، لا تقديرًا كمّيًا واحدًا يجمعها ويقول: ما احتمال التقدّم؟</p>
+    </div>
+    <div class="stages rv">
+      <div class="stage f-risk"><i class="dot"></i><span class="tag">F0</span><h4 data-i18n="stage.f0.t">كبد سليم</h4><p data-i18n="stage.f0.p">لا تراكم دهني ملحوظ</p></div>
+      <div class="stage f-risk"><i class="dot"></i><span class="tag">MASLD</span><h4 data-i18n="stage.masld.t">كبد دهني MASLD</h4><p data-i18n="stage.masld.p">تراكم دهني قابل للعكس — نافذة التدخل</p></div>
+      <div class="stage"><i class="dot"></i><span class="tag">MASH</span><h4 data-i18n="stage.mash.t">التهاب MASH</h4><p data-i18n="stage.mash.p">التهاب وتضرّر خلايا الكبد</p></div>
+      <div class="stage warn"><i class="dot"></i><span class="tag">F1–F2</span><h4 data-i18n="stage.f12.t">تليف F1–F2</h4><p data-i18n="stage.f12.p">ألياف بسيطة إلى متزايدة</p></div>
+      <div class="stage warn"><i class="dot"></i><span class="tag">F3</span><h4 data-i18n="stage.f3.t">تليف متقدم F3</h4><p data-i18n="stage.f3.p">إعادة تشكيل بنيوية للكبد</p></div>
+      <div class="stage crit"><i class="dot"></i><span class="tag">F4</span><h4 data-i18n="stage.f4.t">تشمع F4</h4><p data-i18n="stage.f4.p">ضرر دائم وفقدان وظائف</p></div>
+    </div>
+    <div class="window-band rv">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="5"/></svg></div>
+      <p data-i18n="prob.window">القاعدة الذهبية: كلّما تدخّلنا مبكرًا في هذه السلسلة كان التدخل أرخص وأبسط وأنجح — والتدخل عند التشمع هو الأصعب والأغلى والأقل نجاحًا. HepatoTwin مبني بالكامل على هذه النافذة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section class="section tint" id="workflow">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="flow.eyebrow">سير العمل داخل العيادة</span>
+      <h2 class="h2" data-i18n="flow.h2">من تقرير التحليل إلى القرار — في ست خطوات</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3 data-i18n="flow.1.t">وصول المريض</h3><p data-i18n="flow.1.p">المريض أجرى تحليل وظائف الكبد؛ قيم المؤشرات الخمسة جاهزة.</p></div>
+      <div class="step rv"><h3 data-i18n="flow.2.t">مسح التقرير</h3><p data-i18n="flow.2.p">يقرأ الـOCR التقرير الورقي ويستخرج القيم تلقائيًا، ليراجعها الطبيب ويؤكدها.</p></div>
+      <div class="step rv"><h3 data-i18n="flow.3.t">تسجيل الألتراساوند</h3><p data-i18n="flow.3.p">تُسجَّل نتائج التصوير أولًا، ليتأسّس التنبؤ على أساس أدق.</p></div>
+      <div class="step rv"><h3 data-i18n="flow.4.t">التنبؤ ثنائي الهدف</h3><p data-i18n="flow.4.p">احتمال MASLD، وخطر التليف قبل حدوثه، ومرحلة التليف إن وُجدت — مدرَّبة على NAHNAC.</p></div>
+      <div class="step rv"><h3 data-i18n="flow.5.t">تحديث التوأم</h3><p data-i18n="flow.5.p">يتحدّث التوأم الرقمي ببيانات كل زيارة متابعة، ويقارن الحالة بين الزيارات: تحسّن أم تراجع؟</p></div>
+      <div class="step rv"><h3 data-i18n="flow.6.t">قرار الطبيب</h3><p data-i18n="flow.6.p">يتبنّى الطبيب المخرجات أو يتجاوزها — الأداة مساندة للتشخيص لا بديل عنه.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="feat.eyebrow">قدرات النظام</span>
+      <h2 class="h2" data-i18n="feat.h2">سبع قدرات في خدمة قرار واحد</h2>
+      <p class="lede" data-i18n="feat.lede">كل ميزة في HepatoTwin موجودة لأنها تخدم خطوة من رحلة المريض — لا ميزة «للعرض»، وهذا هو العقد الداخلي للفريق على قيمة كل شيء.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></div><h3 data-i18n="feat.1.t">مسح تقرير التحليل</h3><p data-i18n="feat.1.p">استخراج تلقائي لقيم المؤشرات الخمسة من التقرير الممسوح (OCR)، مع إدخال يدوي احتياطي، وواجهة واحدة تسجّل الألتراساوند ونوع السكري.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/></svg></div><h3 data-i18n="feat.2.t">تنبؤ MASLD وخطر التليف</h3><p data-i18n="feat.2.p">نموذج ثنائي الهدف: احتمال MASLD، واحتمال التقدّم إلى التليف قبل حدوثه، وتحديد المرحلة إن كان التليف موجودًا فعلًا.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 5h9v14H9a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M15 5v14" stroke-dasharray="2 3"/><path d="M6 10h3M6 14h3"/></svg></div><h3 data-i18n="feat.3.t">توليد التوأم الرقمي</h3><p data-i18n="feat.3.p">تمثيل رقمي لحالة كبد المريض، يُعرض على الطبيب ويتحدّث ببيانات كل زيارة متابعة — «فيلم الحالة» لا لقطة عابرة.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></div><h3 data-i18n="feat.4.t">محاكاة المتابعة</h3><p data-i18n="feat.4.p">محاكاة مسار الحالة بعد التشخيص والعلاج — بانضباط الدواء والحمية — ليرى الطبيب: هل تتحسن الحالة أم تتراجع بين الزيارات؟</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-i18n="feat.5.t">تصوّر المخاطر</h3><p data-i18n="feat.5.p">رسوم ومؤشرات ومنحنيات تطوّر مصمّمة للبيئة السريرية، تُعرض بنسب واضحة يمكن للطبيب أن يواصلها للمريض مباشرة.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3 data-i18n="feat.6.t">تقرير مساندة القرار</h3><p data-i18n="feat.6.p">تقرير استشاري موجَّه للطبيب يراجعه ويعتمده، مصنَّف صراحةً كمستشار وغير مُلزِم — لا توصيات يطبّقها المريض بنفسه.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11Z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg></div><h3 data-i18n="feat.7.t">تمييز نوع السكري</h3><p data-i18n="feat.7.p">تفريق صريح بين السكري النوع الأول والثاني في المدخلات والنموذج — فالنوع الثاني أهم مدخل تنبؤي منفرد لخطر MASLD.</p></div>
+      <div class="card rv"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-i18n="feat.8.t">أمان بمعايير طبية</h3><p data-i18n="feat.8.p">جلسات JWT وHTTPS، تشفير البيانات الحساسة، صلاحيات حسب الدور، تحقق من النطاقات السريرية، وسجل تدقيق لكل العمليات.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="section deep">
+  <div class="container-narrow">
+    <div class="sec-head center">
+      <span class="eyebrow center" data-i18n="prin.eyebrow">فلسفة التصميم</span>
+      <h2 class="h2" data-i18n="prin.h2">ثلاثة مبادئ لا يتم التنازل عنها</h2>
+    </div>
+    <div class="principle rv"><p data-i18n="prin.1">مساندة قرار — لا تشخيصًا بديلًا. القرار النهائي دائمًا للطبيب، والتصريح معروض دائمًا في كل شاشة.</p><cite data-i18n="prin.1.c">توجيه الإشراف</cite></div>
+    <div class="principle rv"><p data-i18n="prin.2">مدخلات من العيادة نفسها: لا فحص جديد ولا تكلفة إضافية — تحليل روتيني وألتراساوند وحالة سكري متاحة أصلًا.</p><cite data-i18n="prin.2.c">هوية الأداة</cite></div>
+    <div class="principle rv"><p data-i18n="prin.3">شفافية منهجية: القلب التحليلي مكتوب يدويًا ومفهوم سطرًا بسطر، وقابل للمساءلة أمام أي لجنة.</p><cite data-i18n="prin.3.c">المنهجية</cite></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-band">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <h2 class="display" data-i18n="cta.h">كل كبد يستحق توأمًا رقميًا</h2>
+    <p data-i18n="cta.p">جرّب واجهة العرض التفاعلية: حرّك قيم التحاليل وشاهد النموذج يستجيب لحظيًا — كما سيحدث داخل العيادة.</p>
+    <a class="btn btn-primary" href="login.html" data-i18n="cta.btn">افتح واجهة العرض</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <div class="foot-plate"><img src="assets/img/logo_icon.png" alt="HepatoTwin icon"></div>
+          <span class="foot-wordmark">Hepato<em>Twin</em></span>
+        </div>
+        <p data-i18n="foot.tagline">توأم رقمي لحالة الكبد، يتحدّث مع كل زيارة — أداة مساندة بيد الطبيب.</p>
+      </div>
+      <div>
+        <h5 data-i18n="foot.site">أقسام المنصة</h5>
+        <ul class="foot-list">
+          <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#reconstruction">التوأم الرقمي 3D</a></li>
+          <li><a href="#simulation">المحاكاة السريرية</a></li>
+          <li><a href="#workflow">سير العمل بالعيادة</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">تواصل معنا</a></li>
+          <li><a href="login.html" data-i18n="nav.login">دخول المنصة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="foot.project">وثائق المشروع</h5>
+        <ul class="foot-list">
+          <li><a href="docs/HepatoTwin_Proposal_v2.pdf" target="_blank" data-i18n="foot.proposal">المقترح البحثي v2.0</a></li>
+          <li><a href="docs/HepatoTwin_Implementation_Blueprint.html" target="_blank" data-i18n="foot.blueprint">مخطط التنفيذ السريري</a></li>
+          <li><a href="docs/HepatoTwin_Meeting_Minutes.pdf" target="_blank" data-i18n="foot.minutes">محضر جلسة الإشراف</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="foot.team">فريق العمل</h5>
+        <p data-i18n="foot.team.body">مشروع تخرج للذكاء الاصطناعي السريري والتوأم الرقمي للكبد — إشراف أكاديمي وطبي متخصص.</p>
+      </div>
+    </div>
+    <div class="foot-disclaimer">
+      <span class="mono" data-i18n="foot.disclaimer.k">تنبيه سريري دائم</span>
+      <p data-i18n="foot.disclaimer">جميع مخرجات HepatoTwin مساندة قرار سريرية فقط: التشخيص النهائي وقرار العلاج مسؤولية الطبيب المعالج وحده، وهذا التصريح معروض بشكل دائم في كل شاشة.</p>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 · <span data-i18n="foot.copyright">HepatoTwin · منصة التوأم الرقمي للكبد · نسخة الإنتاج السحابي</span></span>
+      <span data-i18n="foot.meta">مشروع بحثي سريري تحت الإشراف الطبي</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Clinical Advisory Report Modal -->
+<div id="advisory-modal" class="advisory-modal-mask" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+  <div class="advisory-modal">
+    <div class="advisory-head">
+      <h3 id="rep-title">HEPATOTWIN · CLINICAL ADVISORY SUMMARY</h3>
+      <button type="button" class="advisory-close" id="btn-close-advisory" aria-label="close">✕</button>
+    </div>
+    <div class="advisory-body" id="advisory-print-area">
+      <div class="advisory-paper">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px">
+          <div>
+            <div style="font-weight:700;font-size:16px;color:var(--navy-deep)">HepatoTwin Clinical Decision-Support Portal</div>
+            <div class="mono" style="font-size:11px;color:var(--slate)">MASLD Risk &amp; Fibrosis Staging Consultative Record</div>
+          </div>
+          <div style="text-align:end" class="mono">
+            <div style="font-weight:600;font-size:12px;color:var(--teal-deep)">SESSION · DEMO CONSULT</div>
+            <div style="font-size:10px;color:var(--slate-2)">DATE: <span id="rep-date">2026-11-14</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--ice);border:1px solid var(--line-2);border-radius:4px;padding:12px;margin-bottom:14px">
+          <div>
+            <div style="font-size:10px;color:var(--slate);text-transform:uppercase" class="mono">Dual-Goal AI Prediction</div>
+            <div style="font-size:18px;font-weight:700;color:var(--navy-deep);margin-top:2px" id="rep-dual-goal">MASLD: 45% · Fibrosis: 22%</div>
+            <div style="font-size:12px;color:var(--teal-deep);font-weight:600" id="rep-stage">Estimated Stage: F1</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--slate);text-transform:uppercase" class="mono">Clinical Standard Baselines</div>
+            <div style="font-size:13px;font-weight:600;color:var(--navy-ink);margin-top:2px" id="rep-baselines">FIB-4: 1.24 (Low) · NFS: -1.82 (Low)</div>
+            <div style="font-size:11px;color:var(--slate)" id="rep-us">Ultrasound: Steatosis Grade 1</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--line-2);border-radius:4px;padding:12px;margin-bottom:14px">
+          <div style="font-weight:600;font-size:12.5px;color:var(--navy-deep);margin-bottom:4px">Key Recommendations &amp; Prognostic Trajectory:</div>
+          <p style="font-size:12px;color:var(--slate);line-height:1.6" id="rep-notes">
+            Biochemical values indicate mild transaminase elevation with early steatotic changes. Standard clinical protocol suggests non-invasive monitoring in 90 days alongside recommended dietary adherence.
+          </p>
+        </div>
+
+        <div style="background:#FFF6EB;border:1px solid #EBDCCB;border-radius:4px;padding:10px 12px;font-size:11px;color:#C77A3D">
+          <b>تنبيه نظام مساندة القرار السريري:</b> كافة المخرجات استشارية لمساعدة الطبيب؛ التشخيص النهائي وخطة العلاج مسؤولية الطبيب المعالج حصرياً.
+        </div>
+      </div>
+    </div>
+    <div class="advisory-foot">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-advisory">إغلاق</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">طباعة / تصدير PDF</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/study-store.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/study-session.js"></script>
+</body>
+</html>

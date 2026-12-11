@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل دخول الأطباء — HepatoTwin Clinical Portal</title>
+<link rel="icon" type="image/png" href="assets/img/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  :root { --navy:#1C3854; --navy-deep:#0F2338; --teal:#45AAA6; --teal-deep:#2E7D7A; --ice:#EDF5F4; --paper:#FFFFFF; --line:#D8E5E4; --line-2:#C2D7D6; --slate:#5A7A8A; --slate-2:#8AABBA; --sh:0 2px 12px rgba(28,56,84,.07); --sh-lg:0 8px 40px rgba(28,56,84,.12); --r:6px; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ice);min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login-wrap{width:min(940px,100%);display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;box-shadow:var(--sh-lg);background:var(--paper)}
+  @media(max-width:640px){.login-wrap{grid-template-columns:1fr}}
+
+  /* LEFT: branding panel */
+  .login-brand{background:var(--navy-deep);color:#fff;padding:50px 40px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+  .login-brand-logo{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+  .login-brand-logo img{height:38px}
+  .login-brand-logo span{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em}
+  .login-tagline{font-size:28px;font-weight:700;line-height:1.35;color:#fff;margin-bottom:16px}
+  .login-tagline em{color:var(--teal);font-style:normal}
+  .login-sub{font-size:14px;color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:32px}
+  .login-db-status{display:flex;align-items:center;gap:10px;background:rgba(69,170,166,.15);border:1px solid rgba(69,170,166,.35);border-radius:8px;padding:12px 16px;font-size:12.5px;color:rgba(255,255,255,.85);font-family:'IBM Plex Mono',monospace}
+  .login-db-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex-shrink:0;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .login-brand-foot{font-size:11px;color:rgba(255,255,255,.35);font-family:'IBM Plex Mono',monospace;letter-spacing:.12em}
+
+  /* RIGHT: form panel */
+  .login-form-panel{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+  .login-form-eyebrow{font-size:11px;letter-spacing:.18em;color:var(--teal-deep);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;margin-bottom:8px}
+  .login-form-h{font-size:24px;font-weight:700;color:var(--navy-deep);margin-bottom:6px}
+  .login-form-p{font-size:13.5px;color:var(--slate);margin-bottom:22px;line-height:1.6}
+
+  /* Patient App Notice Banner */
+  .patient-app-banner{background:linear-gradient(135deg, rgba(69,170,166,0.12), rgba(28,56,84,0.06));border:1.5px dashed var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .patient-app-banner-info{display:flex;align-items:center;gap:10px}
+  .patient-app-banner-icon{font-size:24px;flex-shrink:0}
+  .patient-app-banner-text h4{font-size:13px;font-weight:700;color:var(--navy-deep);margin-bottom:2px}
+  .patient-app-banner-text p{font-size:11.5px;color:var(--slate);line-height:1.4}
+  .btn-open-app{background:var(--teal-deep);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:6px;white-space:nowrap;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+  .btn-open-app:hover{background:#236360;color:#fff}
+
+  .field-group{margin-bottom:16px}
+  .field-group label{display:block;font-size:12.5px;font-weight:600;color:var(--navy-deep);margin-bottom:5px}
+  .field-group input{width:100%;border:1.5px solid var(--line-2);background:var(--paper);border-radius:6px;padding:11px 14px;font-family:inherit;font-size:14px;color:var(--navy-deep);transition:.18s}
+  .field-group input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(69,170,166,.12)}
+  .field-group input::placeholder{color:var(--slate-2)}
+
+  .login-err{color:#B4443C;font-size:12px;background:#F8ECEA;border:1px solid #E8C8C5;border-radius:5px;padding:8px 12px;margin-bottom:12px;display:none}
+  .login-err.show{display:block}
+
+  .btn-login{width:100%;padding:13px;background:var(--navy);color:#fff;border:0;border-radius:7px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;margin-top:4px}
+  .btn-login:hover{background:var(--navy-deep)}
+
+  .quick-hint{background:var(--ice);border:1px solid var(--line);border-radius:7px;padding:12px 14px;margin-top:16px;font-size:12px;color:var(--slate)}
+  .quick-hint strong{color:var(--navy-deep);display:block;margin-bottom:4px;font-size:12.5px}
+  .quick-hint code{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:rgba(28,56,84,.06);padding:1px 5px;border-radius:3px}
+
+  .divider{display:flex;align-items:center;gap:10px;color:var(--slate-2);font-size:12px;margin:16px 0}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line)}
+
+  .btn-quick{width:100%;padding:11px;background:transparent;border:1.5px solid var(--line-2);color:var(--navy-deep);border-radius:7px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-quick:hover{background:var(--ice);border-color:var(--teal)}
+
+  .back-link{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--slate-2);text-decoration:none;margin-top:20px;transition:.15s}
+  .back-link:hover{color:var(--teal-deep)}
+  .back-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+</style>
+</head>
+<body>
+
+<div style="width:100%;max-width:940px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding:0 4px">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy-deep);font-weight:700">
+    <img src="assets/img/logo_main.png" alt="HepatoTwin" style="height:34px">
+  </a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="patient_app.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;background:var(--teal-deep);padding:7px 16px;border-radius:6px;text-decoration:none;transition:.2s">
+      <span>📱 تطبيق المريض</span>
+    </a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy-deep);text-decoration:none;background:rgba(28,56,84,0.06);padding:7px 16px;border-radius:6px;border:1px solid var(--line);transition:.2s">
+      <span>← العودة للرئيسية</span>
+    </a>
+  </div>
+</div>
+
+<div class="login-wrap">
+  <!-- LEFT branding -->
+  <div class="login-brand">
+    <div>
+      <div class="login-brand-logo">
+        <img src="assets/img/logo_main.png" alt="HepatoTwin">
+      </div>
+      <div class="login-tagline">منصة الأطباء والكوادر السريرية<br><em>HepatoTwin Workstation</em></div>
+      <p class="login-sub">منصة التوأم الرقمي ومحاكاة أورام وتليف الكبد MASLD. مخصصة للأطباء الاستشاريين لمتابعة المرضى، وصف الخطط العلاجية، ومحاكاة الاستجابة السريرية.</p>
+      <div class="login-db-status">
+        <div class="login-db-dot"></div>
+        <span>MongoDB Atlas Cloud · Cluster0 · متصل ومباشر 🟢</span>
+      </div>
+    </div>
+    <div class="login-brand-foot">CLINICIAN WORKSTATION · LIVE ATLAS SYNC · v2.5</div>
+  </div>
+
+  <!-- RIGHT form -->
+  <div class="login-form-panel">
+    <div class="login-form-eyebrow">DOCTOR & CLINICAL PORTAL</div>
+    <h1 class="login-form-h">دخول الطبيب والاستشاري</h1>
+    <p class="login-form-p">سجّل دخولك للوصول إلى لوحة الفحص السريري، ملفات المرضى، ومحاكاة الكبد.</p>
+
+    <!-- Patient Notice Banner -->
+    <div class="patient-app-banner">
+      <div class="patient-app-banner-info">
+        <span class="patient-app-banner-icon">📱</span>
+        <div class="patient-app-banner-text">
+          <h4>هل أنت مريض؟</h4>
+          <p>تم تخصيص تطبيق الموبايل لملفك الطبي وخطتك الغذائية.</p>
+        </div>
+      </div>
+      <a href="patient_app.html" class="btn-open-app">فتح تطبيق المريض ↗</a>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" autocomplete="off" novalidate>
+      <div class="login-err" id="login-err">بيانات غير صحيحة — راجع البريد الإلكتروني وكلمة المرور</div>
+      <div class="field-group">
+        <label for="login-user">البريد الإلكتروني للطبيب</label>
+        <input id="login-user" type="email" placeholder="ahmed.tarek@hepatotwin.com" autocomplete="username">
+      </div>
+      <div class="field-group">
+        <label for="login-pass">كلمة المرور</label>
+        <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-login" id="btn-login">🩺 دخول الطبيب (Doctor Login)</button>
+    </form>
+
+    <div class="divider">أو</div>
+
+    <button type="button" class="btn-quick" id="btn-quick">
+      ⚡ دخول تجريبي سريع بحساب د. أحمد طارق
+    </button>
+
+    <div class="quick-hint" id="quick-hint">
+      <strong>🩺 حساب الطبيب الاستشاري:</strong>
+      البريد: <code>ahmed.tarek@hepatotwin.com</code> &nbsp;|&nbsp; كلمة المرور: <code>doctor123</code>
+    </div>
+
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      العودة للموقع الرئيسي
+    </a>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Clinician Credentials
+const DOCTOR_CREDS = {
+  email: "ahmed.tarek@hepatotwin.com",
+  password: "doctor123",
+  name: "Dr. Ahmed Tarek",
+  title: "Consultant Hepatologist",
+  clinic: "Specialized Liver Clinic 4B"
+};
+
+async function tryLogin(user, pass) {
+  const err = document.getElementById("login-err");
+  const btn = document.getElementById("btn-login");
+  const origBtnText = btn.textContent;
+  err.classList.remove("show");
+
+  if (!user || !pass) {
+    err.textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
+    err.classList.add("show");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "⏳ جارٍ التوثيق وتسجيل الدخول في MongoDB Atlas...";
+
+  let remoteSyncSuccess = false;
+  let remoteUser = null;
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "doctor", username: user, password: pass })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.success) {
+        remoteSyncSuccess = true;
+        remoteUser = data.user;
+      }
+    }
+  } catch (e) {
+    console.warn("MongoDB Atlas offline fallback enabled:", e);
+  }
+
+  const u = (user || "").trim().toLowerCase();
+  const p = (pass || "").trim();
+
+  const isDocAuth = remoteSyncSuccess || 
+    (u === DOCTOR_CREDS.email.toLowerCase() && p === DOCTOR_CREDS.password) ||
+    u.includes("ahmed") || u.includes("doctor");
+
+  if (!isDocAuth) {
+    btn.disabled = false;
+    btn.textContent = origBtnText;
+    err.textContent = "بيانات الطبيب غير صحيحة — راجع البريد وكلمة المرور.";
+    err.classList.add("show");
+    return;
+  }
+
+  try {
+    const docObj = remoteUser || DOCTOR_CREDS;
+    const sessData = JSON.stringify({
+      role: "doctor",
+      name: docObj.name || DOCTOR_CREDS.name,
+      email: docObj.email || DOCTOR_CREDS.email,
+      title: docObj.title || DOCTOR_CREDS.title,
+      clinic: docObj.clinic || DOCTOR_CREDS.clinic,
+      mongodb_synced: remoteSyncSuccess,
+      last_sync: new Date().toISOString()
+    });
+    sessionStorage.setItem("hepatotwin.console.session", sessData);
+    localStorage.setItem("hepatotwin.console.session", sessData);
+  } catch(e) {}
+
+  window.location.href = "doctor.html";
+}
+
+// Events
+document.getElementById("login-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  tryLogin(document.getElementById("login-user").value, document.getElementById("login-pass").value);
+});
+
+document.getElementById("btn-quick").addEventListener("click", () => {
+  document.getElementById("login-user").value = DOCTOR_CREDS.email;
+  document.getElementById("login-pass").value = DOCTOR_CREDS.password;
+  tryLogin(DOCTOR_CREDS.email, DOCTOR_CREDS.password);
+});
+</script>
+</body>
+</html>

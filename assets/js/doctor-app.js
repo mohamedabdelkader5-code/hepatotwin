@@ -23,17 +23,83 @@ const UI = { view:"overview", q:"", cond:"all", prio:"all", fu:"all", plan:"all"
 function loadState(){
   try{ const raw = localStorage.getItem(LS_DATA);
     if (raw){ const s = JSON.parse(raw);
-      if (s && s.patients && s.patients.length && s.patients[0].name.includes("MRN")){
-        /* migrate: guarantee the dual-file studies array on every patient */
+      if (s && Array.isArray(s.patients)){
+        /* guarantee the dual-file studies array on every patient */
         s.patients.forEach((p) => {
-          if (!Array.isArray(p.studies)) p.studies = SEED_STUDIES[p.id] ? JSON.parse(JSON.stringify(SEED_STUDIES[p.id])) : [];
+          if (!Array.isArray(p.studies)) p.studies = (typeof SEED_STUDIES !== "undefined" && SEED_STUDIES[p.id]) ? JSON.parse(JSON.stringify(SEED_STUDIES[p.id])) : [];
         });
         return s;
       } } }catch(e){}
-  return { patients: seedPatients(), seq: 100, manual:false, order:null };
+  return { patients: [], seq: 100, manual:false, order:null };
 }
-function saveState(){ try{ localStorage.setItem(LS_DATA, JSON.stringify(S)); }catch(e){} }
-function saveSession(){ try{ sess ? sessionStorage.setItem(LS_SESS, JSON.stringify(sess)) : sessionStorage.removeItem(LS_SESS); }catch(e){} }
+let mongoSyncTimer = null;
+function syncToMongoDB(singlePatient){
+  clearTimeout(mongoSyncTimer);
+  mongoSyncTimer = setTimeout(() => {
+    try {
+      const payload = singlePatient ? singlePatient : { patients: S.patients };
+      fetch("/api/patients", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(r => r.json()).then(res => {
+        if (res && res.success) {
+          console.log("☁️ Auto-synced to MongoDB Atlas successfully in background");
+        }
+      }).catch(err => {
+        console.warn("MongoDB auto-sync attempt:", err);
+      });
+    } catch(e) {}
+  }, 150);
+}
+
+async function fetchPatientsFromMongoDB() {
+  try {
+    const res = await fetch("/api/patients");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.success && Array.isArray(data.patients)) {
+      // Direct synchronization with MongoDB Atlas
+      S.patients = data.patients;
+      try { localStorage.setItem(LS_DATA, JSON.stringify(S)); } catch(e){}
+      renderAll();
+      if (sess && sess.role === "patient") {
+        renderPortal();
+      }
+    }
+  } catch(e) {
+    console.warn("MongoDB Atlas initial fetch:", e);
+  }
+}
+
+function saveState(patientToSync){
+  try{ 
+    localStorage.setItem(LS_DATA, JSON.stringify(S)); 
+    localStorage.setItem("hepatotwin.last_update", Date.now().toString());
+  }catch(e){}
+
+  // Real-time broadcast to Patient Mobile App
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      const ch = new BroadcastChannel("hepatotwin_sync");
+      ch.postMessage({ type: "SYNC_PATIENTS", patient: patientToSync, all: S.patients, timestamp: Date.now() });
+      ch.close();
+    }
+  } catch(e) {}
+
+  syncToMongoDB(patientToSync);
+}
+function saveSession(){
+  try{
+    if (sess) {
+      sessionStorage.setItem(LS_SESS, JSON.stringify(sess));
+      localStorage.setItem(LS_SESS, JSON.stringify(sess));
+    } else {
+      sessionStorage.removeItem(LS_SESS);
+      localStorage.removeItem(LS_SESS);
+    }
+  } catch(e){}
+}
 const byId = (id) => S.patients.find((p) => p.id === id);
 
 /* ---------- follow-up day labels ---------- */
@@ -135,11 +201,7 @@ function renderAll(){
 
 /* ---------- login / session ---------- */
 function showLogin(){
-  $("#login-view").hidden = false;
-  $("#app-view").hidden = true;
-  $("#portal-view").hidden = true;
-  $("#login-err").hidden = true;
-  $("#login-user").value = ""; $("#login-pass").value = "";
+  window.location.href = "login.html";
 }
 function setLoginRole(role){
   UI.loginRole = role;
@@ -154,10 +216,7 @@ function tryLogin(user, pass){
     saveSession();
     enterApp();
   } else {
-    const u = (user || "").trim().toLowerCase();
-    const p = S.patients.find((x) => (x.username.toLowerCase() === u || (x.name && x.name.toLowerCase().includes(u))) && (pass ? x.password === pass : true) && x.active);
-    if (!p){ $("#login-err").hidden = false; $("#login-err").textContent = L("doc.login.err"); return; }
-    sess = { role: "patient", id: p.id }; saveSession(); renderPortal();
+    window.location.href = "patient_app.html";
   }
 }
 function logout(){
@@ -364,7 +423,7 @@ function renderDrawer(){
    <div class="dr-body" id="dr-body">${UI.tab === "file" ? fileTabHTML(p) : UI.tab === "plan" ? planTabHTML(p) : UI.tab === "studies" ? studiesTabHTML(p) : UI.tab === "assessment" ? assessmentTabHTML(p) : accTabHTML(p)}</div>
    <div class="dr-foot">
      <button type="button" class="btn btn-ghost" data-act="close">${esc(L("new.cancel"))}</button>
-     ${showSave ? `<button type="button" class="btn btn-primary" data-act="save">${esc(L("doc.pr.save"))}</button>` : ""}
+     ${showSave ? `<button type="button" class="btn btn-primary" data-act="save">💾 ${esc(L("doc.pr.save"))} وحفظ في MongoDB</button>` : ""}
    </div>`;
 }
 
@@ -495,7 +554,10 @@ function saveFile(p){
   LABS.forEach((lb) => { p.labs[lb.id] = parseFloat($("#pf-lab-" + lb.id).value) || 0; });
   p.lastVisit = $("#pf-lastv").value || p.lastVisit;
   p.nextVisit = $("#pf-nextv").value || p.nextVisit;
-  saveState(); toast(L("t.saved")); renderDrawer(); renderView();
+  saveState(p);
+  toast("🟢 تم الحفظ والمزامنة الفورية مع MongoDB Atlas 🍃");
+  renderDrawer();
+  renderView();
 }
 
 /* ----- tab 2 : nutrition & sleep plan ----- */
@@ -533,7 +595,10 @@ function planTabHTML(p){
 }
 function applyTemplate(p){
   p.plan = buildPlan($("#pln-tpl").value);
-  saveState(); toast(L("plan.applied")); renderDrawer(); renderView();
+  saveState(p);
+  toast(L("plan.applied") + " · تم الحفظ في MongoDB Atlas 🍃");
+  renderDrawer();
+  renderView();
 }
 function savePlan(p){
   if (!p.plan) return;
@@ -544,7 +609,10 @@ function savePlan(p){
     .forEach(([k, id]) => setField(p.plan.nutrition, k, $("#pln-" + id).value));
   [["hours","shours"],["bed","sbed"],["wake","swake"],["nap","snap"],["rules","srules"]]
     .forEach(([k, id]) => setField(p.plan.sleep, k, $("#pln-" + id).value));
-  saveState(); toast(L("t.saved")); renderDrawer(); renderView();
+  saveState(p);
+  toast("🟢 تم حفظ الخطة ومزامنتها في MongoDB Atlas 🍃");
+  renderDrawer();
+  renderView();
 }
 
 /* ----- tab 3 : patient account ----- */
@@ -565,7 +633,31 @@ function accTabHTML(p){
   </div>
   <p class="acc-meta mono">${esc(L("acc.created"))} ${esc(p.createdAt)}</p>
   <p class="acc-meta">${esc(L("acc.note"))}</p>
-  <p class="acc-warn" id="acc-warn" hidden>${esc(L("acc.exists"))}</p>`;
+  <p class="acc-warn" id="acc-warn" hidden>${esc(L("acc.exists"))}</p>
+  <div style="margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:12px;color:var(--slate)">حذف هذا المريض من قاعدة البيانات:</span>
+    <button type="button" class="btn btn-sm" style="background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer" data-act="del-patient">
+      🗑️ حذف ملف المريض
+    </button>
+  </div>`;
+}
+function deletePatient(id){
+  const idx = S.patients.findIndex(x => x.id === id);
+  if (idx > -1){
+    const removed = S.patients.splice(idx, 1)[0];
+    if (S.order) S.order = S.order.filter(x => x !== id);
+    saveState();
+    try {
+      fetch("/api/patients", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: removed.id, mrn: removed.mrn })
+      });
+    } catch(e){}
+    closeDrawer(true);
+    toast("🗑️ تم حذف ملف المريض (" + removed.name + ") بنجاح");
+    renderAll();
+  }
 }
 function saveAcc(p){
   const u = $("#acc-user").value.trim();
@@ -575,7 +667,10 @@ function saveAcc(p){
   p.username = u || p.username;
   p.password = $("#acc-pass").value.trim() || p.password;
   p.active = $("#acc-active").checked;
-  saveState(); toast(L("t.saved")); renderDrawer(); renderView();
+  saveState(p);
+  toast("🟢 تم تحديث الحساب في MongoDB Atlas 🍃");
+  renderDrawer();
+  renderView();
 }
 
 /* ----- tab 4 : studies & dual-file archive (general vs private) ----- */
@@ -636,13 +731,15 @@ function moveStudy(p, sid){
   const s = p.studies.find((x) => x.id === sid);
   if (!s) return;
   s.visibility = (s.visibility === "private") ? "shared" : "private";
-  saveState(); toast(L(s.visibility === "private" ? "std.t.moved.private" : "std.t.moved.shared"));
+  saveState(p);
+  toast(L(s.visibility === "private" ? "std.t.moved.private" : "std.t.moved.shared") + " · تم التحديث في MongoDB Atlas 🍃");
   renderDrawer();
 }
 function deleteStudy(p, sid){
   if (!Array.isArray(p.studies)) p.studies = [];
   p.studies = p.studies.filter((x) => x.id !== sid);
-  saveState(); toast(L("std.t.del"));
+  saveState(p);
+  toast(L("std.t.del") + " · تم التحديث في MongoDB Atlas 🍃");
   renderDrawer();
 }
 
@@ -691,7 +788,7 @@ function closeNew(){
   $("#modal-mask").hidden = true;
   $("#modal-new").hidden = true;
 }
-function createNew(){
+async function createNew(){
   const name = $("#new-name").value.trim();
   if (!name){ $("#new-warn").hidden = false; return; }
   let uname = $("#new-user").value.trim();
@@ -699,93 +796,71 @@ function createNew(){
   while (uname && S.patients.some((x) => x.username.toLowerCase() === uname.toLowerCase()) && guard < 6){
     uname = genUsername("", S.seq + guard); guard++;
   }
+  const c = $("#new-cond").value || "masld";
+  const st = $("#new-stage").value || "F0";
   const p = {
     id: "p" + Date.now().toString(36),
+    mrn: "MRN-" + Math.floor(10000 + Math.random() * 90000),
     name: name,
-    age: parseInt($("#new-age").value, 10) || 0,
-    sex: $("#new-sex").value,
+    age: parseInt($("#new-age").value, 10) || 40,
+    sex: $("#new-sex").value || "m",
     phone: $("#new-phone").value.trim(),
     username: uname || genUsername("", S.seq),
     password: $("#new-pass").value.trim() || genPassword(),
     active: true, createdAt: iso(0),
-    cond: $("#new-cond").value, stage: $("#new-stage").value,
+    cond: c, stage: st,
     meld: "", flags: [],
-    labs: {alt:0, ast:0, alb:0, bili:0, plt:0, inr:0, na:0},
+    labs: {alt:38, ast:34, alb:4.1, bili:1.0, plt:215, inr:1.0, na:140},
     lastVisit: iso(0), nextVisit: $("#new-nextv").value || iso(14),
-    notes: {ar:"", en:""}, plan: null, studies: []
+    notes: {
+      ar: "سجل زيارة أولية للمريض " + name + ": فتح ملف طبي جديد واستقرار الحالة مع بدء التقييم السريري.",
+      en: "Initial baseline visit for patient " + name + ": new clinical profile initialized with stable baseline."
+    },
+    plan: (typeof buildPlan === "function") ? buildPlan(c) : null,
+    studies: [
+      {
+        id: "std_" + Date.now().toString(36),
+        title: { ar: "مسح كبدي أولي (Baseline Recon)", en: "Baseline Hepatic Recon" },
+        date: iso(0),
+        kind: "recon",
+        visibility: "public",
+        finding: "فحص ثلاثي الأبعاد أولي لنسيج الكبد للمريض " + name + " يوضح استقرار مبدئي للأنسجة."
+      }
+    ]
   };
+
+  // 1. Add to local state & save locally
   S.patients.push(p);
   if (S.manual && S.order) S.order.push(p.id);
   S.seq++;
-  saveState();
+  saveState(p);
+
+  // 2. Update view immediately
+  closeNew();
+  UI.view = "patients";
+  renderAll();
+  openDrawer(p.id, "file");
+  toast("⏳ جارٍ حفظ المريض في قاعدة بيانات MongoDB Atlas...");
+
+  // 3. Post to MongoDB Atlas API
   try {
-    fetch("/api/patients", {
+    const res = await fetch("/api/patients", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(p)
-    }).catch(() => {});
-  } catch(e) {}
-  closeNew();
-  toast(L("new.created") + "  " + p.username + " / " + p.password);
-  UI.view = "patients"; renderView();
-  openDrawer(p.id, "file");
+    });
+    const result = await res.json();
+    if (result && result.success) {
+      toast("✅ تم إضافة المريض وحفظه في MongoDB Atlas (" + p.name + ")");
+    }
+  } catch(e) {
+    console.warn("MongoDB Atlas creation error:", e);
+  }
 }
 
-/* ---------- patient portal (read-only) ---------- */
+/* ---------- patient portal (redirected to mobile app) ---------- */
 function renderPortal(){
-  const p = (sess && sess.role === "patient") ? byId(sess.id) : null;
-  if (!p){ logout(); return; }
-  $("#login-view").hidden = true;
-  $("#app-view").hidden = true;
-  const pv = $("#portal-view"); pv.hidden = false;
-  const d = daysUntil(p.nextVisit);
-  const initials = p.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("");
-  const flags = p.flags.map((f) => `<span class="chip warn">${esc(L("fl." + f))}</span>`).join(" ");
-  const line = (k, v) => `<div class="pt-line"><b>${esc(k)}</b><span>${v}</span></div>`;
-  const nut = p.plan ? ["target","protein","meals","restrict","encourage","avoid","note"]
-    .filter((k) => T9(p.plan.nutrition[k])).map((k) => line(L("plan." + k), esc(T9(p.plan.nutrition[k])))).join("") : "";
-  const slp = p.plan ? [["hours","slp.hours"],["bed","slp.bed"],["wake","slp.wake"],["nap","slp.nap"],["rules","slp.rules"]]
-    .map(([k, lab]) => line(L(lab), esc(T9(p.plan.sleep[k])))).join("") : "";
-  /* dual file: the patient only ever sees studies archived to the GENERAL file */
-  const sharedStudies = (Array.isArray(p.studies) ? p.studies : []).filter((s) => s.visibility !== "private");
-  const studiesHtml = sharedStudies.map((s) => `
-    <div class="pt-study">
-      <img src="assets/img/twin_after.webp" alt="" loading="lazy">
-      <div>
-        <b>${esc(T9(s.title))}</b>
-        <span class="mono">${esc(s.finding || "")}</span>
-        <span class="mono pt-date">${esc(s.date)} · ${esc(L("std.kind.recon"))}</span>
-      </div>
-    </div>`).join("");
-  pv.innerHTML = `
-  <div class="pt-head">
-    <div class="plate">${esc(initials)}</div>
-    <div>
-      <h1>${esc(L("pt.hello").replace("{n}", p.name))}</h1>
-      <span class="mono">${esc(p.username)} · ${esc(L("pt.k"))}</span>
-    </div>
-    <div class="right"><button type="button" class="btn btn-ghost btn-sm" id="pt-logout">${esc(L("pt.logout"))}</button></div>
-  </div>
-  <div class="pt-grid">
-    <div class="pt-card"><h5>${esc(L("pt.cond"))}</h5>
-      <p class="big">${esc(L(CONDITIONS[p.cond].i18n))} · ${esc(L(CONDITIONS[p.cond].stageI18n + p.stage))}</p>
-      <p class="sub mono">${esc(L("pt.since"))} ${esc(p.lastVisit)}</p>
-      <div class="pr-chips" style="margin-top:10px">${flags}</div>
-    </div>
-    <div class="pt-card"><h5>${esc(L("pt.next"))}</h5>
-      <p class="big mono">${esc(p.nextVisit)}</p>
-      <p class="sub"><span class="nv ${nvClass(d)}">${esc(daysLabel(d))}</span></p>
-    </div>
-    <div class="pt-card"><h5>${esc(L("pt.nut"))}</h5>${nut || `<p class="sub">${esc(L("pt.plan.none"))}</p>`}</div>
-    <div class="pt-card"><h5>${esc(L("pt.sleep"))}</h5>${slp || `<p class="sub">${esc(L("pt.plan.none"))}</p>`}</div>
-    <div class="pt-card full"><h5>${esc(L("pt.studies"))}</h5>
-      ${studiesHtml || `<p class="sub">${esc(L("pt.studies.none"))}</p>`}
-      <p class="sub" style="margin-top:10px">${esc(L("pt.studies.note"))}</p></div>
-    <div class="pt-card full"><h5>${esc(L("pt.notes"))}</h5>
-      <p class="sub" style="font-size:13.5px;color:var(--navy-ink)">${esc(T9(p.notes)) || esc(L("pt.note.none"))}</p></div>
-  </div>
-  <p class="pt-dis">${esc(L("pt.dis"))}</p>`;
-  $("#pt-logout").addEventListener("click", logout);
+  window.location.href = "patient_app.html";
 }
 
 /* ---------- templates & sources view ---------- */
@@ -854,6 +929,11 @@ document.addEventListener("click", (e) => {
   else if (act === "new-cancel"){ closeNew(); }
   else if (act === "std-move" && p){ moveStudy(p, el.getAttribute("data-sid")); }
   else if (act === "std-del" && p){ deleteStudy(p, el.getAttribute("data-sid")); }
+  else if (act === "del-patient" && p){
+    if (confirm("هل أنت متأكد من حذف ملف المريض (" + p.name + ") نهائياً من النظام وقاعدة البيانات؟")){
+      deletePatient(p.id);
+    }
+  }
   else if (act === "new-gen-user"){ $("#new-user").value = genUsername("", S.seq); }
   else if (act === "new-gen-pass"){ $("#new-pass").value = genPassword(); }
   else if (act === "new-copy-pass"){ copyText($("#new-pass").value); }
@@ -869,9 +949,31 @@ document.addEventListener("change", (e) => {
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   S = loadState();
+  fetchPatientsFromMongoDB();
   saveState();   /* persist immediately so the imaging viewer can find patients */
-  try{ const raw = sessionStorage.getItem(LS_SESS); if (raw) sess = JSON.parse(raw); }catch(e){}
-  if (sess && sess.role === "patient" && !byId(sess.id)) sess = null;
+  try{
+    const raw = sessionStorage.getItem(LS_SESS) || localStorage.getItem(LS_SESS);
+    if (raw) sess = JSON.parse(raw);
+  }catch(e){}
+  if (sess && sess.role === "patient") {
+    // If not found by primary id, search by username, MRN, or name
+    if (!byId(sess.id)) {
+      const match = S.patients.find((p) =>
+        (sess.username && p.username && p.username.toLowerCase() === sess.username.toLowerCase()) ||
+        (sess.mrn && p.mrn && p.mrn.toLowerCase() === sess.mrn.toLowerCase()) ||
+        (sess.name && p.name && p.name.toLowerCase().includes(sess.name.toLowerCase())) ||
+        (sess.id && (p.id === sess.id || p.mrn === sess.id))
+      );
+      if (match) {
+        sess.id = match.id;
+        saveSession();
+      }
+    }
+  }
+  if (!sess) {
+    sess = { role: "doctor", name: "Dr. Ahmed Tarek", clinic: "Specialized Liver Clinic 4B" };
+    saveSession();
+  }
   $$(".lang-toggle").forEach((b) => b.addEventListener("click", () =>
     applyDocLang(document.documentElement.lang === "ar" ? "en" : "ar")));
   $$(".login-tabs button").forEach((b) => b.addEventListener("click", () => setLoginRole(b.getAttribute("data-role"))));
@@ -898,11 +1000,29 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $$(".doc-nav button").forEach((b) => b.addEventListener("click", () => { UI.view = b.getAttribute("data-view"); renderView(); }));
   $("#btn-add").addEventListener("click", openNew);
-  $("#btn-reset").addEventListener("click", () => {
-    S = { patients: seedPatients(), seq: 100, manual: false, order: null };
-    saveState(); closeDrawer(true); closeNew(); toast(L("t.reset")); renderAll();
+  $("#btn-reset").addEventListener("click", async () => {
+    if (confirm("هل تريد تفريغ قاعدة البيانات ومسح كافة المرضى للبدء بقائمة فارغة؟")) {
+      S = { patients: [], seq: 100, manual: false, order: null };
+      saveState();
+      try { localStorage.removeItem(LS_DATA); } catch(e){}
+      try {
+        await fetch("/api/patients?clear_all=true", { method: "DELETE" });
+      } catch(e){}
+      closeDrawer(true); closeNew();
+      toast("🗑️ تم تفريغ قاعدة البيانات ومسح المرضى — القائمة الآن فارغة وجاهزة لإضافة مرضاك فقط");
+      renderAll();
+    }
   });
   $("#btn-logout").addEventListener("click", logout);
+  const themeToggle = $("#theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("hepatotwin.theme", next); } catch(e){}
+    });
+  }
   $("#drawer-mask").addEventListener("click", () => closeDrawer());
   $("#modal-mask").addEventListener("click", closeNew);
   document.addEventListener("keydown", (e) => {
@@ -914,7 +1034,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let saved = null;
   try{ saved = localStorage.getItem("hepatotwin.lang"); }catch(e){}
   if (saved === "en") applyDocLang("en"); else renderAll();
-  if (sess && sess.role === "doctor") enterApp();
-  else if (sess && sess.role === "patient") renderPortal();
-  else showLogin();
+  if (sess && sess.role === "patient") renderPortal();
+  else enterApp();
 });

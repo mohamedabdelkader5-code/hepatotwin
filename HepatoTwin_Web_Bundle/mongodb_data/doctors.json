@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Ahmed Tarek",
+    "email": "ahmed.tarek@hepatotwin.com",
+    "password": "doctor123",
+    "title": "Consultant Hepatologist",
+    "clinic": "Specialized Liver Clinic 4B"
+  }
+]

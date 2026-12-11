@@ -1,0 +1,407 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-16T13:30:00.000Z" agent="Mozilla/5.0 HepatoTwin Studio v2.0" version="24.7.5" type="device">
+  <diagram name="HepatoTwin Complete ERD" id="hepatotwin_erd_v2">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2140" pageHeight="1100" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="erd_title" value="&lt;div style='font-size: 20px; font-weight: bold; color: #45AAA6; margin-bottom: 4px;'&gt;HepatoTwin &lt;span style='color: #FFFFFF; font-size: 18px;'&gt;— Entity-Relationship Diagram (ERD)&lt;/span&gt;&lt;/div&gt;&lt;div style='font-size: 12px; color: #94A3B8;'&gt;Production Cloud Schema: MongoDB Atlas (`hepatotwin_prod`) &amp;amp; Relational Clinical Model | Graduation Project 2026&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#0F2338;strokeColor=#1C3854;fontColor=#FFFFFF;html=1;align=left;spacingLeft=30;verticalAlign=middle;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="30" width="2040" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_leg_pk" value="🔑 Primary Key [PK]" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#DC2626;strokeColor=#B91C1C;" parent="1" vertex="1">
+          <mxGeometry x="1480" y="52" width="170" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_leg_fk" value="🔗 Foreign Key [FK]" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#2563EB;strokeColor=#1D4ED8;" parent="1" vertex="1">
+          <mxGeometry x="1670" y="52" width="170" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="erd_leg_att" value="Attributes &amp;amp; Enums" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#0D9488;strokeColor=#0F766E;" parent="1" vertex="1">
+          <mxGeometry x="1860" y="52" width="170" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;DOCTORS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Core Identity &amp; Auth]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0F2338;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="150" width="350" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;doctor_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="36" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f1" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;name&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(100)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="61" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f2" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;email&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(120) [UNIQUE]&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="86" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;password_hash&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="111" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;role&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('consultant', 'specialist')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="136" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;clinic_name&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(100)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="161" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;phone&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(25)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="186" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;last_login&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP WITH TIME ZONE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="211" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_doctors_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;created_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_doctors" vertex="1">
+          <mxGeometry x="0" y="236" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;PATIENTS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Subject Identity &amp; Records]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="440" y="150" width="360" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;assigned_doctor_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; DOCTORS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f2" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;mrn&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(20) [UNIQUE]&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;name&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(120)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;age&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;INT (1..120)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;sex&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('m', 'f')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;phone&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(25)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;username&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(50) [UNIQUE]&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;password&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;active_status&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;BOOLEAN (DEFAULT TRUE)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="261" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;created_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="286" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_patients_f11" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;updated_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_patients" vertex="1">
+          <mxGeometry x="0" y="311" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;CLINICAL_VISITS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Longitudinal Follow-up]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="850" y="150" width="360" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;visit_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;doctor_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; DOCTORS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;visit_date&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DATE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;next_visit_date&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DATE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;condition_type&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('masld', 'mash', 'cirr')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;current_stage&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('F0','F1','F2','F3','F4')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;meld_score&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,1) (6.0..40.0)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;priority_rank&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;INT (Calculated Priority)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;clinical_notes&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TEXT / JSON(ar, en)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="261" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_visits_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;active_flags&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ARRAY[VARCHAR]&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry x="0" y="286" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;LAB_RESULTS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Biochemical &amp; OCR Ingestion]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0369A1;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="150" width="350" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;lab_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="36" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;visit_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; VISITS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="61" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="86" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;alt_sgpt&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (U/L)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="111" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;ast_sgot&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (U/L)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="136" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;albumin&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (g/dL)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="161" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;total_bilirubin&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (mg/dL)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="186" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;platelet_count&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (10^3/uL)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="211" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;inr&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (Ratio)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="236" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;sodium_na&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (mEq/L)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="261" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;fib4_score&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,2)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="286" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f11" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;nfs_score&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,2)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="311" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_labs_f12" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;ocr_confidence&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (0.0..1.0)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_labs" vertex="1">
+          <mxGeometry x="0" y="336" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;ULTRASOUND_SCANS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Imaging &amp; Elastography]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#4338CA;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1660" y="150" width="360" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;scan_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;visit_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; VISITS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;scan_date&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DATE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;steatosis_grade&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('us0','us1','us2','us3','fib')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;elastography_kpa&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,1) (kPa)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;nodularity_score&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(3,2) (0.0..1.0)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;focal_lesion_flag&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;BOOLEAN&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;lesion_segment&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(50) (e.g. Seg VIII)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;lesion_size_mm&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,1)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="261" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_us_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;scan_image_url&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_us" vertex="1">
+          <mxGeometry x="0" y="286" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;ACCESS_LOGS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Security Audit Trail &amp; Compliance]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="570" width="350" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;log_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="36" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f1" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;username&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(60)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="61" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f2" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;role&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('doctor', 'patient', 'system')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="86" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;action&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('LOGIN', 'PATIENT_ADD', 'PUT_SYNC')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="111" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;patient_mrn&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(20) [OPTIONAL]&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="136" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;ip_address&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(45)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="161" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;user_agent&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="186" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_logs_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;timestamp&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP WITH TIME ZONE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_logs" vertex="1">
+          <mxGeometry x="0" y="211" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;DIGITAL_TWIN_3D&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Anatomical Digital Twin]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#7C3AED;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="440" y="570" width="360" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;twin_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;scan_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; SCANS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;fibrosis_stage&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('F0','F1','F2','F3','F4')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;tissue_stiffness_kpa&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (kPa)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;nodularity_index&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;FLOAT (0.0..1.0)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;liver_volume_cm3&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;INT (e.g. 1540 cm3)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;geometry_model_url&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255) (Three.js mesh)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;vessel_highlights&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;JSON (Porta, IVC, Gallbladder)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;stage_color_hex&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(10) (e.g. #45AAA6)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="261" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_twin_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;reconstructed_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_twin" vertex="1">
+          <mxGeometry x="0" y="286" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;AI_PREDICTIONS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Dual-Goal ML Predictions]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#9333EA;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="850" y="570" width="360" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;prediction_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;visit_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; VISITS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;masld_prob_pct&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(5,2) (0.00..100.00%)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;fibrosis_risk_pct&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(5,2) (0.00..100.00%)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;estimated_stage&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('F0','F1','F2','F3','F4')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;diabetes_feature_wt&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,2) (XAI Attribution)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;ultrasound_feature_wt&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,2) (XAI Attribution)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;enzymes_feature_wt&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(4,2) (XAI Attribution)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;model_version&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(50) (NAHNAC_v2.4)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="261" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ai_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;calculated_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_ai" vertex="1">
+          <mxGeometry x="0" y="286" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;TREATMENT_PLANS&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Lifestyle &amp; Nutrition Care]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1260" y="570" width="350" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;plan_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="36" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="61" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f2" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;doctor_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; DOCTORS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="86" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;template_name&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(50) (e.g. MASLD_EASL)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="111" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;caloric_target&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(100)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="136" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;protein_intake&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(100)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="161" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;meal_distribution&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TEXT&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="186" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;restricted_items&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TEXT&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="211" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;sleep_hours_target&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DECIMAL(3,1) (e.g. 7.5 hrs)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="236" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f9" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;sleep_schedule&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(100) (Bed &amp; Wake)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="261" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f10" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;med_adherence_pct&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;INT (0..100%)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="286" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f11" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;diet_adherence_pct&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;INT (0..100%)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="311" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_plans_f12" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;created_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_plans" vertex="1">
+          <mxGeometry x="0" y="336" width="350" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies" value="&lt;div style='font-size:13px; font-weight:bold; color:#FFFFFF;'&gt;CLINICAL_STUDIES&lt;/div&gt;&lt;div style='font-size:10px; color:#94A3B8;'&gt;[Dual-File Archive (General/Private)]&lt;/div&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=36;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=#0F2338;fontColor=#FFFFFF;rounded=1;arcSize=6;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="1660" y="570" width="360" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f0" value="&lt;span style='color: #DC2626; font-weight: bold;'&gt;[PK]&lt;/span&gt; &lt;b&gt;study_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ObjectId / VARCHAR(36)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="36" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f1" value="&lt;span style='color: #2563EB; font-weight: bold;'&gt;[FK]&lt;/span&gt; &lt;b&gt;patient_id&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(36) -&gt; PATIENTS&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="61" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f2" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;title&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(120)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="86" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f3" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;study_date&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;DATE&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="111" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f4" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;finding_summary&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TEXT&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="136" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f5" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;visibility&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;ENUM('shared', 'private')&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="161" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f6" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;thumbnail_url&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f7" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;attachment_url&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;VARCHAR(255)&lt;/span&gt;" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="211" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_studies_f8" value="&lt;span style='color: #94A3B8;'&gt;•&lt;/span&gt; &lt;b&gt;uploaded_at&lt;/b&gt; : &lt;span style='color: #0D9488;'&gt;TIMESTAMP&lt;/span&gt;" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=monospace;" parent="tbl_studies" vertex="1">
+          <mxGeometry x="0" y="236" width="360" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_doc_pat" value="1 : N  Oversees" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_doctors" target="tbl_patients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_doc_vis" value="1 : N  Conducts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_doctors" target="tbl_visits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pat_vis" value="1 : N  Has Visits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_patients" target="tbl_visits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_vis_lab" value="1 : 1  Records" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#7C3AED;endArrow=ERone;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_visits" target="tbl_labs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_vis_us" value="1 : 1  Performs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#7C3AED;endArrow=ERone;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_visits" target="tbl_us">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_vis_ai" value="1 : 1  Infers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#7C3AED;endArrow=ERone;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_visits" target="tbl_ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pat_twin" value="1 : N  Constructs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_patients" target="tbl_twin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_us_twin" value="1 : 1  Reconstructs Mesh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#7C3AED;endArrow=ERone;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_us" target="tbl_twin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pat_plans" value="1 : N  Prescribes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_patients" target="tbl_plans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pat_std" value="1 : N  Archives" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;fontSize=11;fontStyle=1;fontColor=#1E293B;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="tbl_patients" target="tbl_studies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

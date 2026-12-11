@@ -33,6 +33,7 @@ function applyLang(lang){
   if (typeof renderCurve === "function") renderCurve();
   if (typeof window.reconRender === "function") window.reconRender();
   if (typeof window.studySessionRender === "function") window.studySessionRender();
+  if (typeof demoCompute === "function") demoCompute();
   /* live-update demo lab labels if the console exists */
   document.querySelectorAll(".lab-name").forEach((el, i) => {
     const f = (typeof FIELDS !== "undefined") ? FIELDS[i] : null;

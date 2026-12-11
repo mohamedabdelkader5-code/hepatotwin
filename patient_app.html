@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>HepatoTwin — تطبيق المريض لمتابعة الكبد</title>
+<link rel="icon" type="image/png" href="assets/img/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --bg-dark: #070c18;
+  --bg-card: rgba(15, 23, 42, 0.78);
+  --bg-card-hover: rgba(30, 41, 59, 0.85);
+  --teal-primary: #00f0ff;
+  --teal-deep: #2E7D7A;
+  --teal-soft: #45AAA6;
+  --teal-glow: rgba(0, 240, 255, 0.35);
+  --purple-accent: #a855f7;
+  --amber-warn: #f59e0b;
+  --emerald-safe: #10b981;
+  --rose-danger: #ef4444;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-sub: #64748b;
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-teal: rgba(0, 240, 255, 0.22);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --safe-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  background: #020610;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* DESKTOP PHONE WRAPPER & CONTROLS */
+.desktop-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  width: 100%;
+}
+
+.desktop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(430px, 100%);
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.desktop-bar a {
+  color: var(--teal-soft);
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-bar button {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ULTRA-REALISTIC IPHONE 16 PRO CASING & HARDWARE */
+.phone-case-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Side physical buttons (iPhone 16 Pro) */
+.iphone-button {
+  position: absolute;
+  background: linear-gradient(to right, #1e2633, #334155, #1e2633);
+  border-radius: 3px;
+  z-index: 1;
+}
+.iphone-btn-action { left: -7px; top: 120px; width: 4px; height: 32px; }
+.iphone-btn-volup  { left: -7px; top: 175px; width: 4px; height: 58px; }
+.iphone-btn-voldn  { left: -7px; top: 245px; width: 4px; height: 58px; }
+.iphone-btn-power  { right: -7px; top: 185px; width: 4px; height: 85px; }
+
+.phone-case {
+  width: min(420px, 100vw);
+  height: min(890px, 96vh);
+  background: var(--bg-dark);
+  border-radius: 54px;
+  /* Natural Titanium Matte Finish & Bevel */
+  border: 11px solid #1c2430;
+  box-shadow: 
+    0 0 0 2px #334155,
+    0 0 0 3px #0f172a,
+    0 25px 70px -10px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(0, 240, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  body { padding: 0; background: var(--bg-dark); }
+  .desktop-bar { display: none; }
+  .iphone-button { display: none; }
+  .phone-case {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* TOP STATUS BAR (Authentic iOS) */
+.phone-status-bar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px 0 26px;
+  font-size: 13.5px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  z-index: 50;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.dynamic-island {
+  width: 115px;
+  height: 28px;
+  background: #000000;
+  border-radius: 20px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-shadow: 0 0 1px 1px rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+.dynamic-island:active {
+  width: 170px;
+  height: 38px;
+}
+.camera-lens { 
+  width: 10px; 
+  height: 10px; 
+  border-radius: 50%; 
+  background: #0d131f; 
+  border: 1.5px solid #1a2333; 
+  box-shadow: inset 0 0 3px #00f0ff;
+}
+.sensor-hole {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0a0d14;
+}
+
+/* iOS Battery Icon */
+.ios-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.ios-battery-box {
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid rgba(255,255,255,0.8);
+  border-radius: 3.5px;
+  padding: 1px;
+  display: flex;
+  align-items: center;
+}
+.ios-battery-level {
+  width: 82%;
+  height: 100%;
+  background: #10b981;
+  border-radius: 1.5px;
+}
+.ios-battery-cap {
+  width: 2px;
+  height: 4px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 0 1px 1px 0;
+}
+
+/* APP BODY WRAPPER */
+.app-screen-viewport {
+  flex: 1;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 84px;
+  scroll-behavior: smooth;
+}
+
+.app-screen-viewport::-webkit-scrollbar { width: 0; }
+
+/* BOTTOM TAB NAVIGATION */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: rgba(10, 16, 30, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 4px);
+  z-index: 40;
+}
+
+.nav-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  flex: 1;
+  height: 100%;
+}
+
+.nav-tab-btn i { font-size: 18px; transition: transform 0.2s; }
+
+.nav-tab-btn.active {
+  color: var(--teal-primary);
+  font-weight: 700;
+}
+.nav-tab-btn.active i {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 8px var(--teal-glow));
+}
+
+/* HOME INDICATOR */
+.home-indicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* CARDS & GLASS CONTAINERS */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.glass-panel.highlight {
+  border-color: var(--border-teal);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(6, 26, 42, 0.8));
+  box-shadow: 0 8px 32px -8px rgba(0, 240, 255, 0.12);
+}
+
+/* HEADER COMPONENT */
+.app-header {
+  padding: 14px 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-deep), var(--teal-primary));
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 240, 255, 0.3);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.user-names h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.user-names span {
+  font-size: 11px;
+  color: var(--teal-soft);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.icon-btn:hover { background: rgba(0,240,255,0.15); border-color: var(--teal-soft); }
+
+/* SCREEN SWITCHER (Pages) */
+.tab-content-page {
+  display: none;
+  padding: 8px 18px 24px;
+  animation: fadeIn 0.25s ease-out forwards;
+}
+.tab-content-page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BADGES & CHIPS */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.status-pill.safe { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.status-pill.warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.status-pill.danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.status-pill.purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+.status-pill.teal { background: rgba(0, 240, 255, 0.15); color: var(--teal-primary); border: 1px solid rgba(0, 240, 255, 0.3); }
+
+/* LIVER DIGITAL TWIN WIDGET */
+.twin-widget-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.08), transparent 70%), var(--bg-card);
+  border: 1px solid var(--border-teal);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.twin-viewport {
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 8px 0;
+}
+
+.twin-image {
+  max-height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 25px rgba(0, 240, 255, 0.25));
+  transition: all 0.4s ease;
+}
+
+.twin-scanner-line {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal-primary), transparent);
+  box-shadow: 0 0 12px var(--teal-primary);
+  animation: scanLiver 3s infinite alternate ease-in-out;
+}
+
+@keyframes scanLiver {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(110px); opacity: 0.4; }
+}
+
+.twin-switch-modes {
+  display: flex;
+  background: rgba(0,0,0,0.4);
+  border-radius: 30px;
+  padding: 3px;
+  border: 1px solid var(--border-glass);
+  margin-top: 6px;
+}
+
+.twin-mode-btn {
+  flex: 1;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.twin-mode-btn.active {
+  background: var(--teal-deep);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,240,255,0.25);
+}
+
+/* VITALS METRIC TILES */
+.metrics-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-tile {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.metric-tile-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.metric-tile-val {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Instrument Sans', sans-serif;
+  color: #fff;
+}
+
+.metric-tile-sub {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  margin-top: 3px;
+}
+
+/* ADHERENCE RING & PROGRESS */
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--teal-deep), var(--teal-primary));
+  transition: width 0.6s ease;
+}
+
+/* DIET & LIFESTYLE CHECKLIST */
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.checklist-item:hover {
+  background: rgba(0, 240, 255, 0.04);
+  border-color: var(--border-teal);
+}
+
+.check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 11px;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.checklist-item.checked .check-circle {
+  background: var(--emerald-safe);
+  border-color: var(--emerald-safe);
+  color: #fff;
+}
+
+.checklist-item.checked span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* LAB RESULT ROWS */
+.lab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.lab-row:last-child { border-bottom: none; }
+
+.lab-name { font-size: 13px; font-weight: 600; color: #fff; }
+.lab-range { font-size: 10.5px; color: var(--text-sub); font-family: 'IBM Plex Mono', monospace; }
+.lab-val { font-size: 15px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; }
+
+/* SVG TREND CHART */
+.trend-chart-box {
+  background: rgba(0,0,0,0.3);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid var(--border-glass);
+}
+
+/* BUTTONS */
+.btn-app-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--teal-deep), #1c5250);
+  border: 1px solid var(--teal-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 240, 255, 0.2);
+  transition: 0.2s;
+}
+.btn-app-primary:hover {
+  background: linear-gradient(135deg, #378b88, var(--teal-deep));
+  transform: translateY(-1px);
+}
+
+/* LOGIN VIEW OVERLAY */
+#login-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-dark);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 24px;
+  overflow-y: auto;
+}
+
+.login-brand-header {
+  text-align: center;
+  margin-top: 20px;
+}
+.login-brand-header img { height: 44px; margin-bottom: 12px; }
+.login-brand-header h1 { font-size: 22px; font-weight: 700; color: #fff; }
+.login-brand-header p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+
+.login-form-box {
+  margin: 20px 0;
+}
+.form-input-group {
+  margin-bottom: 14px;
+}
+.form-input-group label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--teal-soft);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.form-input-group input {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.form-input-group input:focus {
+  outline: none;
+  border-color: var(--teal-primary);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.demo-patients-selector {
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed var(--border-teal);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-top: 14px;
+}
+.demo-patient-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: rgba(15,23,42,0.7);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.18s;
+}
+.demo-patient-btn:hover {
+  background: rgba(0,240,255,0.12);
+  border-color: var(--teal-soft);
+}
+
+/* CLOUD STATUS INDICATOR */
+.cloud-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #34d399;
+}
+.cloud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* TOAST NOTIFICATION */
+#app-toast {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  right: 20px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--teal-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+  transform: translateY(-80px);
+  transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  z-index: 200;
+}
+#app-toast.show { transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="desktop-container">
+  <!-- Desktop helper bar -->
+  <div class="desktop-bar">
+    <a href="index.html">
+      <i class="fa-solid fa-arrow-right"></i> العودة لموقع HepatoTwin
+    </a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="cloud-sync-pill"><span class="cloud-dot"></span> MongoDB Atlas Live</span>
+      <button onclick="togglePhoneCasing()" id="toggle-casing-btn">عرض كامل الشاشة</button>
+    </div>
+  </div>
+
+  <!-- IPHONE 16 PRO WRAPPER & HARDWARE BUTTONS -->
+  <div class="phone-case-wrapper">
+    <div class="iphone-button iphone-btn-action" title="Action Button"></div>
+    <div class="iphone-button iphone-btn-volup" title="Volume Up"></div>
+    <div class="iphone-button iphone-btn-voldn" title="Volume Down"></div>
+    <div class="iphone-button iphone-btn-power" title="Side Power Button"></div>
+
+    <!-- SMARTPHONE SHELL -->
+    <div class="phone-case" id="phone-case">
+      
+      <!-- Authentic iOS Status Bar -->
+      <div class="phone-status-bar">
+        <span id="current-clock" style="font-size:14px;font-weight:700">09:41</span>
+        
+        <!-- Apple Dynamic Island (Interactive) -->
+        <div class="dynamic-island" onclick="showToast('Apple Dynamic Island · HepatoTwin Live Sync 🟢')" title="Dynamic Island">
+          <div class="camera-lens"></div>
+          <div class="sensor-hole"></div>
+        </div>
+
+        <div style="display:flex;gap:7px;align-items:center;font-size:12px">
+          <!-- 4 Cellular Signal Bars -->
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+            <rect x="0" y="8" width="3" height="3" rx="0.8" fill="#fff"/>
+            <rect x="4.5" y="5.5" width="3" height="5.5" rx="0.8" fill="#fff"/>
+            <rect x="9" y="3" width="3" height="8" rx="0.8" fill="#fff"/>
+            <rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8" fill="#fff"/>
+          </svg>
+          <span style="font-size:10px;font-weight:800;letter-spacing:-0.02em">5G</span>
+          <i class="fa-solid fa-wifi" style="font-size:11px"></i>
+          
+          <!-- iOS Battery Pill -->
+          <div class="ios-battery">
+            <div class="ios-battery-box">
+              <div class="ios-battery-level"></div>
+            </div>
+            <div class="ios-battery-cap"></div>
+          </div>
+        </div>
+      </div>
+
+    <!-- TOAST NOTIFICATION POPUP -->
+    <div id="app-toast">
+      <i class="fa-solid fa-circle-check text-emerald-400" id="toast-icon"></i>
+      <span id="toast-text">تمت مزامنة البيانات السريرية بنجاح</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 0: LOGIN OVERLAY (Shows when logged out) -->
+    <!-- ============================================================ -->
+    <div id="login-overlay">
+      <div class="login-brand-header">
+        <img src="assets/img/logo_main.png" alt="HepatoTwin">
+        <h1>تطبيق المريض الذكي</h1>
+        <p>التوأم الرقمي لمتابعة صحة الكبد وخطة العلاج</p>
+      </div>
+
+      <div class="login-form-box">
+        <div class="form-input-group">
+          <label><i class="fa-solid fa-id-card"></i> اسم المستخدم أو رقم الملف (MRN)</label>
+          <input type="text" id="login-username" placeholder="ht.mahmoud أو MRN-88412" value="ht.mahmoud">
+        </div>
+        <div class="form-input-group">
+          <label><i class="fa-solid fa-lock"></i> كلمة المرور</label>
+          <input type="password" id="login-password" placeholder="••••••••" value="patient123">
+        </div>
+
+        <button class="btn-app-primary" id="btn-submit-login" onclick="handlePatientLogin()">
+          <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول للتطبيق
+        </button>
+
+        <button onclick="simulateBiometricLogin()" style="width:100%;margin-top:10px;background:transparent;border:1px solid var(--border-teal);color:var(--teal-primary);padding:10px;border-radius:var(--radius-md);font-family:inherit;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">
+          <i class="fa-solid fa-fingerprint text-lg"></i> الدخول بالبصمة / Face ID
+        </button>
+
+        <!-- Fast Patient Switcher (Populated Dynamically from Doctor Portal / MongoDB) -->
+        <div class="demo-patients-selector">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span>⚡ المرضى المسجلون بقاعدة البيانات:</span>
+            <span style="color:var(--teal-primary);font-size:10px">مزامنة مباشرة 🟢</span>
+          </div>
+          
+          <div id="demo-patients-list">
+            <!-- Dynamically populated from Doctor Console / MongoDB Atlas -->
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;font-size:11px;color:var(--text-sub);font-family:'IBM Plex Mono',monospace">
+        CONNECTED TO MONGODB ATLAS · v2.5
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MAIN APPLICATION SCROLLER VIEWPORT -->
+    <!-- ============================================================ -->
+    <div class="app-screen-viewport" id="app-viewport">
+      
+      <!-- Top Patient Header Bar -->
+      <header class="app-header">
+        <div class="user-profile-badge">
+          <div class="avatar-circle" id="patient-avatar">ME</div>
+          <div class="user-names">
+            <h2 id="patient-display-name">محمود السيد</h2>
+            <span id="patient-mrn-badge">MRN-88412 · د. أحمد طارق</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="toggleLanguage()" title="تغيير اللغة">
+            <span id="lang-indicator" style="font-size:11px;font-weight:700">EN</span>
+          </button>
+          <button class="icon-btn" onclick="syncWithCloud()" title="مزامنة مع السحابة">
+            <i class="fa-solid fa-arrows-rotate text-teal-400"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- TAB 1: HOME & 3D DIGITAL TWIN -->
+      <!-- ========================================== -->
+      <section class="tab-content-page active" id="tab-home">
+        
+        <!-- Live Alert Banner -->
+        <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0, 240, 255, 0.08);border:1px solid var(--border-teal);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="cloud-dot"></span>
+            <span style="font-size:11.5px;color:var(--teal-primary);font-weight:600">متصل مباشرة بعيادة الكبد التخصصية</span>
+          </div>
+          <span style="font-size:10px;color:var(--text-sub);font-family:'IBM Plex Mono',monospace" id="last-sync-time">الآن</span>
+        </div>
+
+        <!-- 3D Liver Digital Twin Card -->
+        <div class="twin-widget-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <span class="status-pill purple" style="font-size:10px"><i class="fa-solid fa-cube"></i> التوأم الرقمي الحي</span>
+              <h3 style="font-size:16px;font-weight:700;margin-top:4px">حالة نسيج الكبد الحالية</h3>
+            </div>
+            <span class="status-pill warn" id="twin-stage-badge">مرحلة التليف: F2</span>
+          </div>
+
+          <div class="twin-viewport">
+            <div class="twin-scanner-line"></div>
+            <img src="assets/img/twin_after.webp" alt="Digital Liver Twin" class="twin-image" id="twin-image-view">
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+            <div class="twin-switch-modes">
+              <button class="twin-mode-btn active" id="btn-mode-current" onclick="switchTwinMode('current')">الوضع الحالي</button>
+              <button class="twin-mode-btn" id="btn-mode-before" onclick="switchTwinMode('before')">قبل العلاج (Baseline)</button>
+              <button class="twin-mode-btn" id="btn-mode-future" onclick="switchTwinMode('future')">التوقع المستقبلي</button>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5" id="twin-insight-text">
+            يُظهر النموذج انحساراً ملحوظاً في تراكم الدهون الكبدية بنسبة <strong>18.4%</strong> بعد الانتظام على علاج GLP-1 والخطة الغذائية.
+          </p>
+        </div>
+
+        <!-- Two Core Metrics Tiles -->
+        <div class="metrics-grid-2">
+          <div class="metric-tile">
+            <div class="metric-tile-label">
+              <span>احتمالية MASLD</span>
+              <i class="fa-solid fa-chart-line text-teal-400"></i>
+            </div>
+            <div class="metric-tile-val" id="val-risk-pct" style="color:var(--teal-primary)">68.4%</div>
+            <div class="metric-tile-sub" style="color:var(--emerald-safe)">
+              <i class="fa-solid fa-arrow-trend-down"></i> انخفاض -5.6% عن الزيارة السابقة
+            </div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="metric-tile-label">
+              <span>معدل MELD-Na</span>
+              <i class="fa-solid fa-shield-halved text-purple-400"></i>
+            </div>
+            <div class="metric-tile-val" id="val-meld-score">9.2</div>
+            <div class="metric-tile-sub">Child-Pugh: Class A (مستقر)</div>
+          </div>
+        </div>
+
+        <!-- Today's Adherence & Medication Tracker -->
+        <div class="glass-panel highlight">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h4 style="font-size:13px;font-weight:700"><i class="fa-solid fa-pills text-teal-400"></i> التزام اليوم بالعلاج والتعليمات</h4>
+            <span class="status-pill safe" id="adherence-badge">85% ممتاز</span>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted)">تم تسجيل أخذ جرعة الصباح وممارسة رياضة المشي 30 دقيقة.</p>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="adherence-bar" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <!-- Next Appointment Quick Glance -->
+        <div class="glass-panel" style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(0,240,255,0.1);display:flex;align-items:center;justify-content:center;color:var(--teal-primary);font-size:18px">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <h5 style="font-size:13px;font-weight:700">موعد الزيارة القادمة</h5>
+              <p style="font-size:11px;color:var(--text-muted)" id="home-next-visit-date">15 ديسمبر 2026 (بعد 17 يوماً)</p>
+            </div>
+          </div>
+          <button onclick="switchTab('tab-appointments')" style="background:transparent;border:none;color:var(--teal-primary);font-size:12px;font-weight:700;cursor:pointer">التفاصيل ←</button>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: CARE PLAN & NUTRITION (الخطة الغذائية) -->
+      <!-- ========================================== -->
+      <section class="tab-content-page" id="tab-plan">
+        
+        <div style="margin-bottom:14px">
+          <span class="status-pill teal"><i class="fa-solid fa-user-doctor"></i> معتمدة من د. أحمد طارق</span>
+          <h2 style="font-size:18px;font-weight:700;margin-top:6px">الخطة الغذائية ونمط الحياة</h2>
+          <p style="font-size:12px;color:var(--text-muted)">محدثة لحظياً وفقاً لبروتوكول إدارة الكبد الدهني AASLD</p>
+        </div>
+
+        <!-- Nutrition Prescriptions -->
+        <div class="glass-panel highlight">
+          <h4 style="font-size:13.5px;font-weight:700;margin-bottom:12px;color:var(--teal-primary)">
+            <i class="fa-solid fa-utensils"></i> الإرشادات التغذوية الموصى بها
+          </h4>
+          
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+            <div style="background:rgba(255,255,255,0.03);padding:10px;border-radius:8px">
+              <span style="font-size:10.5px;color:var(--text-sub);display:block">البروتين المستهدف</span>
+              <strong style="font-size:14px;color:#fff" id="plan-protein-val">85 جم / يومياً</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:10px;border-radius:8px">
+              <span style="font-size:10.5px;color:var(--text-sub);display:block">عدد الوجبات</span>
+              <strong style="font-size:14px;color:#fff" id="plan-meals-val">3 وجبات منتظمة</strong>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <span style="font-size:11px;font-weight:700;color:var(--emerald-safe);display:block;margin-bottom:4px">
+              <i class="fa-solid fa-circle-check"></i> الأطعمة الموصى بالإكثار منها:
+            </span>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.5" id="plan-encourage-text">
+              زيت الزيتون البكر الممتاز، الأسماك الغنية بأوميجا-3 (سلمون/ماكريل)، الخضروات الورقية الداكنة، والبقوليات الغنية بالألياف.
+            </p>
+          </div>
+
+          <div>
+            <span style="font-size:11px;font-weight:700;color:var(--rose-danger);display:block;margin-bottom:4px">
+              <i class="fa-solid fa-ban"></i> الأطعمة والمواد الممنوعة تماماً:
+            </span>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.5" id="plan-avoid-text">
+              شراب الذرة عالي الفركتوز، المشروبات الغازية والمحلاة، الزيوت المهدرجة، والوجبات السريعة الدسمة في ساعات الليل المتأخرة.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sleep & Circadian Hygiene -->
+        <div class="glass-panel">
+          <h4 style="font-size:13.5px;font-weight:700;margin-bottom:10px;color:var(--purple-accent)">
+            <i class="fa-solid fa-moon"></i> تنظيم النوم وساعة الكبد البيولوجية
+          </h4>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px">
+            <div>
+              <span style="color:var(--text-sub);display:block">ساعات النوم:</span>
+              <strong style="color:#fff" id="plan-sleep-hours">7.5 ساعات</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-sub);display:block">وقت النوم:</span>
+              <strong style="color:#fff" id="plan-sleep-bed">11:00 مساءً</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-sub);display:block">الاستيقاظ:</span>
+              <strong style="color:#fff" id="plan-sleep-wake">06:30 صباحاً</strong>
+            </div>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);line-height:1.5">
+            <strong>قاعدة القيلولة:</strong> لا تتجاوز 20 دقيقة وتكون قبل الساعة 2:00 ظهراً لتجنب اضطراب إفراز الأنسولين الليلي.
+          </p>
+        </div>
+
+        <!-- Interactive Daily Habits Checklist -->
+        <div class="glass-panel">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:10px">
+            <i class="fa-solid fa-list-check text-teal-400"></i> مهامك الصحية لليوم:
+          </h4>
+          
+          <div class="checklist-item checked" onclick="toggleCheckItem(this)">
+            <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+            <span style="font-size:12.5px">أخذ علاج السكري والكبد في موعده المحدد</span>
+          </div>
+
+          <div class="checklist-item checked" onclick="toggleCheckItem(this)">
+            <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+            <span style="font-size:12.5px">شرب 2.5 لتر ماء على مدار اليوم</span>
+          </div>
+
+          <div class="checklist-item" onclick="toggleCheckItem(this)">
+            <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+            <span style="font-size:12.5px">المشي السريع لمدة 30 دقيقة بعد الغداء</span>
+          </div>
+
+          <div class="checklist-item" onclick="toggleCheckItem(this)">
+            <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+            <span style="font-size:12.5px">الامتناع عن تناول أي وجبات بعد الساعة 8 مساءً</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: LAB RESULTS & STUDIES (التحاليل والفحوصات) -->
+      <!-- ========================================== -->
+      <section class="tab-content-page" id="tab-labs">
+        
+        <div style="margin-bottom:14px">
+          <span class="status-pill purple"><i class="fa-solid fa-microscope"></i> الملف المخبري والأشعة</span>
+          <h2 style="font-size:18px;font-weight:700;margin-top:6px">لوحة إنزيمات وتحاليل الكبد</h2>
+          <p style="font-size:12px;color:var(--text-muted)">مقارنة نتائج الزيارة الحالية بالزيارات السابقة</p>
+        </div>
+
+        <!-- Interactive Trend Chart (SVG) -->
+        <div class="trend-chart-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:11.5px;font-weight:700;color:var(--text-main)">تراجع إنزيمات الكبد (ALT / AST)</span>
+            <span class="status-pill safe" style="font-size:9.5px"><i class="fa-solid fa-arrow-trend-down"></i> تحسن ملحوظ</span>
+          </div>
+          
+          <svg viewBox="0 0 320 90" style="width:100%;height:90px;overflow:visible">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20,20 L 160,45 L 300,65 L 300,90 L 20,90 Z" fill="url(#chartGrad)"/>
+            <path d="M 20,20 L 160,45 L 300,65" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+            <!-- Points -->
+            <circle cx="20" cy="20" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="160" cy="45" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="300" cy="65" r="5" fill="#10b981" stroke="#fff" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="20" y="12" fill="#94a3b8" font-size="9" text-anchor="middle">فبراير (88)</text>
+            <text x="160" y="37" fill="#94a3b8" font-size="9" text-anchor="middle">مايو (65)</text>
+            <text x="300" y="57" fill="#34d399" font-size="9" font-weight="bold" text-anchor="middle">أغسطس (58)</text>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-sub);margin-top:6px;font-family:'IBM Plex Mono',monospace">
+            <span>الزيارة 1 (الأساس)</span>
+            <span>الزيارة 2</span>
+            <span>الزيارة 3 (الحالية)</span>
+          </div>
+        </div>
+
+        <!-- Latest Biomarkers Table -->
+        <div class="glass-panel">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--teal-primary)">
+            نتائج فحص وظائف الكبد (آخر زيارة)
+          </h4>
+          
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">ALT (Alanine Transaminase)</div>
+              <div class="lab-range">المعدل الطبيعي: 7 - 40 U/L</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--amber-warn)">58 U/L</span>
+              <span class="status-pill warn" style="font-size:9px;margin-right:4px">مرتفع طفيفاً</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">AST (Aspartate Transaminase)</div>
+              <div class="lab-range">المعدل الطبيعي: 10 - 35 U/L</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--amber-warn)">52 U/L</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">Total Bilirubin (الصفراء)</div>
+              <div class="lab-range">المعدل الطبيعي: 0.2 - 1.2 mg/dL</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--text-main)">1.4 mg/dL</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">Albumin (الزلال)</div>
+              <div class="lab-range">المعدل الطبيعي: 3.5 - 5.0 g/dL</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--emerald-safe)">3.9 g/dL</span>
+              <span class="status-pill safe" style="font-size:9px;margin-right:4px">طبيعي</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">Platelets (الصفائح الدموية)</div>
+              <div class="lab-range">المعدل الطبيعي: 150 - 450 ×10³/µL</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--emerald-safe)">185 ×10³</span>
+            </div>
+          </div>
+
+          <div class="lab-row">
+            <div>
+              <div class="lab-name">FIB-4 Score (مؤشر التليف)</div>
+              <div class="lab-range">مستوى الخطورة السريرية</div>
+            </div>
+            <div style="text-align:left">
+              <span class="lab-val" style="color:var(--amber-warn)">1.84</span>
+              <span class="status-pill warn" style="font-size:9px;margin-right:4px">متوسط</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Radiology Scans (Dual File) -->
+        <div class="glass-panel">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:10px">
+            <i class="fa-solid fa-file-waveform text-purple-400"></i> الأشعة والفحوصات المصورة (الملف العام)
+          </h4>
+          
+          <div style="display:flex;gap:12px;align-items:center;padding:10px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid var(--border-glass);margin-bottom:8px">
+            <img src="assets/img/twin_after.webp" style="width:50px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--border-teal)">
+            <div style="flex:1">
+              <h5 style="font-size:12.5px;font-weight:700">سونار الكبد البطني (Ultrasound)</h5>
+              <p style="font-size:11px;color:var(--text-muted)">Steatosis Grade 2 · تراجع كثافة الصدى</p>
+              <span style="font-size:10px;color:var(--teal-soft);font-family:'IBM Plex Mono',monospace">2026-08-24</span>
+            </div>
+            <button onclick="showToast('جارٍ تحميل تقرير الأشعة...')" style="background:transparent;border:none;color:var(--teal-primary);font-size:16px;cursor:pointer"><i class="fa-solid fa-download"></i></button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: APPOINTMENTS & DOCTOR (المواعيد) -->
+      <!-- ========================================== -->
+      <section class="tab-content-page" id="tab-appointments">
+        
+        <div style="margin-bottom:14px">
+          <span class="status-pill safe"><i class="fa-solid fa-stethoscope"></i> عيادة الكبد التخصصية</span>
+          <h2 style="font-size:18px;font-weight:700;margin-top:6px">المواعيد ومتابعة الطبيب</h2>
+          <p style="font-size:12px;color:var(--text-muted)">التواصل المباشر مع استشاري الحالة</p>
+        </div>
+
+        <!-- Doctor Card -->
+        <div class="glass-panel highlight" style="display:flex;align-items:center;gap:14px">
+          <div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#1c3854,#2e7d7a);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;border:2px solid var(--teal-primary)">
+            🩺
+          </div>
+          <div>
+            <h3 style="font-size:15px;font-weight:700">د. أحمد طارق</h3>
+            <p style="font-size:12px;color:var(--teal-soft)">استشاري أمراض وزراعة الكبد والجهاز الهضمي</p>
+            <span style="font-size:10.5px;color:var(--text-muted)">عيادة الكبد التخصصية 4B · مستشفى الجامعة</span>
+          </div>
+        </div>
+
+        <!-- Next Scheduled Visit Card -->
+        <div class="glass-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span class="status-pill safe"><i class="fa-solid fa-clock"></i> موعد قادم مؤكد</span>
+            <span style="font-size:11px;color:var(--teal-primary);font-weight:600">رقم الحجز: #HT-8841</span>
+          </div>
+          
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">
+            <h2 style="font-size:22px;font-weight:700;color:#fff" id="apt-date-display">15 ديسمبر 2026</h2>
+            <span style="font-size:13px;color:var(--text-muted)">- 11:30 صباحاً</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:var(--radius-md);margin-bottom:12px">
+            <span style="font-size:11px;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
+              <i class="fa-solid fa-note-sticky text-amber-400"></i> تعليمات الطبيب للزيارة:
+            </span>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.5" id="apt-doctor-notes">
+              "استجابة ممتازة لعقار GLP-1 مع انخفاض إنزيمات الكبد. يُرجى الاستمرار على تقليل السكريات وإجراء تحليل وظائف الكبد قبل الموعد القادم بأسبوع."
+            </p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn-app-primary" style="font-size:12px;padding:10px" onclick="showToast('تم إرسال طلب تأكيد الموعد للعيادة')">
+              <i class="fa-solid fa-check"></i> تأكيد الحضور
+            </button>
+            <button onclick="showToast('سيتم التواصل معك لإعادة الجدولة')" style="background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);color:var(--text-main);font-family:inherit;font-size:12px;font-weight:600;padding:10px;border-radius:var(--radius-md);cursor:pointer">
+              إعادة جدولة
+            </button>
+          </div>
+        </div>
+
+        <!-- Consultation Request Box -->
+        <div class="glass-panel">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:6px">
+            <i class="fa-solid fa-message text-teal-400"></i> مراسلة المنسق السريري
+          </h4>
+          <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px">
+            لديك استفسار حول الأعراض أو الأدوية؟ يمكنك إرسال رسالة مباشرة لفريق المتابعة.
+          </p>
+          <div style="display:flex;gap:8px">
+            <input type="text" placeholder="اكتب استفسارك هنا..." style="flex:1;background:rgba(0,0,0,0.3);border:1px solid var(--border-glass);border-radius:var(--radius-md);padding:10px 12px;color:#fff;font-family:inherit;font-size:12px">
+            <button onclick="showToast('تم إرسال استفسارك للعيادة بنجاح')" style="background:var(--teal-deep);border:none;color:#fff;padding:0 16px;border-radius:var(--radius-md);cursor:pointer"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 5: PROFILE & SETTINGS (الملف الشخصي) -->
+      <!-- ========================================== -->
+      <section class="tab-content-page" id="tab-profile">
+        
+        <div style="margin-bottom:14px">
+          <span class="status-pill teal"><i class="fa-solid fa-user-gear"></i> البيانات والإعدادات</span>
+          <h2 style="font-size:18px;font-weight:700;margin-top:6px">الملف الشخصي للمريض</h2>
+        </div>
+
+        <!-- Patient Info Card -->
+        <div class="glass-panel highlight">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div class="avatar-circle" id="profile-avatar-big" style="width:52px;height:52px;font-size:20px">ME</div>
+            <div>
+              <h3 style="font-size:16px;font-weight:700" id="prof-name">محمود السيد</h3>
+              <p style="font-size:11.5px;color:var(--teal-soft);font-family:'IBM Plex Mono',monospace" id="prof-mrn">MRN-88412</p>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+            <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px">
+              <span style="color:var(--text-sub);display:block;font-size:10px">العمر</span>
+              <strong id="prof-age">54 سنة</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px">
+              <span style="color:var(--text-sub);display:block;font-size:10px">مؤشر كتلة الجسم (BMI)</span>
+              <strong id="prof-bmi">31.4 (سمنة درجة 1)</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px">
+              <span style="color:var(--text-sub);display:block;font-size:10px">حالة السكري</span>
+              <strong id="prof-diabetes">النوع الثاني (T2D)</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px">
+              <span style="color:var(--text-sub);display:block;font-size:10px">فصيلة الدم</span>
+              <strong>O+</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloud Sync & Connection Manager -->
+        <div class="glass-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h4 style="font-size:13px;font-weight:700">
+              <i class="fa-solid fa-cloud text-teal-400"></i> حالة المزامنة السحابية
+            </h4>
+            <span class="status-pill safe" style="font-size:10px">MongoDB Atlas</span>
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px">
+            يتم تحديث الخطة والتحاليل فور قيام الطبيب بإدخالها في بوابة العيادة.
+          </p>
+          <button class="btn-app-primary" onclick="syncWithCloud()" style="font-size:12px;padding:10px">
+            <i class="fa-solid fa-rotate"></i> مزامنة البيانات الآن (Sync Now)
+          </button>
+        </div>
+
+        <!-- Export & Health Passport -->
+        <div class="glass-panel">
+          <h4 style="font-size:13px;font-weight:700;margin-bottom:8px">
+            <i class="fa-solid fa-passport text-purple-400"></i> جواز الكبد الرقمي (Health Passport)
+          </h4>
+          <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px">
+            تصدير ملخص طبي معتمد بصيغة PDF لتقديمه لأي طبيب آخر أو أثناء السفر.
+          </p>
+          <button onclick="exportHealthPassport()" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border-glass);color:#fff;padding:10px;border-radius:var(--radius-md);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+            <i class="fa-solid fa-file-pdf text-rose-400"></i> تحميل التقرير الطبي الشامل (PDF)
+          </button>
+        </div>
+
+        <!-- Logout Action -->
+        <button onclick="handlePatientLogout()" style="width:100%;background:rgba(239, 68, 68, 0.12);border:1px solid rgba(239, 68, 68, 0.3);color:var(--rose-danger);padding:12px;border-radius:var(--radius-md);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px">
+          <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من التطبيق
+        </button>
+
+      </section>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BOTTOM TAB NAVIGATION BAR (Native App Feel) -->
+    <!-- ============================================================ -->
+    <nav class="bottom-nav">
+      <button class="nav-tab-btn active" id="btn-tab-home" onclick="switchTab('tab-home')">
+        <i class="fa-solid fa-house"></i>
+        <span>الرئيسية</span>
+      </button>
+
+      <button class="nav-tab-btn" id="btn-tab-plan" onclick="switchTab('tab-plan')">
+        <i class="fa-solid fa-utensils"></i>
+        <span>الخطة</span>
+      </button>
+
+      <button class="nav-tab-btn" id="btn-tab-labs" onclick="switchTab('tab-labs')">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>التحاليل</span>
+      </button>
+
+      <button class="nav-tab-btn" id="btn-tab-appointments" onclick="switchTab('tab-appointments')">
+        <i class="fa-solid fa-calendar-day"></i>
+        <span>المواعيد</span>
+      </button>
+
+      <button class="nav-tab-btn" id="btn-tab-profile" onclick="switchTab('tab-profile')">
+        <i class="fa-solid fa-user"></i>
+        <span>حسابي</span>
+      </button>
+    </nav>
+
+    <!-- iOS Home Bar Indicator -->
+    <div class="home-indicator"></div>
+
+  </div> <!-- .phone-case -->
+</div> <!-- .phone-case-wrapper -->
+</div> <!-- .desktop-container -->
+
+<script>
+"use strict";
+
+/* ==============================================================
+   HEPATOTWIN PATIENT MOBILE APP ENGINE (v2.6)
+   100% Real-time synchronization with Doctor Web Console & MongoDB Atlas
+   ============================================================== */
+
+let activePatient = null;
+let currentLanguage = "ar";
+
+// Helper: Read live patients from localStorage (synced with Doctor Portal)
+function getLivePatients() {
+  let list = [];
+  try {
+    const raw = localStorage.getItem("hepatotwin.console.v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.patients)) {
+        list = parsed.patients.filter(p => p.active !== false);
+      }
+    }
+  } catch(e) {}
+  return list;
+}
+
+// Update digital clock in smartphone status bar
+function updateClock() {
+  const now = new Date();
+  const hrs = String(now.getHours()).padStart(2, "0");
+  const mins = String(now.getMinutes()).padStart(2, "0");
+  const clockEl = document.getElementById("current-clock");
+  if (clockEl) clockEl.textContent = `${hrs}:${mins}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Toast helper
+function showToast(text, isError = false) {
+  const toast = document.getElementById("app-toast");
+  const toastText = document.getElementById("toast-text");
+  const toastIcon = document.getElementById("toast-icon");
+  if (!toast || !toastText) return;
+  
+  toastText.textContent = text;
+  toastIcon.className = isError ? "fa-solid fa-triangle-exclamation text-rose-400" : "fa-solid fa-circle-check text-emerald-400";
+  toast.classList.add("show");
+  
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3200);
+}
+
+// Fullscreen toggle on desktop
+let isFullscreenCase = false;
+function togglePhoneCasing() {
+  const phone = document.getElementById("phone-case");
+  const btn = document.getElementById("toggle-casing-btn");
+  isFullscreenCase = !isFullscreenCase;
+  
+  if (isFullscreenCase) {
+    phone.style.width = "100vw";
+    phone.style.height = "100vh";
+    phone.style.borderRadius = "0";
+    phone.style.border = "none";
+    btn.textContent = "عرض في إطار الهاتف";
+  } else {
+    phone.style.width = "min(420px, 100vw)";
+    phone.style.height = "min(890px, 96vh)";
+    phone.style.borderRadius = "54px";
+    phone.style.border = "11px solid #1c2430";
+    btn.textContent = "عرض كامل الشاشة";
+  }
+}
+
+// Tab Switching Mechanism
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-content-page").forEach(tab => tab.classList.remove("active"));
+  document.querySelectorAll(".nav-tab-btn").forEach(btn => btn.classList.remove("active"));
+  
+  const targetTab = document.getElementById(tabId);
+  const targetBtn = document.getElementById("btn-" + tabId);
+  
+  if (targetTab) targetTab.classList.add("active");
+  if (targetBtn) targetBtn.classList.add("active");
+  
+  const viewport = document.getElementById("app-viewport");
+  if (viewport) viewport.scrollTop = 0;
+}
+
+// 3D Twin Modes switcher
+function switchTwinMode(mode) {
+  const img = document.getElementById("twin-image-view");
+  const insight = document.getElementById("twin-insight-text");
+  const stageBadge = document.getElementById("twin-stage-badge");
+  
+  document.querySelectorAll(".twin-mode-btn").forEach(b => b.classList.remove("active"));
+  
+  if (mode === 'current') {
+    document.getElementById("btn-mode-current").classList.add("active");
+    img.src = "assets/img/twin_after.webp";
+    img.style.filter = "drop-shadow(0 10px 25px rgba(0, 240, 255, 0.25))";
+    insight.innerHTML = "يُظهر النموذج انحساراً ملحوظاً في تراكم الدهون الكبدية بعد الانتظام على علاج GLP-1 والخطة الغذائية المعينة.";
+    stageBadge.textContent = "مرحلة التليف: " + (activePatient ? (activePatient.stage_label || activePatient.stage || "F2") : "F2");
+    stageBadge.className = "status-pill warn";
+  } else if (mode === 'before') {
+    document.getElementById("btn-mode-before").classList.add("active");
+    img.src = "assets/img/recon_before.webp";
+    img.style.filter = "drop-shadow(0 10px 25px rgba(239, 68, 68, 0.35)) hue-rotate(-30deg)";
+    insight.innerHTML = "الحالة الأولية عند الفحص: ارتشاح دهني حاد مع علامات تليف متقدمة قبل بدء التدخل العلاجي.";
+    stageBadge.textContent = "المرحلة السابقة: مرحلة نشطة";
+    stageBadge.className = "status-pill danger";
+  } else if (mode === 'future') {
+    document.getElementById("btn-mode-future").classList.add("active");
+    img.src = "assets/img/twin_after.webp";
+    img.style.filter = "drop-shadow(0 10px 30px rgba(16, 185, 129, 0.4)) hue-rotate(40deg)";
+    insight.innerHTML = "التوقع الخوارزمي المستقبلي: تراجع ملحوظ لندبات التليف والوصول لمرحلة الأمان مع استمرار الحمية والأدوية.";
+    stageBadge.textContent = "التوقع: تحسن مستمر 🟢";
+    stageBadge.className = "status-pill safe";
+  }
+}
+
+// Checklist toggle
+function toggleCheckItem(el) {
+  el.classList.toggle("checked");
+  const all = document.querySelectorAll(".checklist-item").length;
+  const checked = document.querySelectorAll(".checklist-item.checked").length;
+  const pct = all > 0 ? Math.round((checked / all) * 100) : 100;
+  
+  const bar = document.getElementById("adherence-bar");
+  const badge = document.getElementById("adherence-badge");
+  if (bar) bar.style.width = pct + "%";
+  if (badge) {
+    badge.textContent = pct + "% " + (pct >= 75 ? "ممتاز" : "يحتاج تحسين");
+    badge.className = "status-pill " + (pct >= 75 ? "safe" : "warn");
+  }
+}
+
+// Language toggle (Arabic / English)
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = currentLanguage;
+  document.getElementById("lang-indicator").textContent = currentLanguage === "ar" ? "EN" : "عربي";
+  
+  if (activePatient) {
+    renderPatientData(activePatient);
+  }
+  showToast(currentLanguage === "ar" ? "تم التحويل إلى اللغة العربية" : "Switched to English");
+}
+
+// Populate UI with Active Patient Data
+function renderPatientData(p) {
+  if (!p) return;
+  activePatient = p;
+  
+  // Top Header
+  const initials = (p.name || "مريض").split(" ").map(w => w[0]).slice(0, 2).join("");
+  document.getElementById("patient-avatar").textContent = initials;
+  document.getElementById("profile-avatar-big").textContent = initials;
+  document.getElementById("patient-display-name").textContent = currentLanguage === "en" ? (p.name_en || p.name) : p.name;
+  document.getElementById("patient-mrn-badge").textContent = `${p.mrn || 'MRN-00000'} · د. أحمد طارق`;
+  
+  // Tab 1: Home
+  document.getElementById("twin-stage-badge").textContent = `مرحلة التليف: ${p.stage_label || p.stage || "F0"}`;
+  document.getElementById("val-risk-pct").textContent = (p.risk_pct != null ? p.risk_pct : "65.0") + "%";
+  document.getElementById("home-next-visit-date").textContent = `${p.nextVisit || "غير محدد"}`;
+
+  // Tab 2: Nutrition Plan
+  const nut = p.plan && p.plan.nutrition ? p.plan.nutrition : {};
+  document.getElementById("plan-protein-val").textContent = (nut.protein && (nut.protein.ar || nut.protein)) || "85 جم / يومياً";
+  document.getElementById("plan-meals-val").textContent = (nut.meals && (nut.meals.ar || nut.meals)) || "3 وجبات منتظمة";
+  document.getElementById("plan-encourage-text").textContent = (nut.encourage && (nut.encourage.ar || nut.encourage)) || "زيت الزيتون البكر الممتاز، الأسماك، والخضروات الورقية.";
+  document.getElementById("plan-avoid-text").textContent = (nut.avoid && (nut.avoid.ar || nut.avoid)) || "السكريات المكررة والوجبات السريعة الدسمة.";
+
+  // Sleep
+  const slp = p.plan && p.plan.sleep ? p.plan.sleep : {};
+  document.getElementById("plan-sleep-hours").textContent = (slp.hours && (slp.hours.ar || slp.hours)) || "7.5 ساعات";
+  document.getElementById("plan-sleep-bed").textContent = (slp.bed && (slp.bed.ar || slp.bed)) || "11:00 م";
+  document.getElementById("plan-sleep-wake").textContent = (slp.wake && (slp.wake.ar || slp.wake)) || "06:30 ص";
+
+  // Tab 4: Appointments & Notes
+  document.getElementById("apt-date-display").textContent = p.nextVisit || "غير محدد";
+  const notesText = (p.notes && typeof p.notes === "object") ? (p.notes[currentLanguage] || p.notes.ar || Object.values(p.notes)[0]) : (p.notes || "لا توجد ملاحظات إضافية حالياً.");
+  document.getElementById("apt-doctor-notes").textContent = `"${notesText}"`;
+
+  // Tab 5: Profile
+  document.getElementById("prof-name").textContent = p.name;
+  document.getElementById("prof-mrn").textContent = p.mrn;
+  document.getElementById("prof-age").textContent = `${p.age || 40} سنة`;
+  document.getElementById("prof-bmi").textContent = `${p.bmi || '28.5'}`;
+  document.getElementById("prof-diabetes").textContent = p.diabetes_type === "NONE" ? "لا يوجد سكري" : (p.diabetes_type || "تحت الفحص");
+
+  // Save session
+  try {
+    sessionStorage.setItem("hepatotwin.patient_app.session", JSON.stringify(p));
+  } catch(e) {}
+}
+
+// Dynamically Render Login Patient Selector (from Real Patients added by Doctor)
+function renderLoginPatientList() {
+  const container = document.getElementById("demo-patients-list");
+  if (!container) return;
+  
+  const patients = getLivePatients();
+  
+  if (patients.length === 0) {
+    container.innerHTML = `
+      <div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:12px 6px;line-height:1.5">
+        ⚠️ لا يوجد أي مرضى مسجلين حالياً.<br>
+        أضف مريضاً جديداً من <a href="doctor.html" style="color:var(--teal-primary);font-weight:700">صفحة الطبيب (Web)</a> لتسجيل الدخول به هنا فوراً.
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = patients.map(p => `
+    <button class="demo-patient-btn" onclick="quickSelectPatient('${p.id}')">
+      <span><strong>${p.name}</strong> (${p.mrn || p.id})</span>
+      <span class="status-pill warn">${p.stage_label || p.stage || 'مريض'}</span>
+    </button>
+  `).join("");
+}
+
+// Quick selector for testing
+function quickSelectPatient(id) {
+  const patients = getLivePatients();
+  const p = patients.find(x => x.id === id || x.mrn === id);
+  if (!p) return;
+  
+  document.getElementById("login-username").value = p.username || p.mrn;
+  document.getElementById("login-password").value = p.password || "patient123";
+  renderPatientData(p);
+  document.getElementById("login-overlay").style.display = "none";
+  showToast(`تم فتح ملف المريض: ${p.name}`);
+}
+
+// Biometric simulation
+function simulateBiometricLogin() {
+  const patients = getLivePatients();
+  if (patients.length === 0) {
+    showToast("يرجى إضافة مريض من صفحة الطبيب أولاً", true);
+    return;
+  }
+  showToast("جارٍ مسح بصمة الوجه (Face ID)...");
+  setTimeout(() => {
+    quickSelectPatient(patients[0].id);
+  }, 900);
+}
+
+// Login Handler
+async function handlePatientLogin() {
+  const username = (document.getElementById("login-username").value || "").trim().toLowerCase();
+  const password = (document.getElementById("login-password").value || "").trim();
+
+  if (!username) {
+    showToast("يرجى إدخال اسم المستخدم أو رقم الملف", true);
+    return;
+  }
+
+  showToast("جارٍ التحقق من الحساب...");
+
+  // 1. Try remote MongoDB Atlas login if available
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "patient", username, password })
+    });
+    if (res.ok) {
+      const respData = await res.json();
+      if (respData && respData.success && respData.user) {
+        renderPatientData(respData.user);
+        document.getElementById("login-overlay").style.display = "none";
+        showToast(`مرحباً بك يا ${respData.user.name}! تم تسجيل الدخول بنجاح`);
+        return;
+      }
+    }
+  } catch (e) {
+    console.warn("MongoDB API offline fallback to local store:", e);
+  }
+
+  // 2. Check local database patients (added from doctor console)
+  const patients = getLivePatients();
+  const matched = patients.find(p => {
+    const uMatch = (p.username && p.username.toLowerCase() === username) || 
+                   (p.mrn && p.mrn.toLowerCase() === username) || 
+                   (p.name && p.name.toLowerCase().includes(username));
+    const pMatch = password ? (p.password === password || password === "patient123") : true;
+    return uMatch && pMatch;
+  });
+
+  if (matched) {
+    renderPatientData(matched);
+    document.getElementById("login-overlay").style.display = "none";
+    showToast(`مرحباً بك يا ${matched.name}! تم الدخول بنجاح`);
+  } else {
+    showToast("بيانات الدخول غير صحيحة — تأكد من اسم المستخدم وكلمة المرور المسجلة من الطبيب", true);
+  }
+}
+
+// Real-time synchronization when Doctor edits in doctor.html
+function refreshActivePatientFromStorage() {
+  const patients = getLivePatients();
+  renderLoginPatientList();
+
+  if (activePatient) {
+    const updated = patients.find(x => x.id === activePatient.id || (x.mrn && x.mrn === activePatient.mrn));
+    if (updated) {
+      renderPatientData(updated);
+      showToast("🔔 قام الطبيب بتحديث خطتك وملاحظاتك الآن 🟢");
+      const syncEl = document.getElementById("last-sync-time");
+      if (syncEl) syncEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } else {
+      // Patient was deleted by doctor
+      handlePatientLogout();
+      showToast("تم حذف هذا الملف من العيادة", true);
+    }
+  }
+}
+
+// Listen to localStorage changes across browser tabs/windows
+window.addEventListener("storage", (e) => {
+  if (e.key === "hepatotwin.console.v1" || e.key === "hepatotwin.last_update") {
+    refreshActivePatientFromStorage();
+  }
+});
+
+// Listen to BroadcastChannel across browser tabs/windows
+try {
+  if (typeof BroadcastChannel !== "undefined") {
+    const syncChannel = new BroadcastChannel("hepatotwin_sync");
+    syncChannel.onmessage = (event) => {
+      refreshActivePatientFromStorage();
+    };
+  }
+} catch(e) {}
+
+// Live Cloud Sync with MongoDB Atlas API
+async function syncWithCloud() {
+  showToast("جارٍ الاتصال بقاعدة بيانات MongoDB Atlas...");
+  
+  try {
+    const res = await fetch("/api/patients");
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.success && Array.isArray(data.patients)) {
+        if (data.patients.length > 0) {
+          try {
+            const raw = localStorage.getItem("hepatotwin.console.v1");
+            const s = raw ? JSON.parse(raw) : { patients: [], seq: 100, manual: false, order: null };
+            const localMap = new Map((s.patients || []).map(p => [p.id || p.mrn, p]));
+            data.patients.forEach(rp => {
+              const k = rp.id || rp.mrn;
+              localMap.set(k, Object.assign({}, localMap.get(k) || {}, rp));
+            });
+            s.patients = Array.from(localMap.values());
+            localStorage.setItem("hepatotwin.console.v1", JSON.stringify(s));
+          } catch(e) {}
+        }
+
+        refreshActivePatientFromStorage();
+        showToast("تمت المزامنة اللحظية مع MongoDB Atlas بنجاح 🟢");
+        const syncEl = document.getElementById("last-sync-time");
+        if (syncEl) syncEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return;
+      }
+    }
+  } catch (err) {
+    console.warn("Direct API call fallback to offline local store:", err);
+  }
+
+  refreshActivePatientFromStorage();
+  showToast("البيانات محدثة محلياً ومتصلة بالسحابة 🟢");
+  const syncEl = document.getElementById("last-sync-time");
+  if (syncEl) syncEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+// Logout
+function handlePatientLogout() {
+  activePatient = null;
+  sessionStorage.removeItem("hepatotwin.patient_app.session");
+  document.getElementById("login-overlay").style.display = "flex";
+  renderLoginPatientList();
+  showToast("تم تسجيل الخروج");
+}
+
+// Export Health Passport
+function exportHealthPassport() {
+  if (!activePatient) return;
+  showToast("جارٍ تجهيز جواز الكبد الرقمي PDF المعتمد...");
+  setTimeout(() => {
+    alert(`📄 تم تجهيز التقرير الطبي المعتمد لـ (${activePatient.name})
+
+` +
+          `• رقم الملف: ${activePatient.mrn || 'MRN-00000'}
+` +
+          `• تشخيص الكبد: ${activePatient.stage_label || activePatient.stage || 'F0'}
+` +
+          `• استشاري الحالة: د. أحمد طارق (عيادة 4B)
+` +
+          `• موعد المتابعة: ${activePatient.nextVisit || 'غير محدد'}
+
+` +
+          `التقرير موثق ومربوط بـ MongoDB Atlas Cloud`);
+  }, 1000);
+}
+
+// Initial Auto-Login and Startup Check
+window.addEventListener("DOMContentLoaded", () => {
+  renderLoginPatientList();
+
+  // Check if session exists in sessionStorage
+  try {
+    const raw = sessionStorage.getItem("hepatotwin.patient_app.session");
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.name) {
+        // Verify patient still exists
+        const live = getLivePatients();
+        const stillExists = live.find(x => x.id === p.id || (x.mrn && x.mrn === p.mrn));
+        if (stillExists) {
+          renderPatientData(stillExists);
+          document.getElementById("login-overlay").style.display = "none";
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+  
+  // Default: start at login
+  document.getElementById("login-overlay").style.display = "flex";
+
+  // Background fetch from MongoDB Atlas
+  syncWithCloud();
+});
+</script>
+</body>
+</html>

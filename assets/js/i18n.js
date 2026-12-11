@@ -2,14 +2,14 @@
 const I18N = {
   /* ---------- shared: nav ---------- */
   "nav.home": {ar:"الرئيسية", en:"Home"},
-  "nav.platform": {ar:"المنصة", en:"Platform"},
-  "nav.science": {ar:"العلم والمنهجية", en:"Science"},
-  "nav.about": {ar:"عن المشروع", en:"About"},
+  "nav.twin": {ar:"التوأم الرقمي 3D", en:"3D Digital Twin"},
+  "nav.sim": {ar:"المحاكاة السريرية", en:"Clinical Simulation"},
+  "nav.workflow": {ar:"سير العمل", en:"Clinic Workflow"},
   "nav.contact": {ar:"تواصل", en:"Contact"},
   "nav.doctor": {ar:"منصة الطبيب", en:"Doctor Console"},
   "nav.login": {ar:"تسجيل الدخول", en:"Sign In"},
-  "nav.db": {ar:"قاعدة البيانات", en:"Database"},
   "nav.cta": {ar:"دخول المنصة", en:"Portal Login"},
+  "hero.cta.sim": {ar:"المحاكاة السريرية التفاعلية", en:"Interactive Clinical Simulation"},
   /* ---------- shared: footer ---------- */
   "foot.tagline": {ar:"توأم رقمي لحالة الكبد، يتحدّث مع كل زيارة — أداة مساندة بيد الطبيب.", en:"A digital twin of each patient's liver, updated at every visit — a decision-support tool in the physician's hand."},
   "foot.site": {ar:"الموقع", en:"Site"},
@@ -27,8 +27,8 @@ const I18N = {
   "hero.eyebrow": {ar:"مساندة القرار السريري للطبيب", en:"Clinical decision support for physicians"},
   "hero.h1": {ar:"توأم <em>رقمي</em> لكبد كل مريض", en:"A <em>digital twin</em> for every liver."},
   "hero.lede": {ar:"يحوّل HepatoTwin تحاليل وظائف الكبد الروتينية، ونتائج الألتراساوند، وحالة السكري، إلى تقدير كمّي واحتمالات واضحة لمخاطر الكبد الدهني MASLD والتليف — قبل حدوثه — داخل سير عمل الطبيب نفسه.", en:"HepatoTwin turns routine liver-function labs, ultrasound findings, and diabetes status into one quantitative estimate of MASLD and fibrosis risk — before fibrosis develops — inside the physician's own workflow."},
-  "hero.cta1": {ar:"استكشف المنصة", en:"Explore the platform"},
-  "hero.cta2": {ar:"كيف يعمل النموذج؟", en:"How the model works"},
+  "hero.cta1": {ar:"دخول المنصة", en:"Enter the platform"},
+  "hero.cta2": {ar:"تواصل معنا", en:"Contact us"},
   "hero.note": {ar:"أداة مساندة سريرية داخل العيادة — القرار النهائي دائمًا بيد الطبيب.", en:"A clinical support tool inside the clinic — the final call always stays with the physician."},
   /* ---------- index: stats ---------- */
   "stat.1": {ar:"مؤشرات وظائف الكبد الأساسية، من تحليل واحد روتيني", en:"core liver-function features, from one routine panel"},
@@ -112,7 +112,7 @@ const I18N = {
   /* ---------- index: cta ---------- */
   "cta.h": {ar:"كل كبد يستحق توأمًا رقميًا", en:"Every liver deserves a digital twin"},
   "cta.p": {ar:"جرّب واجهة العرض التفاعلية: حرّك قيم التحاليل وشاهد النموذج يستجيب لحظيًا — كما سيحدث داخل العيادة.", en:"Try the interactive demo console: move the lab values and watch the model respond in real time — exactly as it happens in the clinic."},
-  "cta.btn": {ar:"افتح واجهة العرض", en:"Open the demo console"},
+  "cta.btn": {ar:"دخول المنصة", en:"Enter the portal"},
   /* ---------- platform ---------- */
   "pl.hero.eyebrow": {ar:"منصة الطبيب", en:"The physician platform"},
   "pl.h2": {ar:"واجهة على مقاس جلسة الكشف", en:"An interface sized to the clinic session"},
@@ -290,5 +290,121 @@ const I18N = {
   "demo.medAdh": {ar:"الالتزام بالدواء", en:"Medication Adherence"},
   "demo.dietAdh": {ar:"الالتزام بالحمية الغذائية", en:"Dietary Adherence"},
   "demo.report.btn": {ar:"تقرير استشاري (PDF)", en:"Advisory Report (PDF)"},
-  "doc.pr.tab.assessment": {ar:"التقييم السريري ودعم القرار", en:"Clinical Assessment & AI"}
+  "doc.pr.tab.assessment": {ar:"التقييم السريري ودعم القرار", en:"Clinical Assessment & AI"},
+
+  /* ==================== HEPATOTWIN MODERN INDEX I18N ==================== */
+  // Nav
+  "idx.nav.home": { ar: "الرئيسية", en: "Home" },
+  "idx.nav.twin": { ar: "التوأم الرقمي 3D", en: "3D Digital Twin" },
+  "idx.nav.sim": { ar: "المحاكي السريري", en: "Clinical Simulator" },
+  "idx.nav.eco": { ar: "المنظومة السحابية", en: "Cloud Ecosystem" },
+  "idx.nav.pipe": { ar: "سير العمل", en: "Workflow" },
+  "idx.nav.patient_app": { ar: "<span>📱</span> تطبيق المريض", en: "<span>📱</span> Patient App" },
+  "idx.nav.doc_login": { ar: "<span>🩺</span> دخول الطبيب", en: "<span>🩺</span> Doctor Portal" },
+
+  // Hero
+  "idx.hero.btn_doc": { ar: "<span>🩺</span> دخول محطة الطبيب السريرية", en: "<span>🩺</span> Doctor Clinical Workstation" },
+  "idx.hero.btn_app": { ar: "<span>📱</span> تجربة تطبيق المريض (iPhone)", en: "<span>📱</span> Patient App Experience (iPhone)" },
+  "idx.hero.btn_twin": { ar: "<span>🔬</span> استعراض التوأم 3D", en: "<span>🔬</span> Explore 3D Digital Twin" },
+
+  // Stats strip
+  "idx.stat.auc": { ar: "دقة التنبؤ المزدوج (AI Dual-Goal AUC)", en: "Dual AI Prediction Accuracy (Dual-Goal AUC)" },
+  "idx.stat.stages": { ar: "تتبع مستمر لمراحل التليف قبل الاستفحال", en: "Continuous tracking of fibrosis stages before onset" },
+  "idx.stat.noninvasive": { ar: "فحوصات روتينية بدون خزعات مؤلمة", en: "Routine tests without painful biopsies" },
+  "idx.stat.sync": { ar: "تزامن فوري عبر MongoDB Atlas Cloud", en: "Real-time synchronization via MongoDB Atlas Cloud" },
+
+  // 3D Twin Section
+  "idx.twin.tag": { ar: "✦ HEART OF INNOVATION | التوأم التفاعلي", en: "✦ HEART OF INNOVATION | INTERACTIVE 3D TWIN" },
+  "idx.twin.title": { ar: "من ورقة تحاليل صامتة إلى مجسم ثلاثي الأبعاد يُدرَس", en: "From Silent Lab Papers to an Inspectable 3D Volumetric Model" },
+  "idx.twin.desc": { ar: "تجسيد تشريحي حي لحالة الكبد، يعكس صلابة الأنسجة ومستوى التليف بدقة مجهرية. حرّك الماوس لتدوير التوأم 360° واختبر تنقل المراحل من الكبد السليم حتى التشمع.", en: "A living anatomical manifestation of liver status, capturing tissue stiffness and fibrosis grade with microscopic fidelity. Drag to rotate the 3D twin 360° and observe progression from healthy liver to cirrhosis." },
+  "idx.twin.hud_title": { ar: "HEPATOTWIN · 3D WEBGL VOLUMETRIC RECONSTRUCTION · REAL-TIME HUD", en: "HEPATOTWIN · 3D WEBGL VOLUMETRIC RECONSTRUCTION · REAL-TIME HUD" },
+  "idx.twin.hud_live": { ar: "● LIVE ENGINE", en: "● LIVE ENGINE" },
+  "idx.twin.stiff_label": { ar: "صلابة الأنسجة (Stiffness):", en: "Tissue Stiffness:" },
+  "idx.twin.nod_label": { ar: "معامل العقيدات (Nodularity):", en: "Nodularity Score:" },
+  "idx.twin.vol_label": { ar: "حجم العضو (Volume):", en: "Organ Volume:" },
+  "idx.twin.hint": { ar: "اسحب الماوس لتدوير التوأم 360°", en: "Drag mouse to rotate twin 360°" },
+  "idx.twin.st_f0": { ar: "F0 طبيعي", en: "F0 Normal" },
+  "idx.twin.st_f1": { ar: "F1 خفيف", en: "F1 Mild" },
+  "idx.twin.st_f2": { ar: "F2 متوسط", en: "F2 Moderate" },
+  "idx.twin.st_f3": { ar: "F3 متقدم", en: "F3 Advanced" },
+  "idx.twin.st_f4": { ar: "F4 تشمع", en: "F4 Cirrhosis" },
+
+  // Clinical Simulator Section
+  "idx.sim.tag": { ar: "✦ CLINICAL DECISION SUPPORT | المحاكي السريري", en: "✦ CLINICAL DECISION SUPPORT | CLINICAL SIMULATOR" },
+  "idx.sim.title": { ar: "محاكي القرار السريري التفاعلي", en: "Interactive Clinical Decision Simulator" },
+  "idx.sim.desc": { ar: "حرّك قيم التحاليل المخبرية ونتائج السونار وشاهد استجابة النموذج التنبؤي اللحظية، مع حساب المؤشرات الدولية المعتمدة (FIB-4 &amp; NFS).", en: "Adjust routine laboratory biomarkers and ultrasound findings to observe real-time AI model predictions, alongside international standard scores (FIB-4 & NFS)." },
+  "idx.sim.inp_title": { ar: "المدخلات المخبرية والسريرية", en: "Laboratory & Clinical Inputs" },
+  "idx.sim.alt": { ar: "إنزيم ALT (SGPT)", en: "ALT Enzyme (SGPT)" },
+  "idx.sim.ast": { ar: "إنزيم AST (SGOT)", en: "AST Enzyme (SGOT)" },
+  "idx.sim.plt": { ar: "الصفائح الدموية (Platelets)", en: "Platelet Count (PLT)" },
+  "idx.sim.alb": { ar: "الألبيومين (Albumin)", en: "Serum Albumin (ALB)" },
+  "idx.sim.usg": { ar: "نتيجة الموجات الصوتية (Ultrasound)", en: "Ultrasound Findings (USG)" },
+  "idx.sim.usg_0": { ar: "طبيعي — Normal", en: "Normal Liver Texture" },
+  "idx.sim.usg_1": { ar: "كبد دهني — درجة أولى (Grade 1)", en: "Steatosis — Grade 1 (Mild)" },
+  "idx.sim.usg_2": { ar: "كبد دهني — درجة ثانية (Grade 2)", en: "Steatosis — Grade 2 (Moderate)" },
+  "idx.sim.usg_3": { ar: "كبد دهني — درجة ثالثة (Grade 3)", en: "Steatosis — Grade 3 (Severe)" },
+  "idx.sim.usg_4": { ar: "كبد دهني + علامات تليف (Fibrotic signs)", en: "Steatosis + Fibrotic signs" },
+  "idx.sim.dm": { ar: "حالة داء السكري (Diabetes Status)", en: "Diabetes Mellitus Status" },
+  "idx.sim.dm_none": { ar: "بدون سكري", en: "Non-diabetic" },
+  "idx.sim.dm_t1": { ar: "نوع أول (T1)", en: "Type 1 (T1D)" },
+  "idx.sim.dm_t2": { ar: "نوع ثانٍ (T2)", en: "Type 2 (T2D)" },
+  "idx.sim.inp_hint": { ar: "💡 المدخلات تؤثر مباشرة في التقدير المزدوج ومرحلة التليف المحسوبة.", en: "💡 Inputs directly drive dual-goal predictions and calculated fibrosis staging." },
+
+  // Simulator Output
+  "idx.sim.out_title": { ar: "التنبؤ اللحظي والتقدير السريري", en: "Real-Time Prediction & Staging" },
+  "idx.sim.masld_title": { ar: "احتمال الكبد الدهني (MASLD)", en: "MASLD Likelihood" },
+  "idx.sim.fib_title": { ar: "خطر التليف المستقبلي (Fibrosis)", en: "Future Fibrosis Risk" },
+  "idx.sim.stage_head": { ar: "مرحلة التليف المقدرة بالذكاء الاصطناعي:", en: "AI-Estimated Fibrosis Stage:" },
+  "idx.sim.fib4_title": { ar: "المؤشر الدولي FIB-4", en: "FIB-4 Index" },
+  "idx.sim.nfs_title": { ar: "المؤشر الدولي NFS", en: "NAFLD Fibrosis Score (NFS)" },
+  "idx.sim.xai_head": { ar: "✦ مساهمة العوامل في القرار (XAI Feature Weights)", en: "✦ EXPLAINABLE AI (XAI) FEATURE WEIGHTS" },
+  "idx.sim.xai_dm": { ar: "داء السكري (نوع 2)", en: "Type 2 Diabetes (T2D)" },
+  "idx.sim.xai_us": { ar: "الموجات الصوتية (درجة التنكس)", en: "Ultrasound Steatosis Grade" },
+  "idx.sim.xai_alt": { ar: "إنزيمات الكبد (ALT/AST)", en: "Liver Enzymes (ALT/AST)" },
+  "idx.sim.btn_doc": { ar: "<span>🩺</span> فتح محطة الطبيب للتشخيص الكامل وحفظ الحالة", en: "<span>🩺</span> Open Doctor Workstation for Full Diagnosis & Patient Save" },
+
+  // Connected Ecosystem
+  "idx.eco.tag": { ar: "✦ CONNECTED HEALTHCARE | المنظومة المتكاملة", en: "✦ CONNECTED HEALTHCARE | INTEGRATED ECOSYSTEM" },
+  "idx.eco.title": { ar: "منظومة ثنائية ذكية: محطة الطبيب وتطبيق المريض", en: "Dual-Engine Ecosystem: Doctor Console & Patient Companion App" },
+  "idx.eco.desc": { ar: "قضينا على فجوة التواصل بين العيادة والمنزل. كل خطوة يقررها الطبيب تنعكس فوراً في هاتف المريض، وكل متابعة من المريض يراها الطبيب في ملفه.", en: "Bridging the gap between the clinic and home. Every clinical decision updates the patient's smartphone in real time, and all patient adherence metrics sync straight into the doctor's roster." },
+  "idx.eco.doc_title": { ar: "محطة الطبيب السريرية (Doctor Workstation)", en: "Physician Clinical Workstation" },
+  "idx.eco.doc_desc": { ar: "بيئة عمل متقدمة مخصصة للاستشاريين وأطباء الباطنة وأمراض الكبد، لإدارة سجلات المرضى وتوليد التوائم الرقمية وإصدار التقارير الاستشارية.", en: "An advanced workstation built for hepatologists and clinicians to manage patient rosters, generate 3D digital twins, and export clinical advisory reports." },
+  "idx.eco.doc_f1": { ar: "إدارة شاملة لملفات المرضى وقاعدة البيانات السحابية (MongoDB Atlas)", en: "Complete patient roster management backed by MongoDB Atlas Cloud" },
+  "idx.eco.doc_f2": { ar: "تحليلات الذكاء الاصطناعي القابلة للتفسير (XAI Feature Weights)", en: "Transparent Explainable AI (XAI) feature attribution breakdown" },
+  "idx.eco.doc_f3": { ar: "محاكاة سيناريوهات العلاج والاستجابة للأدوية (GLP-1 / Resmetirom)", en: "Treatment trajectory simulation (GLP-1 RA, Resmetirom, lifestyle)" },
+  "idx.eco.doc_f4": { ar: "تصدير تقارير استشارية سريرية معتمدة ومجهزة للطباعة (PDF)", en: "Export standardized clinical advisory PDF reports ready for print" },
+  "idx.eco.doc_btn": { ar: "دخول محطة الطبيب", en: "Enter Doctor Workstation" },
+
+  "idx.eco.app_title": { ar: "تطبيق المريض التفاعلي (Patient Companion App)", en: "Patient Companion Mobile App" },
+  "idx.eco.app_desc": { ar: "تطبيق هاتف أنيق يحاكي تجربة الآيفون (iPhone 16 Pro)، يُمكّن المريض من متابعة صحة كبده، ونسب التحسن، والالتزام بالخطة العلاجية والغذائية.", en: "An elegant iOS-styled mobile experience (iPhone 16 Pro mockup) enabling patients to monitor liver health, improvement rates, and medication & diet plans." },
+  "idx.eco.app_f1": { ar: "واجهة موبايل فاخرة مع الـ Dynamic Island وزر تبديل اللغة (عربي / EN)", en: "Premium native mobile UI with Dynamic Island and language switch" },
+  "idx.eco.app_f2": { ar: "تسجيل دخول برقم المريض السري المُنشأ بواسطة الطبيب المعالج", en: "Secure PIN/MRN login generated directly by the attending physician" },
+  "idx.eco.app_f3": { ar: "متابعة التوأم الرقمي الشخصي ونسبة تراجع الدهون والتليف", en: "Personalized 3D digital twin tracking steatosis & fibrosis regression" },
+  "idx.eco.app_f4": { ar: "تزامن لحظي فوري (Live Sync) بمجرد تحديث الطبيب لبيانات الزيارة", en: "Instant cloud sync whenever the doctor updates visit notes" },
+  "idx.eco.app_btn": { ar: "فتح تطبيق المريض (iPhone View)", en: "Open Patient App (iPhone View)" },
+
+  // Workflow Pipeline
+  "idx.pipe.tag": { ar: "✦ HOW IT WORKS | سير العمل السريري", en: "✦ HOW IT WORKS | CLINICAL WORKFLOW" },
+  "idx.pipe.title": { ar: "ثلاث خطوات من التحليل الروتيني إلى القرار الدقيق", en: "Three Steps from Routine Labs to Precision Clinical Decisions" },
+  "idx.pipe.s1_num": { ar: "01 / INPUT", en: "01 / INPUT" },
+  "idx.pipe.s1_h": { ar: "إدخال الفحوصات الروتينية", en: "Routine Diagnostic Input" },
+  "idx.pipe.s1_p": { ar: "يتم إدخال وظائف الكبد المتوفرة في أي تحليل روتيني مع نتيجة فحص الموجات الصوتية وحالة السكري دون أي تكلفة إضافية أو خزعات جراحية.", en: "Standard liver enzymes from any routine blood panel are combined with ultrasound findings and diabetes status — zero extra costs, no invasive biopsies." },
+  "idx.pipe.s2_num": { ar: "02 / AI PROCESSING", en: "02 / AI PROCESSING" },
+  "idx.pipe.s2_h": { ar: "معالجة التوأم الرقمي", en: "Digital Twin Computation" },
+  "idx.pipe.s2_p": { ar: "يولد النموذج مجسماً ثلاثي الأبعاد خاصاً بالمريض، ويحسب احتمالات MASLD وتصنيف مرحلة التليف (F0–F4) بناءً على أوزان العوامل السريرية.", en: "The AI engine reconstructs a patient-specific 3D digital twin, quantifying MASLD likelihood and staging fibrosis (F0–F4) with explainable weights." },
+  "idx.pipe.s3_num": { ar: "03 / DECISION & SYNC", en: "03 / DECISION & SYNC" },
+  "idx.pipe.s3_h": { ar: "مساندة القرار والتزامن", en: "Decision Support & Live Sync" },
+  "idx.pipe.s3_p": { ar: "يعتمد الطبيب الخطة العلاجية ويشارك النتائج مع المريض عبر التطبيق مباشرة، مع تتبع التطور ومقارنة الزيارات السابقة تلقائياً.", en: "The physician reviews recommendations, finalizes the care plan, and synchronizes the digital twin straight to the patient's companion app." },
+
+  // Footer
+  "idx.foot.disclaimer": { ar: "<b>⚠️ تنبيه سريري دائم:</b> كافة مخرجات منصة HepatoTwin مصممة لمساندة القرار السريري للطبيب المعالج فقط؛ التشخيص النهائي ووصف العلاج مسؤولية الفريق الطبي المتخصص.", en: "<b>⚠️ Permanent Clinical Disclaimer:</b> All HepatoTwin outputs are designed for clinical decision support only; final diagnosis and treatment remain the sole responsibility of the physician." },
+  "idx.foot.brand_p": { ar: "مشروع التخرج المتقدم للذكاء الاصطناعي السريري والتوائم الرقمية — التنبؤ المبكر بمخاطر MASLD والتليف الكبدي تحت الإشراف الطبي والأكاديمي.", en: "Advanced graduation research project in clinical AI & digital twins — early prediction of MASLD and liver fibrosis under medical and academic supervision." },
+  "idx.foot.portals": { ar: "بوابات المنصة", en: "Platform Portals" },
+  "idx.foot.portal_doc": { ar: "🩺 بوابة الطبيب السريرية", en: "🩺 Physician Workstation" },
+  "idx.foot.portal_app": { ar: "📱 تطبيق المريض الذكي", en: "📱 Patient Companion App" },
+  "idx.foot.portal_twin": { ar: "🔬 التوأم ثلاثي الأبعاد (3D)", en: "🔬 3D Digital Twin" },
+  "idx.foot.portal_sim": { ar: "📊 المحاكي السريري التفاعلي", en: "📊 Clinical Simulator" },
+  "idx.foot.cloud": { ar: "البنية السحابية", en: "Cloud Architecture" },
+  "idx.foot.copy": { ar: "© 2026 HepatoTwin Platform. جميع الحقوق محفوظة.", en: "© 2026 HepatoTwin Platform. All rights reserved." },
+  "idx.foot.version": { ar: "نظام مساندة القرار السريري · النسخة السحابية المعتمدة", en: "Clinical Decision Support System · Certified Cloud Edition" }
 };

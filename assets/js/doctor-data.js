@@ -431,39 +431,7 @@ const SEED_STUDIES = {
 };
 
 function seedPatients(){
-  const mk = (id, name, age, sex, phone, username, password, cond, stage, meld, flags, labs, lastV, nextV, notes, planCond) => ({
-    id, name, age, sex, phone, username, password, active: true, createdAt: AGO,
-    cond, stage, meld: (meld == null ? "" : meld),
-    flags,
-    labs,
-    lastVisit: iso(lastV), nextVisit: iso(nextV),
-    notes: {ar: notes, en: notes},
-    plan: planCond ? buildPlan(planCond) : null,
-    studies: SEED_STUDIES[id] ? JSON.parse(JSON.stringify(SEED_STUDIES[id])) : []
-  });
-  return [
-    mk("p1","محمود السيد (MRN-88412)",54,"m","+20 100 884 1201","ht.mahmoud","patient123","masld","F2",null,
-       ["dm"],{alt:58,ast:52,alb:3.9,bili:1.4,plt:185,inr:1.1,na:139},-14,3,
-       "سجل زيارة 3: انخفاض ALT/AST بنسبة 35% بعد بدء GLP-1 والالتزام بالحمية، استقرار التليف عند F2.","masld"),
-    mk("p2","سارة محمود (MRN-91204)",42,"f","+20 112 912 0402","ht.sara","patient123","masld","F1",null,
-       [],{alt:34,ast:28,alb:4.4,bili:0.8,plt:240,inr:1.0,na:140},-7,28,
-       "سجل زيارة 2: استجابة ممتازة لتعديل النمط الغذائي وبرنامج المشي، مؤشرات الكبد طبيعية والتليف F1 خفيف.","masld"),
-    mk("p3","خالد يوسف (MRN-72109)",62,"m","+20 101 721 0903","ht.khaled","patient123","masld","F3",14,
-       ["dm","varices"],{alt:85,ast:92,alb:3.2,bili:2.4,plt:125,inr:1.3,na:135},-3,-1,
-       "سجل زيارة 2: تليف كبدي متقدم F3 مع مقاومة أنسولين وسكري غير منضبط — تحت بروتوكول مكثف ومرشح لمنظار دوالي.","masld"),
-    mk("p4","منى عبد الله (MRN-60431)",48,"f","+20 120 604 3104","ht.mona","patient123","aih","active",null,
-       ["dm"],{alt:46,ast:40,alb:4.0,bili:1.1,plt:205,inr:1.1,na:138},-45,5,
-       "سجل زيارة 1: التهاب كبدي مناعي AIH مع دهون كبدية خفيفة وسكري نوع أول — مستقرة على العلاج المناعي.",null),
-    mk("p5","طارق حسني (MRN-55198)",59,"m","+20 115 551 9805","ht.tarek","patient123","masld","F2",null,
-       ["dm"],{alt:72,ast:68,alb:3.7,bili:1.6,plt:170,inr:1.2,na:137},-30,14,
-       "سجل زيارة 1: ارتفاع إنزيمات كبد مزمن ومرحلة F2 وسمنة مفرطة — متابعة دورية كل 3 أشهر مع خطة علاجية.","masld"),
-    mk("p6","فاطمة السيد (حالة معقدة)",58,"f","+20 100 482 3391","ht.fatima92","Fa#92twin","cirrhosis","C",22,
-       ["ascites","he"],{alt:42,ast:58,alb:2.5,bili:3.6,plt:62,inr:1.9,na:131},-21,-2,
-       "تشمع كبدي متقدم Child-Pugh C مع استسقاء؛ تستجيب لمدرات البول؛ يُراقب الصوديوم والوزن أسبوعيًا.","cirrhosis"),
-    mk("p7","محمد عبد الرحمن (جلسات TACE)",62,"m","+20 11 237 8450","ht.mohamed61","Mo#61liver","hcc","active",11,
-       ["hosp"],{alt:51,ast:64,alb:3.3,bili:2.8,plt:95,inr:1.4,na:137},-7,4,
-       "بعد الجلسة الثانية من الانصمام الشرياني TACE — يُراقب الشهية والوزن عن كثب.","hcc")
-  ];
+  return [];
 }
 
 /* ---------- follow-up priority engine ----------

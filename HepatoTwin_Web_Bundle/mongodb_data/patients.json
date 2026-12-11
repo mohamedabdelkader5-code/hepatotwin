@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "doctor_id": 1,
+    "mrn": "MRN-88412",
+    "name": "Mahmoud E.",
+    "age": 54,
+    "gender": "Male",
+    "bmi": 31.4,
+    "diabetes_type": "T2D"
+  },
+  {
+    "id": 2,
+    "doctor_id": 1,
+    "mrn": "MRN-91204",
+    "name": "Sara M.",
+    "age": 42,
+    "gender": "Female",
+    "bmi": 25.8,
+    "diabetes_type": "NONE"
+  },
+  {
+    "id": 3,
+    "doctor_id": 1,
+    "mrn": "MRN-72109",
+    "name": "Khaled Y.",
+    "age": 62,
+    "gender": "Male",
+    "bmi": 33.1,
+    "diabetes_type": "T2D"
+  },
+  {
+    "id": 4,
+    "doctor_id": 1,
+    "mrn": "MRN-60431",
+    "name": "Mona A.",
+    "age": 48,
+    "gender": "Female",
+    "bmi": 29.5,
+    "diabetes_type": "T1D"
+  },
+  {
+    "id": 5,
+    "doctor_id": 1,
+    "mrn": "MRN-55198",
+    "name": "Tarek H.",
+    "age": 59,
+    "gender": "Male",
+    "bmi": 28.2,
+    "diabetes_type": "T2D"
+  }
+]

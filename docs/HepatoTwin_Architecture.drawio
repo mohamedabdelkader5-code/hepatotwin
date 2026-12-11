@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-16T13:30:00.000Z" agent="Mozilla/5.0 HepatoTwin Studio v2.0" version="24.7.5" type="device">
+  <diagram name="HepatoTwin System Architecture" id="hepatotwin_arch_v2">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2140" pageHeight="1200" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_block" value="&lt;div style='font-size: 20px; font-weight: bold; color: #45AAA6; margin-bottom: 4px;'&gt;HepatoTwin &lt;span style='color: #FFFFFF; font-size: 18px;'&gt;— System Architecture &amp;amp; Data Pipeline&lt;/span&gt;&lt;/div&gt;&lt;div style='font-size: 12px; color: #94A3B8;'&gt;AI-Powered Dual-Goal Clinical Decision Support &amp;amp; 3D Liver Digital Twin Platform | Graduation Project 2026&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#0F2338;strokeColor=#1C3854;fontColor=#FFFFFF;html=1;align=left;spacingLeft=30;verticalAlign=middle;shadow=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="30" width="2040" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_fe" value="Frontend (Web &amp;amp; 3D)" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#0284C7;strokeColor=#0369A1;" parent="1" vertex="1">
+          <mxGeometry x="1360" y="52" width="160" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_gw" value="Gateway &amp;amp; Security" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#0D9488;strokeColor=#0F766E;" parent="1" vertex="1">
+          <mxGeometry x="1530" y="52" width="160" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_be" value="AI Engine &amp;amp; Services" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#9333EA;strokeColor=#7E22CE;" parent="1" vertex="1">
+          <mxGeometry x="1700" y="52" width="160" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_db" value="MongoDB Atlas Cloud" style="rounded=1;fontColor=#FFFFFF;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;shadow=1;fillColor=#059669;strokeColor=#047857;" parent="1" vertex="1">
+          <mxGeometry x="1870" y="52" width="160" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tier_fe" value="1. Presentation Tier (Client Applications)" style="swimlane;startSize=44;rounded=1;arcSize=4;fontStyle=1;fontSize=13;fontColor=#0F2338;align=center;shadow=0;collapsible=0;fillColor=#F0F9FF;strokeColor=#0284C7;" parent="1" vertex="1">
+          <mxGeometry x="40" y="145" width="380" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="tier_gw" value="2. Gateway &amp;amp; Security Tier" style="swimlane;startSize=44;rounded=1;arcSize=4;fontStyle=1;fontSize=13;fontColor=#0F2338;align=center;shadow=0;collapsible=0;fillColor=#F0FDFA;strokeColor=#0D9488;" parent="1" vertex="1">
+          <mxGeometry x="450" y="145" width="380" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="tier_ai" value="3. Application &amp;amp; AI Intelligence Tier" style="swimlane;startSize=44;rounded=1;arcSize=4;fontStyle=1;fontSize=13;fontColor=#0F2338;align=center;shadow=0;collapsible=0;fillColor=#FAF5FF;strokeColor=#9333EA;" parent="1" vertex="1">
+          <mxGeometry x="860" y="145" width="740" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="tier_db" value="4. Data &amp;amp; Cloud Infrastructure Tier" style="swimlane;startSize=44;rounded=1;arcSize=4;fontStyle=1;fontSize=13;fontColor=#0F2338;align=center;shadow=0;collapsible=0;fillColor=#ECFDF5;strokeColor=#059669;" parent="1" vertex="1">
+          <mxGeometry x="1630" y="145" width="450" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_doc" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0369A1; margin-bottom: 5px;'&gt;🩺 Physician Web Console&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• React / Vanilla JS Responsive Web App&lt;br/&gt;• Real-time Patient Roster &amp;amp; Dynamic Filter&lt;br/&gt;• Automated Clinical Priority Ranking&lt;br/&gt;• Dual-File Archive &amp;amp; Care Plan Generator&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="65" y="205" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_3d" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0369A1; margin-bottom: 5px;'&gt;🧬 3D WebGL Liver Twin Viewer&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Three.js Anatomical Liver Morphology&lt;br/&gt;• Distinct Right/Left Lobes, IVC, Gallbladder&lt;br/&gt;• 360° Drag &amp;amp; Zoom Orbital Rotation&lt;br/&gt;• Dynamic Fibrosis Stage Colorization (F0–F4)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="65" y="355" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_sim" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0369A1; margin-bottom: 5px;'&gt;📊 Interactive Decision Simulator&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Real-time Sliders for ALT, AST, Alb, Plt&lt;br/&gt;• Ultrasound Steatosis &amp;amp; Diabetes Stratification&lt;br/&gt;• Live Gauges for MASLD &amp;amp; Fibrosis Risk&lt;br/&gt;• Treatment Scenarios Testing (Plan A/B/C)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="65" y="505" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_pat" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0369A1; margin-bottom: 5px;'&gt;👤 Patient Portal View&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Read-only Patient-Facing Liver Twin&lt;br/&gt;• Nutrition &amp;amp; Sleep Guidelines Display&lt;br/&gt;• General-file Shared Diagnostic Studies&lt;br/&gt;• Next Follow-up Appointment Countdown&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="65" y="655" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_mob" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0369A1; margin-bottom: 5px;'&gt;📱 Mobile &amp;amp; Tablet Ready View&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Fully responsive CSS Flex/Grid Layout&lt;br/&gt;• Touch-enabled 3D orbit manipulation&lt;br/&gt;• Zero app store install required (Instant Web)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="65" y="805" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_cdn" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0F766E; margin-bottom: 5px;'&gt;🌐 Edge Network &amp;amp; Reverse Proxy&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Vercel Edge Serverless Global Infrastructure&lt;br/&gt;• TLSv1.3 / HTTPS Encryption End-to-End&lt;br/&gt;• Edge Caching &amp;amp; Clean Rewrite Routing&lt;br/&gt;• Static Assets &amp;amp; HTML Compression (Brotli)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="475" y="205" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_auth" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0F766E; margin-bottom: 5px;'&gt;🔐 Auth &amp;amp; Session Guard&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Role-Based Access Control (Doctor vs Patient)&lt;br/&gt;• Dual Token Storage: SessionStorage &amp;amp; Local&lt;br/&gt;• Asynchronous Auth Verification (&lt;code&gt;/api/login&lt;/code&gt;)&lt;br/&gt;• Protected Route Interceptors &amp;amp; Redirects&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="475" y="355" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_api" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0F766E; margin-bottom: 5px;'&gt;⚡ Serverless REST API Handlers&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Node.js CommonJS Cloud Functions&lt;br/&gt;• &lt;code&gt;GET /api/patients&lt;/code&gt; (Retrieve roster)&lt;br/&gt;• &lt;code&gt;POST /api/patients&lt;/code&gt; (Create new patient)&lt;br/&gt;• &lt;code&gt;PUT /api/patients&lt;/code&gt; (Upsert &amp;amp; Sync state)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="475" y="505" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_audit" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0F766E; margin-bottom: 5px;'&gt;🛡️ Security &amp;amp; Audit Interceptor&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Client IP Address &amp;amp; User-Agent Extraction&lt;br/&gt;• Granular Audit Trail Logging (HIPAA Compliant)&lt;br/&gt;• Action Tagging: LOGIN, ADD_PATIENT, SYNC&lt;br/&gt;• Cross-Origin Resource Sharing (CORS) Control&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="475" y="655" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_val" value="&lt;div style='font-size: 13px; font-weight: bold; color: #0F766E; margin-bottom: 5px;'&gt;🩺 Clinical Range Validator&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Rejects impossible physiological lab values&lt;br/&gt;• Validates ALT, AST, Albumin, Platelet bounds&lt;br/&gt;• Prevents corrupted data reaching AI Models&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="475" y="805" width="330" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_core" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;🏥 Clinical Core Services&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Patient Medical Records &amp;amp; State Manager&lt;br/&gt;• MELD Score Calculator (6.0 – 40.0)&lt;br/&gt;• Longitudinal Visit Follow-up Scheduling&lt;br/&gt;• Clinical Priority Category Formulation&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="885" y="205" width="335" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_ocr" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;📄 OCR Lab Report Pipeline&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Tesseract OCR Optical Character Extraction&lt;br/&gt;• Ingests scanned lab reports &amp;amp; paperwork&lt;br/&gt;• Automated Regex Parsing for Liver Panels:&lt;br/&gt;  ALT, AST, Total Bilirubin, Albumin, Platelets&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="885" y="355" width="335" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_base" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;📋 Standard of Care Baselines&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• &lt;b&gt;FIB-4 Index:&lt;/b&gt; (Age × AST) / (Plt × √ALT)&lt;br/&gt;• &lt;b&gt;NFS:&lt;/b&gt; NAFLD Fibrosis Score Formulation&lt;br/&gt;• Benchmark Validation vs. International&lt;br/&gt;  Clinical Guidelines (EASL, AASLD, ALEH)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="885" y="505" width="335" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_rep" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;📑 Advisory Report Generator&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Compiles Dual-Goal AI Inference &amp;amp; Labs&lt;br/&gt;• Generates Standardized Clinical PDF Report&lt;br/&gt;• Permanent Supervisory Legal Disclaimer:&lt;br/&gt;  &lt;i&gt;Decision Support Only — Final Decision by Physician&lt;/i&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="885" y="655" width="335" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_nut" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;🥗 Lifestyle Care Formulator&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Evidence-based MASLD/MASH Diet Templates&lt;br/&gt;• Caloric Target &amp;amp; Protein Distribution Logic&lt;br/&gt;• Circadian Sleep Schedule &amp;amp; Hygiene Rules&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="885" y="805" width="335" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_ml" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;🧠 Dual-Goal AI Prediction Engine&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Pre-trained on NAHNAC Clinical Cohort&lt;br/&gt;• &lt;b&gt;Goal 1:&lt;/b&gt; MASLD Probability Estimation (0–100%)&lt;br/&gt;• &lt;b&gt;Goal 2:&lt;/b&gt; Fibrosis Progression Risk &amp;amp; Stage (F0–F4)&lt;br/&gt;• Explicit Type 2 Diabetes High-Risk Weighting&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="205" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_xai" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;🔍 Explainable AI (XAI) Attribution&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• SHAP / Feature Contribution Drivers:&lt;br/&gt;  - Type 2 Diabetes Status (+32% Weight)&lt;br/&gt;  - Ultrasound Steatosis Grade (+28% Weight)&lt;br/&gt;  - Transaminase Enzymes ALT/AST (+22% Weight)&lt;br/&gt;• Transparent, auditable clinical reasoning&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="355" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_twin" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt; Liver Digital Twin Generator&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Parametric Tissue Stiffness Synthesis (4.5–18 kPa)&lt;br/&gt;• Liver Surface Nodularity Index (0.05 – 1.0)&lt;br/&gt;• Organ Volume Mathematical Model (1,540 cm³)&lt;br/&gt;• Radiograph Film-to-3D Reconstruction Pipeline&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="505" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_les" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;🎯 Focal Lesion Spatial Mapping&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• 3D Coordinate Mapping onto Couinaud Liver Segments&lt;br/&gt;• Focal Lesion Localization (e.g. Segment VIII, 14.2 mm)&lt;br/&gt;• Interactive Visual Marker in WebGL Viewport&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="655" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_prog" value="&lt;div style='font-size: 13px; font-weight: bold; color: #7E22CE; margin-bottom: 5px;'&gt;📈 Longitudinal Prognosis Forecaster&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Simulates 5-year Risk Trajectory under Adherence&lt;br/&gt;• Compares Good Adherence vs. Untreated Progression&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1240" y="805" width="340" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="db_atlas" value="&lt;div style='font-size: 13px; font-weight: bold; color: #047857; margin-bottom: 5px;'&gt;🍃 MongoDB Atlas Cloud Cluster&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Dedicated Cloud Cluster: &lt;code&gt;Cluster0 (qukm3ui)&lt;/code&gt;&lt;br/&gt;• Multi-Region AWS / Oregon (us-west-2)&lt;br/&gt;• Production Database: &lt;code&gt;hepatotwin_prod&lt;/code&gt;&lt;br/&gt;• Network Access: Active 0.0.0.0/0 IP Whitelist&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1655" y="205" width="395" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db_colls" value="&lt;div style='font-size: 13px; font-weight: bold; color: #047857; margin-bottom: 5px;'&gt;📂 Production Collections Schema&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• &lt;code&gt;doctors&lt;/code&gt; : Credentials, Clinic 4B, Roles&lt;br/&gt;• &lt;code&gt;patients&lt;/code&gt; : Clinical Records, Labs, MRNs, Passwords&lt;br/&gt;• &lt;code&gt;clinical_visits&lt;/code&gt; : Chronological Follow-ups &amp;amp; Stages&lt;br/&gt;• &lt;code&gt;access_logs&lt;/code&gt; : Live Audit Trail &amp;amp; Timestamped Ops&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1655" y="355" width="395" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db_sync" value="&lt;div style='font-size: 13px; font-weight: bold; color: #047857; margin-bottom: 5px;'&gt;☁️ Real-Time Bi-directional Sync&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Instant PUT Sync on Drawer Edit &amp;amp; Save&lt;br/&gt;• POST Creation on New Patient Wizard&lt;br/&gt;• Immediate In-Memory &amp;amp; LocalStorage Merge&lt;br/&gt;• Dedicated One-Click Cloud Sync Button (☁️)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1655" y="505" width="395" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db_audit" value="&lt;div style='font-size: 13px; font-weight: bold; color: #047857; margin-bottom: 5px;'&gt;🛡️ Compliance &amp;amp; Audit Trail Store&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• Action Tagging: PATIENT_CREATED, UPDATED, LOGIN&lt;br/&gt;• Client Forwarded-For IP Address Tracking&lt;br/&gt;• Immutable Audit Records for Medical Review&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1655" y="655" width="395" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db_files" value="&lt;div style='font-size: 13px; font-weight: bold; color: #047857; margin-bottom: 5px;'&gt;🗄️ Static Docs &amp;amp; 3D Assets&lt;/div&gt;&lt;div style='font-size: 11px; color: #475569; line-height: 1.45;'&gt;• &lt;code&gt;docs/&lt;/code&gt; : Proposal v2.0, Blueprint, Minutes&lt;br/&gt;• High-resolution Twin Textures &amp;amp; WebP Assets&lt;br/&gt;• Dual-File Archived Studies Store&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1655" y="805" width="395" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="tier_offline" value="5. Offline Machine Learning &amp;amp; Lifecycle Pipeline" style="swimlane;startSize=44;rounded=1;arcSize=4;fontStyle=1;fontSize=13;fontColor=#0F2338;align=center;shadow=0;collapsible=0;fillColor=#FFFBEB;strokeColor=#D97706;" parent="1" vertex="1">
+          <mxGeometry x="40" y="990" width="2040" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="off_data" value="&lt;div style='font-size: 12px; font-weight: bold; color: #B45309; margin-bottom: 4px;'&gt;📊 1. Dataset Curation&lt;/div&gt;&lt;div style='font-size: 10.5px; color: #475569; line-height: 1.4;'&gt;NAHNAC Population Data, Outlier Filtering,&lt;br/&gt;Missing Value KNN Imputation, Standardization&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="70" y="1045" width="460" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="off_train" value="&lt;div style='font-size: 12px; font-weight: bold; color: #B45309; margin-bottom: 4px;'&gt;⚡ 2. Model Training &amp;amp; Cross-Validation&lt;/div&gt;&lt;div style='font-size: 10.5px; color: #475569; line-height: 1.4;'&gt;Multi-Task Dual-Output Regressor &amp;amp; Classifier,&lt;br/&gt;Feature Importance Extraction &amp;amp; Hyperparameter Tuning&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="570" y="1045" width="460" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="off_eval" value="&lt;div style='font-size: 12px; font-weight: bold; color: #B45309; margin-bottom: 4px;'&gt;🎯 3. Clinical Baseline Benchmarking&lt;/div&gt;&lt;div style='font-size: 10.5px; color: #475569; line-height: 1.4;'&gt;AUROC &amp;amp; Brier Score Evaluation vs. Standard&lt;br/&gt;FIB-4 Index and NAFLD Fibrosis Score (NFS)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1070" y="1045" width="460" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="off_export" value="&lt;div style='font-size: 12px; font-weight: bold; color: #B45309; margin-bottom: 4px;'&gt;📦 4. Deterministic Weight Export&lt;/div&gt;&lt;div style='font-size: 10.5px; color: #475569; line-height: 1.4;'&gt;Exported Pure-Math Coefficients for Instantaneous,&lt;br/&gt;Deterministic In-Browser Inference (Zero Network Lag)&lt;/div&gt;" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;html=1;shadow=1;spacing=12;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1570" y="1045" width="480" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#0284C7;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="fe_doc" target="gw_cdn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Auth Tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#0284C7;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="fe_pat" target="gw_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Interactive Inputs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#0284C7;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="fe_sim" target="gw_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Route Request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="gw_api" target="srv_core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="OCR Ingestion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="gw_api" target="srv_ocr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Feature Vector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="srv_core" target="srv_ml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Inference Output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="srv_ml" target="srv_twin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Guideline Baseline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="srv_core" target="srv_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8b" value="Report Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="srv_base" target="srv_rep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="MongoDB TLS Client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#059669;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" edge="1" source="srv_core" target="db_atlas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Read/Write Collections" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#059669;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="db_atlas" target="db_colls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="Audit Trail Ops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#059669;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="gw_audit" target="db_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="Cloud Sync (PUT)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#059669;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="fe_doc" target="db_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="Trained Coefficients" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="off_export" target="srv_ml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="off_data" target="off_train">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="off_train" target="off_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;endArrow=classic;fontSize=10;fontColor=#0F2338;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="off_eval" target="off_export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
